@@ -38,6 +38,9 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-11: Sent the permission email to Emory.
 - 2026-12-12: Agreed to the AI's proposed switch to studentaid.gov if there is no
   written yes by December 19.
+- 2026-12-12: Keep December 19 although the email asked for a reply by December 28.
+  If there is no reply by December 16, I will send a follow-up asking for one by
+  December 18. A later yes becomes an update after launch.
 
 ## What the AI did
 

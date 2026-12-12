@@ -45,7 +45,11 @@ text extraction library, whose choices are harder to check.
 **C7. Switch date (set 2026-12-12).** The owner sent the permission email to Emory
 on 2026-12-11. If there is no written yes by 2026-12-19, the corpus is
 studentaid.gov. Why: the evaluation questions depend on the corpus and need the
-weeks before launch. Alternative: wait longer and cut the evaluation.
+weeks before launch. Alternative: wait longer and cut the evaluation. The email
+asked for a reply by December 28, so a yes may come after the switch. The owner
+decided to keep December 19 anyway: if there is no reply by December 16, the owner
+sends a short follow-up asking for one by December 18, and a later yes becomes an
+update after launch.
 
 ## Engineering
 
