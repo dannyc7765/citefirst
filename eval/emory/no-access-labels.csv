@@ -1,0 +1,134 @@
+question,answerable,page,in_test,why_left_out
+do i have to tell my professor if i miss class for a religious holiday,no,college-absences,no,
+who do i contact if i'm going to miss more than a week for a medical issue,left out,college-absences,no,the pages answer part of it
+what gpa do i need to stay in good academic standing,left out,college-academicstanding,no,the 2.0 rule is also on practice pages
+how many credits do i need to complete each semester to not be on probation,yes,college-academicstanding,yes,
+"i got placed on academic warning, does that show on my transcript",no,college-academicstanding,no,
+what happens if i'm on probation two semesters in a row,yes,college-academicstanding,no,
+can i be dismissed after one bad semester,yes,college-academicstanding,no,
+is the deans list based on semester gpa or cumulative,left out,college-academicstanding,no,close to practice question d28
+can i audit a class and still get credit for it,yes,college-auditcourses,no,
+is there a deadline to change a class to audit,left out,college-auditcourses,no,same rule as another draft
+what happens if i cancel all my classes mid semester,left out,college-cancellations,no,a practice page covers it
+what's the last day to drop a class without a W,left out,college-changingcourses,no,the pages don't settle it clearly
+do i need my advisor's approval to add a class after the deadline,no,college-changingcourses,yes,
+who handles conduct violations that aren't honor code stuff,yes,college-conduct,no,
+how many credits do i need to graduate from emory college,left out,college-degreereqs,no,two pages disagree
+do i need a foreign language for the BS in cs,left out,college-degreereqs,no,the pages answer part of it
+where do i find my degree tracker,yes,college-degreetracker,yes,
+does my financial aid change if i drop below 12 credits,no,college-financialaid,yes,
+does an A- count as 3.7 or 4.0,yes,college-grading,yes,
+how long do i have to finish an incomplete,left out,college-grading,no,same as practice question d07
+what gpa do i need to graduate,left out,college-graduation,no,the 2.0 rule is also on practice pages
+when do i have to apply for graduation,yes,college-graduation,no,
+how many classes can i take pass/fail and still graduate,yes,college-satisfactory-unsatisfactory-courses,yes,
+can i walk at commencement if i'm one class short,left out,college-graduation,no,the pages don't settle it clearly
+what's the penalty for plagiarism under the honor code,yes,college-honorcode,no,
+do i have to report a classmate if i see them cheating,yes,college-honorcode,yes,
+does the honor code apply to take home exams,left out,college-honorcode,no,the pages don't settle it clearly
+how many independent study credits can i count toward my degree,no,college-independentstudy,yes,
+who decides if i have to take an involuntary leave of absence,yes,college-leaveofabsence,no,
+what do i need to submit to return after an involuntary leave,yes,college-leaveofabsence,no,
+can i appeal an involuntary leave decision,yes,college-leaveofabsence,no,
+do i get tuition refunded if i'm placed on involuntary leave,no,college-leaveofabsence,yes,
+how long can i be on involuntary leave before i have to reapply,left out,college-leaveofabsence,no,the pages don't settle it clearly
+"i'm a veteran, do i still need PE credits",yes,college-pe-waiver-veterans,yes,
+if i retake a class does the old grade get removed from my gpa,yes,college-repeatingcourses,no,
+how many times can i repeat a course,yes,college-repeatingcourses,no,
+how many semesters do i have to be at emory to graduate,yes,college-graduation,yes,
+do my last 30 credits have to be at emory,yes,college-residency,yes,
+how do i apply for retroactive withdrawal,yes,college-retroactive-academic-relief,yes,
+what's the deadline to ask for retroactive academic relief,no,college-retroactive-academic-relief,no,
+can i take a cs major class s/u,yes,cs-faqs,no,
+what grade counts as S,yes,college-satisfactory-unsatisfactory-courses,no,
+how do i file a complaint about a professor,yes,college-student-complaints,no,
+how do i order an official transcript,yes,college-transcripts,yes,
+can i take summer classes at another school and transfer them,yes,college-transient-study,yes,
+do i need approval before taking a transient course,left out,college-transient-study,no,same rule as another draft
+what grade do i need to get transfer credit for a class taken elsewhere,yes,college-transient-study,no,
+how many transfer credits can i apply to my degree,yes,college-transient-study,no,
+will transient grades count in my emory gpa,yes,college-transient-study,no,
+can i use chatgpt on cs homework,yes,honorcode-appendices,no,
+am i allowed to look at old solutions from previous semesters,yes,cs-academic-integrity,yes,
+can i work with a friend on a cs 170 project,yes,cs-academic-integrity,no,
+who is the director of undergraduate studies for cs,left out,cs-advisors-contacts,no,staff names were removed from our copy
+who do i email about cs major advising,left out,cs-advisors-contacts,no,staff names were removed from our copy
+how many credits are needed for the cs ba,no,cs-ba,no,
+does the cs ba require calculus,yes,cs-ba,yes,
+what courses do i need for the ai concentration,yes,cs-bs-ai-concentration,no,
+how many upper level cs electives do i need for the bs,yes,cs-bs,no,
+is cs 253 required for the bs,yes,cs-bs,yes,
+can i count a 100 level course as an elective,yes,cs-bs,no,
+when can i declare a cs major,left out,cs-declaring-a-major-minor,no,two pages disagree
+what grade do i need in cs 171 to declare,yes,cs-faqs,no,
+what math classes does the econ/cs ba require,yes,cs-economics-computer-science,yes,
+can i double major in cs and another subject,yes,college-degreereqs,no,
+can ap credit count for cs 170,left out,cs-faqs,no,a practice page covers it
+how do i get into a full cs class,yes,cs-faqs,yes,
+can i do research for credit in cs,yes,cs-faqs,yes,
+how many math courses are required for math/cs,yes,cs-math-cs-major,yes,
+what's the difference between the cs ba and bs,yes,cs-faqs,no,
+how does the 3-2 dual degree program work,yes,degreereqs-dual,no,
+can i do a minor and a major at the same time,left out,degreereqs-programs,no,same rule as another draft
+what is the definition of plagiarism in the honor code,yes,honorcode-appendices,yes,
+how long do i have to respond to an honor code charge,no,honorcode-procedures,yes,
+can i have an advisor with me at an honor council hearing,yes,honorcode-procedures,no,
+what happens if i'm found responsible at an honor hearing,yes,honorcode-procedures,no,
+does a doctor's note have to be on letterhead to excuse a missed exam,no,college-absences,yes,
+how many days before a religious holiday do i need to email my professor,left out,college-absences,no,same rule as another draft
+if i'm on probation can i still hold an officer position in a club,no,college-academicstanding,yes,
+does academic probation affect my merit scholarship,no,college-academicstanding,no,
+how long do i have to raise my gpa after being put on warning,left out,college-academicstanding,no,same rule as another draft
+can an f1 student on probation lose their visa status,no,college-academicstanding,yes,
+is there a fee to audit a course,left out,college-auditcourses,no,same rule as another draft
+will an audited class show up on my transcript,left out,college-auditcourses,no,same rule as another draft
+do i get a tuition refund if i cancel my enrollment after week 3,left out,college-cancellations,no,a practice page covers it
+who has to sign the cancellation form,left out,college-cancellations,no,the pages answer part of it
+do i lose my campus housing if i cancel my registration,no,college-cancellations,no,
+is there a fee for adding a class late,no,college-changingcourses,yes,
+what form do i need to drop a class after the deadline,left out,college-changingcourses,no,a practice page covers it
+will a W affect my financial aid,left out,college-changingcourses,no,a practice page covers it
+does dropping a class affect my emory scholarship renewal,no,college-financialaid,no,
+how many credits do i need to keep my aid if i'm on a reduced course load,no,college-financialaid,yes,
+how many days after grades post can i appeal a grade,no,college-grading,yes,
+does a W count in my gpa,yes,college-grading,no,
+when does an incomplete turn into an F,left out,college-grading,no,a practice page covers it
+what's the deadline to submit the application to graduate for may,left out,college-graduation,no,same rule as another draft
+is there a fee to apply for graduation,left out,college-graduation,no,same rule as another draft
+how long after graduation does it take to get my diploma,no,college-graduation,yes,
+can i change my graduation date after applying,no,college-graduation,no,
+does an honor code violation show up on my transcript,no,college-honorcode,yes,
+how long is an honor code record kept,no,college-honorcode,yes,
+can an honor code violation affect my grad school applications,no,college-honorcode,no,
+who has to sign the independent study form,no,college-independentstudy,yes,
+what's the deadline to register for an independent study,no,college-independentstudy,yes,
+will my housing be canceled if i'm put on involuntary leave,left out,college-leaveofabsence,no,the pages answer part of it
+do i get w's on my transcript if the leave starts mid semester,left out,college-leaveofabsence,no,a practice page covers it
+how long does it take to review a return request after leave,yes,college-leaveofabsence,no,
+what happens to my visa if i'm an international student on involuntary leave,no,college-leaveofabsence,yes,
+what documents do i submit for the pe waiver,no,college-pe-waiver-veterans,yes,
+who approves the pe waiver for rotc students,yes,college-pe-waiver-veterans,no,
+do repeated courses count twice toward credit hours,yes,college-repeatingcourses,no,
+can i repeat a course i passed with a C,yes,college-repeatingcourses,no,
+do study abroad credits count toward residency,yes,college-residency,yes,
+does retroactive withdrawal remove the tuition charge,no,college-retroactive-academic-relief,yes,
+how many times can i use retroactive academic relief,yes,college-retroactive-academic-relief,yes,
+how long does it take to get a decision on retroactive relief,no,college-retroactive-academic-relief,yes,
+what's the deadline to switch a class to s/u,yes,college-satisfactory-unsatisfactory-courses,no,
+how many s/u credits can i take per semester,no,college-satisfactory-unsatisfactory-courses,no,
+how long does the school have to respond to a formal complaint,yes,college-student-complaints,no,
+how much does an official transcript cost,yes,college-transcripts,yes,
+how long does it take to get an official transcript sent,no,college-transcripts,yes,
+can i get a transcript if i have a hold on my account,yes,college-transcripts,yes,
+what form do i fill out for transient study over the summer,left out,college-transient-study,no,the pages answer part of it
+does the other school need to send my transcript directly to emory,left out,college-transient-study,no,the pages answer part of it
+can i take a transient class if i'm on probation,yes,college-transient-study,yes,
+what are the office hours for cs advising,no,cs-advisors-contacts,yes,
+what form do i need to declare the cs minor,yes,cs-declaring-a-major-minor,yes,
+who signs off on my major declaration,yes,cs-declaring-a-major-minor,no,
+can i take cs 253 and cs 255 in the same semester,no,cs-faqs,yes,
+do transfer credits count for cs electives,left out,cs-faqs,no,the pages answer part of it
+how many days does the honor council have to schedule a hearing,no,honorcode-procedures,yes,
+can i appeal an honor council decision and by when,yes,honorcode-procedures,no,
+will my professor be told the outcome of the hearing,no,honorcode-procedures,yes,
+what are the sanctions listed for a first offense,left out,honorcode-appendices,no,the pages don't settle it clearly
