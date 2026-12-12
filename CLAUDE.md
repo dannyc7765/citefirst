@@ -4,7 +4,9 @@
 - No co-author line or other AI attribution in commit messages.
 - Say so before anything that costs money, and wait for a yes.
 - Ask before deleting files.
-- Push or publish only when the owner explicitly says so.
+- Push each day's work to the private citefirst repo once its checks pass; no need
+  to ask. Making it public, or publishing anywhere else, needs an explicit yes.
+- Ask before the first real API call. Until then use `policy_qa.fake_model`.
 - Never claim the owner wrote, reviewed or labeled something unless they said so.
 
 ## Approved plan

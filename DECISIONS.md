@@ -43,7 +43,8 @@ answer is higher-risk.
 on Day 1, and it can change without renaming code. The public name is now
 CiteFirst. Alternative: rename the package to match.
 
-**E2. No runtime dependencies yet.** They are added on the day they are used.
+**E2. Runtime dependencies are added on the day they are used.** So far:
+`anthropic`, and `httpx2`, which it already depends on.
 
 **E3. CI needs no API key.** Why: no spend and no secret to leak from CI.
 Alternative: live API tests, which cost money and can fail at random.
@@ -76,3 +77,37 @@ wrote both the questions and the documents, so this is a smoke test and not an
 evaluation result. Known weak spots: "CS" does not match "Computer Science",
 "honors" now matches "honor code", and the month
 "May" is ignored because "may" is treated as a filler word. Alternative: a full stemmer.
+
+## Answers
+
+**A1. Documents are sent as plain text, so quotes are single sentences.** Why:
+the Claude citations feature splits plain text into sentences, and the
+permission request to Emory promises short quotes. This changes the Day 1 idea
+of custom content blocks, which would quote a whole section.
+
+**A2. Every quote is checked against our own passage.** The app copies the quote
+from the passage it sent and drops any citation whose text or position doesn't
+match. Why: a student should never see a quote that isn't on the page.
+Alternative: trust the API's pointers, which its documentation says are valid.
+
+**A3. "I don't know" in five cases.** Search finds nothing (no model call), the
+model replies `NO_ANSWER`, the answer has no valid quote, the safety system stops
+it, or it is cut off. The reason is kept for the evaluation. Why cut-off answers
+are withheld: half a rule can mislead.
+
+**A4. An API failure is an error, not "I don't know".** Why: otherwise an outage
+would look like a correct refusal in the evaluation. Only the error type is
+kept, because the full error could contain the student's question.
+
+**A5. A sentence without a source is kept but marked, if the answer has at least
+one valid quote.** Why: "the pages don't cover X" has nothing to cite. Risk: a
+made-up sentence could sit beside a cited one, so the page must label it and the
+evaluation must count it. Alternative: withhold the whole answer.
+
+**A6. Haiku 5.5 at low effort, 5 passages, 2,000 output tokens, 30-second timeout,
+one retry.** Starting values, to be checked on dev questions. The token limit
+includes the model's thinking.
+
+**A7. The fake model replaces the network, not the SDK.** Why: the real SDK still
+builds requests and parses replies, so format mistakes show up in tests for
+free. It says nothing about real answer quality.

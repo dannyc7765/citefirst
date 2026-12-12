@@ -24,6 +24,8 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   launch.
 - 2026-12-11: Pasted studentaid.gov's robots.txt and notices for the AI,
   which could not load them.
+- 2026-12-11: Push each day's work to the private repo once its checks pass,
+  without asking each time. Ask before the first real API call.
 
 ## What the AI did
 
@@ -32,3 +34,5 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   placeholder documents, CI and license.
 - 2026-12-11: Concluded from the pasted text that studentaid.gov may be used
   (DECISIONS C5). Built Day 2: splitting pages into passages, and BM25 search.
+- 2026-12-11: Built Day 3 with a fake model and no API calls: answers with checked
+  quotes, and "I don't know". Listed the fallback studentaid.gov pages.

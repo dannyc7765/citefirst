@@ -16,9 +16,11 @@ evaluation of about 100 test questions will measure how often that works.
 - A strict document loader
 - Passages split along each page's headings, and BM25 keyword search over them
 - Six **made-up** documents about a fictional university, in `corpus/placeholder/`
+- Answering code with checked quotes and "I don't know", tested only with a fake
+  model so far
 - Tests, and CI that runs ruff, mypy, pytest and a secret scan
 
-Answers, the web page, deployment and the evaluation are not built yet.
+The web page, deployment and the evaluation are not built yet.
 
 ## Run the checks
 
@@ -34,9 +36,12 @@ mypy
 pytest -q
 ```
 
-## Try the search
+## Try it
+
+No API key is needed. The fake model only repeats the top search result.
 
 ```
+python -m policy_qa.fake_model "When is the honors thesis due?"
 python -m policy_qa.search "When is the honors thesis due?"
 ```
 
