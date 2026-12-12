@@ -31,7 +31,7 @@ function showQuote(parent, quote) {
 
 const LABELS = {
   unsourced: "No source for this sentence. Check it yourself.",
-  not_covered: "The search did not find this. The pages may still cover it.",
+  not_covered: "The app did not find this. The pages may still cover it.",
 };
 
 function showAnswer(result) {

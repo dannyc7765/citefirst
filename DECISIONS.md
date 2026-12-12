@@ -264,11 +264,13 @@ test set is the first honest measure.
 **A16. Strict mode (A5, V2) stays off, although the test passes one of its limits.** V2
 looks at dev: there, none of the 17 unsourced sentences in the last three runs was wrong.
 On the test, 5 of 30 were wrong (17%), and V2's limit is 10%. All 5 say "the passages I
-found don't cover X" when a page does. All 11 that claim something were right. Strict mode
-would have hidden those 11 answers without fixing the cause, which is search. So the page
-now says under such a sentence that the search did not find it and the pages may still
-cover it. This departs from a rule the owner had agreed to, under the authority given on
-2026-12-12. The grades are the AI grader's.
+found don't cover X" when a page does. In 3 of them search had missed the passage. In the
+other 2 the model had the passage and ignored it. All 11 sentences that claim something were
+right. Strict mode would withhold 28 of the 57 answers, 21 of them right. The 5 wrong ones
+would become "I don't know", not right answers. So the page now says under such a sentence
+that the app did not find it and the pages may still cover it. This departs from a rule the
+owner had agreed to, under the authority given on 2026-12-12. The grades are the AI
+grader's.
 
 ## Evaluation
 

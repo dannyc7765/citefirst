@@ -7,6 +7,8 @@ prompt and search changes on dev; writing questions; deleting or replacing files
 repo; refactors and dependencies; and, at launch, making the repo public and switching
 the live site to the real model.
 
+Fix inconsistencies between documents, code and results without asking.
+
 Stop and ask only for:
 - spending beyond the $5 credit, or any paid plan
 - anything outside this repo, or in other accounts

@@ -70,7 +70,7 @@ def test_answer_with_each_kind_of_sentence(site: Page) -> None:
     expect(answer).to_be_focused()
     expect(answer.locator("blockquote").first).to_be_visible()
     expect(answer.get_by_text("No source for this sentence.")).to_be_visible()
-    expect(answer.get_by_text("The search did not find this.")).to_be_visible()
+    expect(answer.get_by_text("The app did not find this.")).to_be_visible()
     assert answer.get_by_role("link").first.get_attribute("href").startswith("https://")
     check(site)
 

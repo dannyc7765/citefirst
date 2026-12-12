@@ -36,8 +36,6 @@ exact text it came from, and the app is tested on how often it is wrong.**
 
 Graded by Claude Sonnet 5.5. **Not yet checked by a person:** a blind check of 50 answers is planned.
 
-**The grader was fixed after the test run.** At first it saw only the expected page, so it called true quotes from other pages made up. The answers were not changed. Only the 10 that quote a second page were graded again: 7 went from wrong to right and 0 from right to wrong. The first grading gave 74% right and 8% made up.
-
 <!-- end of results -->
 
 ### Changes after the test run

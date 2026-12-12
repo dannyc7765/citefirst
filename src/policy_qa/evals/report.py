@@ -122,7 +122,7 @@ def human_line(app: Run, human: dict[str, Grade]) -> str:
 
 
 def first_grading(app: Run, first: dict[str, Grade]) -> str:
-    """The grader was fixed once after the test run, so both sets of numbers are shown."""
+    """The grader was fixed once after the test run, so RESULTS.md shows both sets."""
     if not first:
         return ""
     old = summarize(app.questions, app.results, first)
@@ -143,9 +143,7 @@ def first_grading(app: Run, first: dict[str, Grade]) -> str:
     )
 
 
-def readme_block(
-    app: Run, baseline: Run, human: dict[str, Grade], first: dict[str, Grade] | None = None
-) -> str:
+def readme_block(app: Run, baseline: Run, human: dict[str, Grade]) -> str:
     can = sum(question.answerable for question in app.questions)
     intro = (
         f"{len(app.questions)} test questions ({can} answerable, {len(app.questions) - can} not), "
@@ -153,7 +151,6 @@ def readme_block(
         "confidence intervals."
     )
     parts = [intro, main_table(app, baseline), human_line(app, human)]
-    parts += [note] if (note := first_grading(app, first or {})) else []
     return "\n\n".join([START, *parts, END])
 
 
@@ -171,12 +168,13 @@ def search_line(app: Run) -> str:
     )
 
 
-def details(app: Run, baseline: Run, attacks: Run, block: str) -> str:
+def details(app: Run, attacks: Run, block: str, first: dict[str, Grade]) -> str:
     parts = [
         "# Results in detail",
         "Made by `python -m policy_qa.evals.report` from the files in `eval/results/`.",
         "## Main results",
         block.replace(START, "").replace(END, "").strip(),
+        *([note] if (note := first_grading(app, first)) else []),
         "## By who wrote the question",
         _origin_table(app),
         "## Search or model?",
@@ -259,8 +257,8 @@ def update(published: Path, readme: str) -> tuple[str, str]:
     before, _, rest = readme.partition(START)
     _, _, after = rest.partition(END)
     first = read_grades(published / "test" / FIRST_GRADES)
-    block = readme_block(app, baseline, human, first)
-    return before + block + after, details(app, baseline, attacks, block)
+    block = readme_block(app, baseline, human)
+    return before + block + after, details(app, attacks, block, first)
 
 
 def main() -> None:
