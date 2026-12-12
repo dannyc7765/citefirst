@@ -25,7 +25,8 @@ evaluation of about 100 test questions will measure how often that works.
 - An [evaluation runner](eval/README.md) with hand-check files. No results yet
 - Tests, and CI that runs ruff, mypy, pytest and a secret scan
 
-The real model, the real questions and the results are not done yet.
+The real model is wired in but switched off, and has never been called. The real
+questions and the results are not done yet.
 
 ## Run the checks
 

@@ -1,7 +1,6 @@
 """The web app: one page, and one endpoint that answers a question.
 
-It uses the fake model. The real one is connected only once the owner approves
-the first API call.
+It uses the fake model unless the settings in `policy_qa.model` say otherwise.
 
 Run it: python -m policy_qa.web, then open http://127.0.0.1:8000
 """
@@ -30,8 +29,8 @@ from policy_qa.answer import (
 )
 from policy_qa.chunking import chunk_corpus
 from policy_qa.documents import load_corpus
-from policy_qa.fake_model import fake_client, quote_top_passage
 from policy_qa.limits import LimitReachedError, QuestionLimiter, Scope, visitor_key
+from policy_qa.model import is_real, make_client
 from policy_qa.search import SearchIndex
 
 STATIC = Path(__file__).parent / "static"
@@ -40,6 +39,10 @@ NOTICE_SLOT = "<!-- notices -->"
 
 FAKE_MODEL_NOTICE = (
     "Test version: no AI model is connected. It repeats the top search result, right or wrong."
+)
+REAL_MODEL_NOTICE = (
+    "Answers are written by AI. Your question is sent to Anthropic, the company that runs the "
+    "Claude AI model, and handled under its own data policies."
 )
 PLACEHOLDER_NOTICE = "The policies here are made up, for a university that does not exist."
 
@@ -174,12 +177,12 @@ def create_app(
 
 def app_from_environment() -> FastAPI:
     documents = load_corpus(Path(os.environ.get("CORPUS_DIR", "corpus/placeholder")))
-    notices = [FAKE_MODEL_NOTICE]
+    notices = [REAL_MODEL_NOTICE if is_real() else FAKE_MODEL_NOTICE]
     if documents[0].placeholder:
         notices.append(PLACEHOLDER_NOTICE)
     return create_app(
         SearchIndex(chunk_corpus(documents)),
-        fake_client(quote_top_passage),
+        make_client(),
         QuestionLimiter(),
         tuple(notices),
         os.environ.get("CLIENT_IP_HEADER") or None,

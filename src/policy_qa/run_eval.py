@@ -1,7 +1,7 @@
 """Run the evaluation questions through the app, and score a finished run.
 
-It uses the fake model. The real one is connected only once the owner approves
-the first API call. How to use it is in eval/README.md.
+It uses the fake model unless the settings in `policy_qa.model` say otherwise.
+How to use it is in eval/README.md.
 """
 
 import argparse
@@ -17,7 +17,16 @@ from typing import Any
 
 import anthropic
 
-from policy_qa.answer import PASSAGES, ModelUnavailableError, Outcome, answer_question
+from policy_qa.answer import (
+    EFFORT,
+    MAX_QUESTION_CHARS,
+    MODEL,
+    PASSAGES,
+    SYSTEM_PROMPT,
+    ModelUnavailableError,
+    Outcome,
+    answer_question,
+)
 from policy_qa.chunking import Chunk, chunk_corpus
 from policy_qa.documents import DocumentError, load_corpus
 from policy_qa.evaluation import (
@@ -35,7 +44,13 @@ from policy_qa.evaluation import (
     report,
     unsupported_sentences,
 )
-from policy_qa.fake_model import fake_client, quote_top_passage
+from policy_qa.model import (
+    ModelSettingError,
+    cost,
+    is_real,
+    make_client,
+    most_a_question_can_cost,
+)
 from policy_qa.search import SearchIndex
 
 RUNS = Path("eval/runs")
@@ -184,13 +199,24 @@ def score(folder: Path) -> str:
         raise EvaluationError("the run is not finished")
     write_sheets(folder, questions, results)
     settings = ", ".join(f"{name}: {value}" for name, value in run["settings"].items())
-    return f"{settings}\n\n{report(questions, results, *read_labels(folder))}"
+    text = f"{settings}\n\n{report(questions, results, *read_labels(folder))}"
+    if run["settings"]["model"] == FAKE:
+        return text
+    spent = cost(sum(r.input_tokens for r in results), sum(r.output_tokens for r in results))
+    return f"{text}\nCost: ${spent:.4f}"
 
 
-def run_file(path: Path, name: str, corpus: Path, runs: Path = RUNS) -> Path:
+def cost_ceiling(chunks: Sequence[Chunk], questions: int) -> float:
+    """The most a run could cost, if every question got the longest passages."""
+    longest = sorted((len(chunk.search_text) for chunk in chunks), reverse=True)[:PASSAGES]
+    request = len(SYSTEM_PROMPT) + sum(longest) + MAX_QUESTION_CHARS + 4_000  # API additions
+    return questions * most_a_question_can_cost(request)
+
+
+def run_file(path: Path, name: str, corpus: Path, runs: Path = RUNS, max_cost: float = 0.0) -> Path:
     is_test = path.stem == "test"
-    if path.stem not in {"dev", "test"}:
-        raise EvaluationError("the question file must be named dev.csv or test.csv")
+    if path.stem not in {"dev", "test", "attacks"}:
+        raise EvaluationError("the question file must be named dev.csv, test.csv or attacks.csv")
     if is_test != (name == "test"):
         raise EvaluationError("the test set, and only the test set, uses the run name 'test'")
     if not re.fullmatch(r"[\w-]+", name):
@@ -198,12 +224,12 @@ def run_file(path: Path, name: str, corpus: Path, runs: Path = RUNS) -> Path:
     chunks = chunk_corpus(load_corpus(corpus))
     questions = load_questions(path, chunks)
     other = path.with_name("dev.csv" if is_test else "test.csv")
-    if other.exists():
+    if other.exists() and path.stem != "attacks":
         check_split(questions, load_questions(other, chunks))
     if is_test:
         check_frozen()
     settings = {
-        "model": FAKE,
+        "model": f"{MODEL}, effort {EFFORT}" if is_real() else FAKE,
         "commit": _git("rev-parse", "--short=12", "HEAD"),
         "code": _fingerprint(
             file.read_text(encoding="utf-8") for file in sorted(Path(__file__).parent.glob("*.py"))
@@ -211,7 +237,13 @@ def run_file(path: Path, name: str, corpus: Path, runs: Path = RUNS) -> Path:
         "passages": _fingerprint(chunk.search_text for chunk in chunks),
     }
     folder = runs / name
-    run_questions(questions, chunks, fake_client(quote_top_passage), folder, settings)
+    ceiling = cost_ceiling(chunks, len(questions))
+    if is_real() and ceiling > max_cost:
+        raise EvaluationError(
+            f"this run costs real money, at most ${ceiling:.2f}. "
+            f"To allow it, add --max-cost {ceiling + 0.005:.2f}"
+        )
+    run_questions(questions, chunks, make_client(), folder, settings)
     return folder
 
 
@@ -222,18 +254,19 @@ def main() -> None:
     run.add_argument("questions", type=Path)
     run.add_argument("name", help="a name for this run")
     run.add_argument("--corpus", type=Path, default=Path("corpus/placeholder"))
+    run.add_argument("--max-cost", type=float, default=0.0, help="dollars, for the real model")
     scoring = commands.add_parser("score", help="score a run, with any hand-check labels")
     scoring.add_argument("name")
     args = parser.parse_args()
     try:
         if args.command == "run":
-            folder = run_file(args.questions, args.name, args.corpus)
+            folder = run_file(args.questions, args.name, args.corpus, max_cost=args.max_cost)
         else:
             folder = RUNS / args.name
         print(score(folder))
     except ModelUnavailableError as error:
         raise SystemExit(f"The model stopped answering ({error}). Run it again to go on.") from None
-    except (EvaluationError, DocumentError, OSError) as error:
+    except (EvaluationError, DocumentError, ModelSettingError, OSError) as error:
         raise SystemExit(f"Stopped: {error}") from None
     print(f"\nHand-check files: {folder}")
 

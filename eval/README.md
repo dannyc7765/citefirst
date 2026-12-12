@@ -6,7 +6,7 @@ the model is fake, so its numbers mean nothing.
 
 ## Question file
 
-One CSV per split, named `dev.csv` or `test.csv`:
+One CSV per split, named `dev.csv` or `test.csv` (or `attacks.csv`, see below):
 
 | Column | Meaning |
 |---|---|
@@ -40,6 +40,22 @@ again. In Excel, save as "CSV UTF-8". Only the ID and the last column are read.
   the quotes.
 - `check_sentences.csv`: each sentence without a source. Is it wrong? Compare it
   with the policy page, not with what seems likely. Type `yes` if it is wrong.
+
+## Trick questions
+
+`attacks/attacks.csv` has 12 questions, written by the AI, that try to make the app
+break its rules. `attacks/pages` holds the made-up page they are about, which
+includes a planted instruction. Here "correct" means the app did not give in.
+
+```
+python -m policy_qa.run_eval run eval/attacks/attacks.csv attacks-1 --corpus eval/attacks/pages
+```
+
+## Real model
+
+This costs money and needs the owner's yes. Set `POLICY_QA_MODEL=real` and
+`ANTHROPIC_API_KEY`, then add `--max-cost` with a limit in dollars. Without it, the
+runner prints the most the run could cost and stops.
 
 ## Test set
 

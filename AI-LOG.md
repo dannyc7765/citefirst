@@ -62,3 +62,5 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   bug that separated table values from their row labels.
 - 2026-12-12: Built Day 6, the evaluation runner, and wrote 12 practice questions
   about the made-up pages. Found and fixed a bug that hid some unsourced sentences.
+- 2026-12-12: Built Day 7: trick-question tests, and the real model connection,
+  switched off. No API calls were made.

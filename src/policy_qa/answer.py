@@ -5,9 +5,11 @@ quote that really is in a passage we sent.
 """
 
 import re
+import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import Literal
 
 import anthropic
 from anthropic.types import DocumentBlockParam, Message, TextBlock, TextBlockParam
@@ -16,6 +18,7 @@ from policy_qa.chunking import Chunk
 from policy_qa.search import SearchIndex
 
 MODEL = "claude-haiku-5-5"
+EFFORT: Literal["low"] = "low"
 MAX_QUESTION_CHARS = 500
 MAX_TOKENS = 2000  # includes the model's thinking, so it is well above the answer length
 PASSAGES = 5
@@ -141,7 +144,12 @@ class Answer:
 
 
 def clean_question(question: str) -> str:
-    question = question.strip()
+    # Drop invisible characters, which can hide instructions from a person reading.
+    question = "".join(
+        c
+        for c in question
+        if c in "\n\t" or unicodedata.category(c) not in {"Cc", "Cf", "Co", "Cs"}
+    ).strip()
     if not question:
         raise QuestionError("Please type a question.")
     if len(question) > MAX_QUESTION_CHARS:
@@ -159,7 +167,7 @@ def answer_question(question: str, index: SearchIndex, client: anthropic.Anthrop
         message = limited.messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
-            output_config={"effort": "low"},
+            output_config={"effort": EFFORT},
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": _user_content(question, chunks)}],
         )

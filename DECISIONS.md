@@ -134,6 +134,16 @@ uncited text mid-sentence. Risk: a half-cited sentence counts as supported, so
 the metric can miss some made-up details. Unclear sentence ends are split, so
 that an unsourced sentence is not hidden inside a sourced one.
 
+**A9. No separate screening of questions.** Anthropic's guide suggests checking
+inputs with a second model call. Why not here: the app has no tools, secrets or
+private data to reach, and a screen adds cost, delay and wrong refusals. Invisible
+characters are removed, because they can hide instructions. Revisit this if the
+attack run shows a problem.
+
+**Open question on tables.** The API quotes plain text by sentence, and a table has
+no sentence ends, so it may be quoted as one long block. Check this in the first
+real run.
+
 ## Evaluation
 
 **V1. Unsupported sentence rate.** Two numbers: the share of sentences without a
@@ -160,6 +170,18 @@ one run should not mix two versions. `test.csv` also needs a commit tagged
 `frozen-...`, so the test set is not used for tuning. Alternative: rely on
 discipline.
 
+**V5. A paid run must name its spending limit.** The runner works out the most the
+run could cost and refuses to start unless `--max-cost` covers it. The ceiling
+assumes long replies and a paid retry, so real cost should be well below it.
+Alternative: rely on the $5 Console limit alone.
+
+**V6. Trick questions are tested in two ways.** Automated tests use a fake model
+that always obeys the attacker, to show what the code stops by itself: answers
+without a real quote are never shown, and a false sentence beside a real quote is
+labelled. `eval/attacks` then measures how often the real model obeys, and its
+made-up page has a planted instruction. Limit: code cannot catch a false sentence
+that the model attaches to a real quote. Only hand-checking finds that.
+
 ## Web app
 
 **W1. Rolling limits in memory: 10 per hour per visitor, 200 per 24 hours in
@@ -178,9 +200,10 @@ another network had its own allowance. Test again if the host changes.
 off because it records addresses. Addresses are kept in memory until the first
 accepted or refused question after they are an hour old.
 
-**W4. Only the fake model is connected, and the page says so.** Why: no setting
-can start paid calls by accident before the owner approves them. The page's
-privacy text must mention Anthropic when the real model is connected.
+**W4. The fake model is the default. The real one needs two settings.** They are
+`POLICY_QA_MODEL=real` and `ANTHROPIC_API_KEY`. Why: one mistake cannot start paid
+calls. The page says which model is in use, and once it is real, that questions go
+to Anthropic. Using `real` anywhere still needs the owner's yes.
 
 **W5. Hosting settings live in `render.yaml`.** Free plan, deployed from `main`
 only after CI passes. Why: the settings are reviewed and versioned like code, and
