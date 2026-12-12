@@ -2,6 +2,7 @@
 
 import json
 import shutil
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -33,10 +34,19 @@ def folder(tmp_path: Path) -> Path:
 
 def test_grader_sees_the_reference_and_numbered_sentences() -> None:
     answer = result("y", ("One.", True), ("Extra.", False))
-    text = grading_text(YES, answer, "PAGE", "2026-12-12")
+    text = grading_text(YES, answer, {"t": "PAGE"}, "2026-12-12")
     assert "CAN be answered. Reference answer: One" in text
     assert '[0] One.\n    quote: "One rule."\n[1] Extra.\n    no quotes' in text
-    assert "CANNOT be answered" in grading_text(NO, answer, "PAGE", "2026-12-12")
+    assert "CANNOT be answered" in grading_text(NO, answer, {"t": "PAGE"}, "2026-12-12")
+
+
+def test_grader_sees_every_page_the_answer_quotes() -> None:
+    """It once saw only the expected page, and called true quotes from others made up."""
+    elsewhere = replace(YES, page="u")
+    text = grading_text(elsewhere, result("y", ("One.", True)), {"t": "T", "u": "U"}, "x")
+    assert "<source_page>\nU\n" in text and "<source_page>\nT\n" in text
+    text = grading_text(YES, result("y", ("One.", True)), {"t": "T", "u": "U"}, "x")
+    assert text.count("<source_page>") == 1
 
 
 def test_grade_is_checked_against_the_answer() -> None:
@@ -80,6 +90,8 @@ def test_known_cases_are_valid() -> None:
         question = Question(**case["question"], origin="owner")
         page = (ROOT / f"corpus/emory/{question.page}.md").read_text(encoding="utf-8")
         assert question.evidence in page
+        quoted = case.get("quoted_page", question.page)
+        page = (ROOT / f"corpus/emory/{quoted}.md").read_text(encoding="utf-8")
         assert all(quote in page for _, quotes in case["answer"] for quote in quotes)
 
 

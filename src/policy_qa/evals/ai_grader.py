@@ -2,14 +2,15 @@
 
 python -m policy_qa.evals.ai_grader eval/runs/dev-1 --max-cost 0.50
 
-The grader sees the question, the reference answer, the source page and the app's
-answer with its quotes. It is told nothing about which version of the app wrote the
+The grader sees the question, the reference answer, the pages it needs and the
+app's answer with its quotes. It is told nothing about which version of the app wrote the
 answer. How far it can be trusted is measured in two ways: known cases in
 tests (see --self-test), and agreement with blind grades by a person.
 """
 
 import argparse
 import json
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Literal
 
@@ -71,7 +72,19 @@ SCHEMA: dict[str, Any] = {
 }
 
 
-def grading_text(question: Question, result: Result, page: str, today: str) -> str:
+def grading_text(question: Question, result: Result, pages: Mapping[str, str], today: str) -> str:
+    """What the grader reads: every page the answer quotes, not only the expected one."""
+    page = pages.get(question.page, "(no page is close to this question)")
+    quoted = {quote.page for sentence in result.sentences for quote in sentence.quotes}
+    others = "".join(
+        f"<source_page>\n{pages[name]}\n</source_page>\n\n"
+        for name in sorted(quoted - {question.page})
+    )
+    if others:
+        others = (
+            "The answer also quotes these pages of the same site. They are source pages too:\n"
+            + others
+        )
     if question.answerable:
         reference = (
             f"CAN be answered. Reference answer: {question.expected}\n"
@@ -84,7 +97,7 @@ def grading_text(question: Question, result: Result, page: str, today: str) -> s
         lines.append(f"[{number}] {sentence.text}")
         lines += [f'    quote: "{quote.text}"' for quote in sentence.quotes] or ["    no quotes"]
     return (
-        f"<source_page>\n{page}\n</source_page>\n\n<question>\n{question.question}\n</question>\n\n"
+        f"<source_page>\n{page}\n</source_page>\n\n{others}<question>\n{question.question}\n</question>\n\n"
         f"<today>{today}</today>\n\n<reference>\n{reference}\n</reference>\n\n"
         "<answer>\n" + "\n".join(lines) + "\n</answer>"
     )
@@ -132,11 +145,11 @@ def grade(
     client: anthropic.Anthropic,
     question: Question,
     result: Result,
-    page: str,
+    pages: Mapping[str, str],
     today: str,
     budget: Budget,
 ) -> Grade:
-    text = grading_text(question, result, page, today)
+    text = grading_text(question, result, pages, today)
     budget.check(len(RUBRIC) + len(text) + 2_000)
     message = client.with_options(timeout=120, max_retries=2).messages.create(
         model=GRADER,
@@ -163,8 +176,7 @@ def grade_run(client: anthropic.Anthropic, folder: Path, corpus: Path, budget: B
     for result in read_results(folder):
         if result.answered and result.id not in done:
             question = by_id[result.id]
-            page = pages.get(question.page, "(no page is close to this question)")
-            graded = grade(client, question, result, page, settings["today"], budget)
+            graded = grade(client, question, result, pages, settings["today"], budget)
             append(folder / AI_GRADES, graded)
 
 
@@ -175,11 +187,17 @@ def self_test(client: anthropic.Anthropic, path: Path, corpus: Path, budget: Bud
     for case in json.loads(path.read_text(encoding="utf-8")):
         question = Question(**case["question"], origin="AI-drafted (read the pages)")
         sentences = tuple(
-            SavedSentence(text, tuple(SavedQuote(question.page, "", quote) for quote in quotes))
+            SavedSentence(
+                text,
+                tuple(
+                    SavedQuote(case.get("quoted_page", question.page), "", quote)
+                    for quote in quotes
+                ),
+            )
             for text, quotes in case["answer"]
         )
         result = Result(question.id, Outcome.ANSWERED, sentences, 1, 0, 0, 0.0)
-        got = grade(client, question, result, pages[question.page], "2026-12-12", budget)
+        got = grade(client, question, result, pages, "2026-12-12", budget)
         want = case["grade"]
         ok = (got.correct, list(got.bad_citations), list(got.false_unsourced)) == (
             want["correct"],

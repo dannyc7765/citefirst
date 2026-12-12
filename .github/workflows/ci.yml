@@ -15,10 +15,22 @@ jobs:
           python-version: "3.12"
       # No API key here: tests use made-up documents and never call a paid API.
       - run: pip install -e ".[dev]"
-      - run: ruff check src tests
-      - run: ruff format --check src tests
+      - run: ruff check src tests e2e
+      - run: ruff format --check src tests e2e
       - run: mypy
-      - run: pytest -q
+      - run: pytest -q --cov --cov-report=term
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,e2e]"
+      - run: playwright install --with-deps chromium
+      - run: pytest e2e -q
 
   secret-scan:
     runs-on: ubuntu-latest

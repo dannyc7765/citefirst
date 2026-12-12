@@ -60,6 +60,7 @@ function show() {
   if (q.url) { const a = add(ref, "a", "Open the page", "small"); a.href = q.url; a.target = "_blank"; a.rel = "noopener"; }
   const ans = add(main, "div", "", "box");
   add(ans, "h2", "The app's answer, with its quotes");
+  add(ans, "p", "Every quote is a checked copy from an Emory page, maybe not the page above.", "small");
   for (const s of q.sentences) {
     add(ans, "div", s.text + (s.quotes.length ? "" : "  (no source)"));
     for (const t of s.quotes) add(ans, "blockquote", t);

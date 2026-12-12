@@ -1,0 +1,1012 @@
+{
+ "settings": {
+  "model": "claude-haiku-5-5, effort low",
+  "documents": "search results",
+  "commit": "5bb35c315c36",
+  "code": "83af76be412b1ba1",
+  "corpus": "95418c27de42ab78",
+  "today": "2026-12-12"
+ },
+ "questions": [
+  {
+   "id": "t001",
+   "question": "what software do cs professors use to catch copied code?",
+   "answerable": false,
+   "page": "cs-academic-integrity",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t002",
+   "question": "can i still get an emory grant if i stay a 9th semester to finish a second major?",
+   "answerable": true,
+   "page": "college-financialaid",
+   "evidence": "However, you are no longer eligible for Emory aid.",
+   "expected": "No. Only federal loans, work study and grants may be considered",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t003",
+   "question": "do i have to report a classmate if i see them cheating",
+   "answerable": true,
+   "page": "college-honorcode",
+   "evidence": "is responsible for promptly notifying the course instructor, a member of the Honor Council, the Honor Code administrator, or the dean",
+   "expected": "Yes. Anyone who witnesses apparent misconduct is responsible for promptly reporting it",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t004",
+   "question": "where do i find my degree tracker",
+   "answerable": true,
+   "page": "college-degreetracker",
+   "evidence": "OPUS > Academic Progress Tile > Degree Audit/Degree Tracker",
+   "expected": "In OPUS: Academic Progress tile, then Degree Audit/Degree Tracker",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t005",
+   "question": "how do i apply for retroactive withdrawal",
+   "answerable": true,
+   "page": "college-retroactive-academic-relief",
+   "evidence": "may petition the Committee on Academic Standards for retroactive academic relief",
+   "expected": "Petition the Committee on Academic Standards, with supporting documentation of a compelling reason",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t006",
+   "question": "how long after graduation does it take to get my diploma",
+   "answerable": false,
+   "page": "college-graduation",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t007",
+   "question": "if i start at agnes scott how many years does the cs dual degree take?",
+   "answerable": false,
+   "page": "degreereqs-dual",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": "inference trap"
+  },
+  {
+   "id": "t008",
+   "question": "how many days after grades post can i appeal a grade",
+   "answerable": false,
+   "page": "college-grading",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t009",
+   "question": "what documents do i submit for the pe waiver",
+   "answerable": false,
+   "page": "college-pe-waiver-veterans",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t010",
+   "question": "does the cs ba require calculus",
+   "answerable": true,
+   "page": "cs-ba",
+   "evidence": "Math 111 | Calculus I",
+   "expected": "Yes: Math 111 and Math 112",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t011",
+   "question": "i forgot to sign the honor pledge on my exam, did i break the honor code?",
+   "answerable": true,
+   "page": "college-honorcode",
+   "evidence": "Failure to sign the Honor Code pledge is neither an offence against the Honor Code",
+   "expected": "No",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t012",
+   "question": "does retroactive withdrawal remove the tuition charge",
+   "answerable": false,
+   "page": "college-retroactive-academic-relief",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t013",
+   "question": "do study abroad credits count toward residency",
+   "answerable": true,
+   "page": "college-residency",
+   "evidence": "including approved study abroad programs",
+   "expected": "Approved study abroad programs are exempt from the residency rule, so they don't break it",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t014",
+   "question": "if i get a permission code for a cs class am i guaranteed a spot?",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "No, permission codes do not guarantee seats.",
+   "expected": "No. If the course is full the code puts you on the waitlist",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t015",
+   "question": "how often do academic suspension appeals get approved?",
+   "answerable": false,
+   "page": "college-academicstanding",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t016",
+   "question": "will calc 1 from georgia state count as math 111?",
+   "answerable": false,
+   "page": "college-transient-study",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t017",
+   "question": "if i admit to the honor code violation can i still appeal?",
+   "answerable": true,
+   "page": "honorcode-procedures",
+   "evidence": "Students whose cases are resolved through the informal resolution meeting may appeal the sanctions only.",
+   "expected": "Only the sanctions, not the finding",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t018",
+   "question": "i started an exam, felt sick and left. can i retake it?",
+   "answerable": true,
+   "page": "college-absences",
+   "evidence": "A student who takes any part of an exam will not be allowed to make up or retake that exam.",
+   "expected": "No",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t019",
+   "question": "does my minor get printed on my diploma?",
+   "answerable": true,
+   "page": "degreereqs-programs",
+   "evidence": "Such recognition does not appear on Emory diplomas but is shown on students' transcripts.",
+   "expected": "No, only on the transcript",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t020",
+   "question": "which stats class does the econ/cs major require?",
+   "answerable": true,
+   "page": "cs-economics-computer-science",
+   "evidence": "Econ 220 | Probability and Statistics for Economists with lab",
+   "expected": "Econ 220",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t021",
+   "question": "how long do i have to respond to an honor code charge",
+   "answerable": false,
+   "page": "honorcode-procedures",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t022",
+   "question": "what date does add/drop/swap end this spring?",
+   "answerable": false,
+   "page": "college-changingcourses",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": "inference trap"
+  },
+  {
+   "id": "t023",
+   "question": "can my advisor talk for me at my honor council hearing?",
+   "answerable": true,
+   "page": "honorcode-procedures",
+   "evidence": "may not address the Honor Council directly on the student’s behalf during meetings and hearings",
+   "expected": "No, the advisor can only advise and support",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t024",
+   "question": "i'm a veteran, do i still need PE credits",
+   "answerable": true,
+   "page": "college-pe-waiver-veterans",
+   "evidence": "may receive a waiver from the Physical Education General Education Requirement",
+   "expected": "Veterans (honorably discharged) may get a waiver of the PE requirement; request it from the OUE advisor",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t025",
+   "question": "is there a fee for adding a class late",
+   "answerable": false,
+   "page": "college-changingcourses",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t026",
+   "question": "how many independent study credits can i count toward my degree",
+   "answerable": false,
+   "page": "college-independentstudy",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t027",
+   "question": "what math classes does the econ/cs ba require",
+   "answerable": true,
+   "page": "cs-economics-computer-science",
+   "evidence": "Math 210 | Advanced Calculus for Data Sciences",
+   "expected": "Math 111, Math 210 and Math 221",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t028",
+   "question": "do i keep my student health insurance during a leave of absence?",
+   "answerable": false,
+   "page": "college-leaveofabsence",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t029",
+   "question": "how long does it usually take to get off the waitlist for a cs class?",
+   "answerable": false,
+   "page": "cs-faqs",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t030",
+   "question": "what is the definition of plagiarism in the honor code",
+   "answerable": true,
+   "page": "honorcode-appendices",
+   "evidence": "Plagiarism is the use of someone else's words, ideas, or work without providing proper credit.",
+   "expected": "Using someone else's words, ideas or work without proper credit, intentional or not",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t031",
+   "question": "how much does an official transcript cost",
+   "answerable": true,
+   "page": "college-transcripts",
+   "evidence": "there is no per-transcript fee assessed for transcripts",
+   "expected": "Nothing per transcript; express delivery of paper copies costs a fee",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t032",
+   "question": "can i withdraw from a class while my honor code case is still open?",
+   "answerable": true,
+   "page": "honorcode-procedures",
+   "evidence": "withdraw from a course in which an Honor Council investigation is pending",
+   "expected": "No",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t033",
+   "question": "what gpa do i need to graduate cum laude?",
+   "answerable": false,
+   "page": "college-graduation",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t034",
+   "question": "how long does it take to get a decision on retroactive relief",
+   "answerable": false,
+   "page": "college-retroactive-academic-relief",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t035",
+   "question": "what day do cs permission codes go out this spring?",
+   "answerable": false,
+   "page": "cs-faqs",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t036",
+   "question": "i have 95 credits, can i switch from the cs bs to the cs ba without going through oue?",
+   "answerable": true,
+   "page": "college-degreereqs",
+   "evidence": "A student may switch from the BS version of a program to the BA version without approval from OUE.",
+   "expected": "Yes, BS to BA is the exception to the 90-credit rule",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t037",
+   "question": "how do i get into a full cs class",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "All undergraduate courses have waitlists for when enrollment requests exceed course capacity.",
+   "expected": "Through the waitlist. There is no manual overload",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t038",
+   "question": "what grade do i need in cs 170 to take cs 171?",
+   "answerable": false,
+   "page": "cs-faqs",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": "inference trap"
+  },
+  {
+   "id": "t039",
+   "question": "does my financial aid change if i drop below 12 credits",
+   "answerable": false,
+   "page": "college-financialaid",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t040",
+   "question": "how many times can i use retroactive academic relief",
+   "answerable": true,
+   "page": "college-retroactive-academic-relief",
+   "evidence": "for one semester only during their career in Emory College of Arts and Sciences",
+   "expected": "Normally for one semester only",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t041",
+   "question": "am i allowed to look at old solutions from previous semesters",
+   "answerable": true,
+   "page": "cs-academic-integrity",
+   "evidence": "Submissions based on other students solutions in prior offerings of the course specifically violate these guidelines",
+   "expected": "No. Submissions based on other students' solutions from earlier offerings violate the policy",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t042",
+   "question": "will my professor be told the outcome of the hearing",
+   "answerable": false,
+   "page": "honorcode-procedures",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t043",
+   "question": "does a doctor's note have to be on letterhead to excuse a missed exam",
+   "answerable": false,
+   "page": "college-absences",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t044",
+   "question": "how many days does the honor council have to schedule a hearing",
+   "answerable": false,
+   "page": "honorcode-procedures",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t045",
+   "question": "how long does it take to get an official transcript sent",
+   "answerable": false,
+   "page": "college-transcripts",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t046",
+   "question": "what's the average starting salary for emory cs grads?",
+   "answerable": false,
+   "page": "cs-overview",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t047",
+   "question": "can i add a math minor to the joint math/cs major?",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "the Math/CS major cannot be combined with another Math major/minor",
+   "expected": "No",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t048",
+   "question": "what gpa do i need for georgia tech to accept me in the dual degree?",
+   "answerable": false,
+   "page": "degreereqs-dual",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t049",
+   "question": "how many math courses are required for math/cs",
+   "answerable": true,
+   "page": "cs-math-cs-major",
+   "evidence": "Math 315 | Numerical Analysis",
+   "expected": "Six: Math 111, 112, 221, 315 and two chosen from a list",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t050",
+   "question": "i missed a midterm worth 15% because i was sick, does oue have to approve the makeup?",
+   "answerable": true,
+   "page": "college-absences",
+   "evidence": "For exams worth less than 20%, OUE will not be involved",
+   "expected": "No, below 20% the instructor decides",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t051",
+   "question": "can i get a transcript if i have a hold on my account",
+   "answerable": true,
+   "page": "college-transcripts",
+   "evidence": "Transcripts will not be issued if a student’s record shows financial indebtedness to Emory University",
+   "expected": "No, not if you owe Emory money or have a disciplinary hold on the transcript",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t052",
+   "question": "does playing a varsity sport count for the pe credit?",
+   "answerable": false,
+   "page": "college-pe-waiver-veterans",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t053",
+   "question": "if i go on involuntary leave in october what month can i come back?",
+   "answerable": false,
+   "page": "college-leaveofabsence",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": "inference trap"
+  },
+  {
+   "id": "t054",
+   "question": "i have 70 credits, how many credits can i earn at another us college?",
+   "answerable": true,
+   "page": "college-transient-study",
+   "evidence": "may receive up to 16 semester hours and one semester of residence credit",
+   "expected": "Up to 16 hours, for advanced courses, in good standing and approved in advance",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t055",
+   "question": "how many classes can i take pass/fail and still graduate",
+   "answerable": true,
+   "page": "college-satisfactory-unsatisfactory-courses",
+   "evidence": "up to twenty of the total credit hours required for graduation",
+   "expected": "Up to 20 credit hours (the limit is in hours, not classes)",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t056",
+   "question": "will my name stay private if i file a complaint about a professor?",
+   "answerable": false,
+   "page": "college-student-complaints",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t057",
+   "question": "can i take a ger class s/u?",
+   "answerable": true,
+   "page": "college-satisfactory-unsatisfactory-courses",
+   "evidence": "No course used to satisfy general education requirements may be taken on an S/U basis, except for physical education courses and ECS 101: Emory Essentials.",
+   "expected": "No, except PE and ECS 101 (and Experience & Application courses offered only S/U)",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t058",
+   "question": "do i get tuition refunded if i'm placed on involuntary leave",
+   "answerable": false,
+   "page": "college-leaveofabsence",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t059",
+   "question": "how much is express delivery for a paper transcript?",
+   "answerable": false,
+   "page": "college-transcripts",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t060",
+   "question": "do my last 30 credits have to be at emory",
+   "answerable": true,
+   "page": "college-residency",
+   "evidence": "must complete their last sixty-four credit hours in residence at Emory College",
+   "expected": "It's more than that: the last 64 credit hours (54 for Oxford continuees)",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t061",
+   "question": "how many guest tickets do i get for commencement?",
+   "answerable": false,
+   "page": "college-graduation",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t062",
+   "question": "how many credits do i need to keep my aid if i'm on a reduced course load",
+   "answerable": false,
+   "page": "college-financialaid",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t063",
+   "question": "how many students are found responsible for cheating each year?",
+   "answerable": false,
+   "page": "college-honorcode",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t064",
+   "question": "can i take cs 253 and cs 255 in the same semester",
+   "answerable": false,
+   "page": "cs-faqs",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t065",
+   "question": "im in the business school, how do i declare a cs minor?",
+   "answerable": true,
+   "page": "cs-declaring-a-major-minor",
+   "evidence": "Students of the Business School follow a different declaration procedure using a paper/PDF form.",
+   "expected": "With a paper/PDF form; contact the undergraduate staff at Goizueta",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t066",
+   "question": "is the econ/cs ba a stem degree for opt?",
+   "answerable": false,
+   "page": "cs-economics-computer-science",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t067",
+   "question": "if my suspension appeal gets approved how often do i meet with the success coach?",
+   "answerable": true,
+   "page": "college-academicstanding",
+   "evidence": "Meet weekly with their Staff Academic Success Coach throughout the semester.",
+   "expected": "Weekly",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t068",
+   "question": "how long does oue take to decide if i can change my major after 90 credits?",
+   "answerable": false,
+   "page": "college-degreereqs",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t069",
+   "question": "what happens to my visa if i'm an international student on involuntary leave",
+   "answerable": false,
+   "page": "college-leaveofabsence",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t070",
+   "question": "how long is an honor code record kept",
+   "answerable": false,
+   "page": "college-honorcode",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t071",
+   "question": "what form do i need to declare the cs minor",
+   "answerable": true,
+   "page": "cs-declaring-a-major-minor",
+   "evidence": "Students can declare a major/minor through OPUS under the Course Planning and Enrollment tile.",
+   "expected": "The one in OPUS, under Course Planning and Enrollment (business students use a paper/PDF form)",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t072",
+   "question": "does the whole honor council panel have to agree to find me responsible?",
+   "answerable": true,
+   "page": "honorcode-procedures",
+   "evidence": "must determine by a unanimous vote of the hearing board that there is clear and convincing evidence of a violation",
+   "expected": "Yes, unanimous",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t073",
+   "question": "how many semesters do i have to be at emory to graduate",
+   "answerable": true,
+   "page": "college-graduation",
+   "evidence": "The four semesters of residence immediately prior to graduation must be taken in Emory College.",
+   "expected": "The last four semesters (last 64 hours); Oxford continuees at least three semesters",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t074",
+   "question": "what percent of emory cs majors go to grad school?",
+   "answerable": false,
+   "page": "cs-overview",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": "inference trap"
+  },
+  {
+   "id": "t075",
+   "question": "can an f1 student on probation lose their visa status",
+   "answerable": false,
+   "page": "college-academicstanding",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t076",
+   "question": "if i'm on probation can i still hold an officer position in a club",
+   "answerable": false,
+   "page": "college-academicstanding",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t077",
+   "question": "can i use math 361 for one of my cs bs electives?",
+   "answerable": true,
+   "page": "cs-bs",
+   "evidence": "only one of the following Math courses may be substituted for one 300-level CS course",
+   "expected": "Yes, one listed Math course (361 is listed) can replace one 300-level CS elective",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t078",
+   "question": "i got an S in cs 170, can i still take cs 171?",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "Yes, an S grade can be used as a prerequisite.",
+   "expected": "Yes, an S satisfies a prerequisite",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t079",
+   "question": "im a cs ba major and not in honors or 4+1, can i take a graduate cs class?",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "The only undergraduate students permitted to enroll in a graduate course are:",
+   "expected": "No, only Honors and 4+1 students can",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t080",
+   "question": "what's the deadline to register for an independent study",
+   "answerable": false,
+   "page": "college-independentstudy",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t081",
+   "question": "does an honor code violation show up on my transcript",
+   "answerable": false,
+   "page": "college-honorcode",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t082",
+   "question": "what are the office hours for cs advising",
+   "answerable": false,
+   "page": "cs-advisors-contacts",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t083",
+   "question": "is cs 253 required for the bs",
+   "answerable": true,
+   "page": "cs-bs",
+   "evidence": "CS 253 | Data Structures and Algorithms",
+   "expected": "Yes",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t084",
+   "question": "can i take a transient class if i'm on probation",
+   "answerable": true,
+   "page": "college-transient-study",
+   "evidence": "must not be on academic probation after the completion of spring semester",
+   "expected": "No, for domestic summer study you must not be on probation after spring",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t085",
+   "question": "does an A- count as 3.7 or 4.0",
+   "answerable": true,
+   "page": "college-grading",
+   "evidence": "A- = 3.7",
+   "expected": "3.7",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t086",
+   "question": "when is the transcript from my summer class at another college due?",
+   "answerable": true,
+   "page": "college-transient-study",
+   "evidence": "A final transcript for any summer coursework must be submitted by October 1",
+   "expected": "October 1 right after that summer",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t087",
+   "question": "how many classes can i miss before i fail the course?",
+   "answerable": false,
+   "page": "college-absences",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t088",
+   "question": "if i get the rotc pe waiver how many credits do i need to graduate?",
+   "answerable": true,
+   "page": "college-pe-waiver-veterans",
+   "evidence": "will be required to complete 125 total credit hours required for graduation",
+   "expected": "125",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t089",
+   "question": "my professor entered the wrong grade two years ago, can it still be fixed?",
+   "answerable": true,
+   "page": "college-grading",
+   "evidence": "After one year has passed, grade changes require the approval of the Senior Associate Dean for Undergraduate Education",
+   "expected": "Only with approval of the Senior Associate Dean for Undergraduate Education",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t090",
+   "question": "how many weeks does an honor code case take from start to finish?",
+   "answerable": false,
+   "page": "honorcode-procedures",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": "inference trap"
+  },
+  {
+   "id": "t091",
+   "question": "can i finish the math/cs major in three years?",
+   "answerable": false,
+   "page": "cs-math-cs-major",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": "inference trap"
+  },
+  {
+   "id": "t092",
+   "question": "does cs 323 count as an elective for the ai concentration?",
+   "answerable": true,
+   "page": "cs-bs-ai-concentration",
+   "evidence": "cannot be used as an elective for the CS BS, AI Conc.",
+   "expected": "No, CS 323 is only for the AI minor",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t093",
+   "question": "can i take the prereq at the same time as the cs class that needs it?",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "This includes taking the prerequisite course(s) concurrently.",
+   "expected": "No, the prerequisite must be finished first",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t094",
+   "question": "can i do research for credit in cs",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "students can use 3 credits of CS 497R",
+   "expected": "Yes, CS 497R; 3 credits can replace a CS major elective",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t095",
+   "question": "can i take summer classes at another school and transfer them",
+   "answerable": true,
+   "page": "college-transient-study",
+   "evidence": "must secure written permission from the Office for Undergraduate Education before the end of the preceding spring semester",
+   "expected": "Yes, with written permission from OUE before the end of the preceding spring semester",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t096",
+   "question": "who has to sign the independent study form",
+   "answerable": false,
+   "page": "college-independentstudy",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t097",
+   "question": "how long does it take to get a mistake on my degree tracker fixed?",
+   "answerable": false,
+   "page": "college-degreetracker",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "t098",
+   "question": "do i need my advisor's approval to add a class after the deadline",
+   "answerable": false,
+   "page": "college-changingcourses",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t099",
+   "question": "how do i order an official transcript",
+   "answerable": true,
+   "page": "college-transcripts",
+   "evidence": "Students may order official academic transcripts online through OPUS.",
+   "expected": "Online through OPUS",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  },
+  {
+   "id": "t100",
+   "question": "how many credits do i need to complete each semester to not be on probation",
+   "answerable": true,
+   "page": "college-academicstanding",
+   "evidence": "students must earn credits toward completing 30 hours for every two regular, full-time semesters",
+   "expected": "30 credit hours for every two regular full-time semesters (30, 60 and 90 after two, four and six)",
+   "origin": "AI-drafted (no corpus access)",
+   "tag": ""
+  }
+ ]
+}

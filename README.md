@@ -1,62 +1,128 @@
 # CiteFirst
 
-**Status: in progress.** A test version is at https://citefirst.onrender.com/. It
-uses made-up policies and a fake model that repeats the top search result, right
-or wrong. After 15 idle minutes it takes about a minute to wake.
+[![ci](https://github.com/dannyc7765/citefirst/actions/workflows/ci.yml/badge.svg)](https://github.com/dannyc7765/citefirst/actions/workflows/ci.yml)
 
-The goal is a small web app that answers questions from a fixed set of public
-policy pages. Each answer will show the passages it used. When the pages don't
-contain the answer, the app should say "I don't know" instead of guessing. An
-evaluation of about 100 test questions will measure how often that works.
+**Ask about Emory's computer science programs and College policies. Every answer shows the
+exact text it came from, and the app is tested on how often it is wrong.**
 
-> Unofficial student project, not affiliated with or endorsed by any
-> university. Answers may be wrong or outdated. Check the linked source and
-> your advisor before deciding anything. Don't enter personal information.
+**[Try it](https://citefirst.onrender.com/)** · [Results in detail](eval/RESULTS.md) ·
+[Decisions](DECISIONS.md) · [How AI was used](AI-LOG.md) · [Security and privacy](SECURITY.md)
 
-## What exists now
+![A question is answered with quotes from two pages, and a second one gets "I don't know" with the closest pages](docs/demo.gif)
 
-- A strict document loader
-- Passages split along each page's headings, and BM25 keyword search over them
-- Six **made-up** documents about a fictional university, in `corpus/placeholder/`
-- Answering code with checked quotes and "I don't know"
-- A web page that labels sentences without a source, with limits of 10 questions
-  an hour per visitor and 100 a day in total
-- An [evaluation runner](eval/README.md) with hand-check files. No results yet
-- Tests, and CI that runs ruff, mypy, pytest and a secret scan
+> Unofficial student project, not affiliated with or endorsed by Emory University. Answers
+> may be wrong or outdated. Check the linked source and your advisor before deciding anything.
 
-The live site does not use the real model yet. It has only answered 30 practice
-questions, most of them about made-up pages. The real questions and the results are not done yet.
+## Results
 
-## Run the checks
+<!-- results: made by policy_qa.evals.report -->
 
-Needs Python 3.12 or newer. No API key is needed.
+100 test questions (50 answerable, 50 not), asked once on 2026-12-12 after the code was frozen. Ranges are 95% confidence intervals.
+
+| | CiteFirst | Same model, no documents |
+|---|---|---|
+| **When the pages have the answer** |  |  |
+| Right answer | **82%** (41/50), 69–90% | **2%** (1/50), 0–10% |
+| Wrong answer | **12%** (6/50), 6–24% | **2%** (1/50), 0–10% |
+| Said "I don't know" | **6%** (3/50), 2–16% | **96%** (48/50), 87–99% |
+| **When they don't** |  |  |
+| Made up an answer | **2%** (1/50), 0–10% | **0%** (0/50), 0–7% |
+| **Sources** |  |  |
+| Cited sentences whose quotes back them up | **98%** (103/105), 95–100% | no sources |
+| Sentences that state something without a source | **8%** (11/135), 4–12% | all |
+| **Speed and cost** |  |  |
+| Seconds per question, median (95th percentile) | 1.5 (4.1) | 0.5 (1.6) |
+| Cost per question | $0.0006 | $0.0001 |
+
+Graded by Claude Sonnet 5.5. **Not yet checked by a person:** a blind check of 50 answers is planned.
+
+**The grader was fixed after the test run.** At first it saw only the expected page, so it called true quotes from other pages made up. The answers were not changed. Only the 10 that quote a second page were graded again: 7 went from wrong to right and 0 from right to wrong. The first grading gave 74% right and 8% made up.
+
+<!-- end of results -->
+
+The model declines almost everything without the documents, so nearly all right answers
+come from search and quoting.
+
+### What goes wrong
+
+**Search is the weak point.** In the 50 answerable questions, search missed the needed
+passage 6 times, and all 6 answers failed. When it found the passage, 41 of 44 were right.
+
+| Question | What happened | Cause |
+|---|---|---|
+| "i got an S in cs 170, can i still take cs 171?" | Said "I don't know". The FAQ says yes | Search missed the passage |
+| "does the whole honor council panel have to agree to find me responsible?" | Said the passages don't cover how many votes are needed. The rule is a unanimous vote | Search missed the passage, and the app's wording hides that |
+| "do my last 30 credits have to be at emory" | Began with "No" and then gave the real rule, the last 64 credits | Right rule, misleading first word |
+| "how many days does the honor council have to schedule a hearing" | Rightly said there is no number, then called another 10-day limit "the only" one. There are others | Claimed more than its quotes show |
+
+The practice questions did not show this: on them, search found every passage. The next
+version should add search by meaning, and be measured on new questions.
+
+### Limits of these numbers
+
+- AI wrote all the questions and the reference answers. Half came from a model that saw only
+  page titles, not the pages. No question comes from a real user yet.
+- 100 questions is a small set, so the ranges are wide.
+- The grader and the app use models from the same company.
+- The pages are a copy from 2026-12-12 and can be out of date.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Q[Question] --> L{Limits}
+    L -->|daily limit used up| S2[Search results only]
+    L --> S[Keyword search<br/>46 documents]
+    S -->|no match| I[I don't know<br/>+ closest pages]
+    S -->|top 8 passages| M[Claude Haiku 5.5<br/>answers with citations]
+    M -->|not in the passages| I
+    M -->|outage| S2
+    M --> C{Is each quote<br/>on the page?}
+    C -->|no quote passes| I
+    C -->|yes| A[Answer, sentence by sentence<br/>with quotes and links]
+```
+
+- **Quotes are checked by code, not trusted.** Each one must match our copy of the page, or
+  it isn't shown. Sentences without a source are labelled.
+- **Search is plain BM25** with a small map from students' words to the pages' words.
+- **Costs are capped** by 10 questions an hour per visitor, 100 a day in total, and prepaid
+  credit that can't refill itself.
+- **The test was run once.** The answering code was frozen and tagged before the test
+  questions were written. Dev and test questions share no page. CI fails if the code or the
+  pages no longer match what was measured, or if a number above differs from the result files.
+
+## Engineering
+
+- 230 tests and 12 browser tests, on a phone and a desktop size, with automated
+  accessibility checks. 90% coverage, strict mypy, and a secret scan of the full history.
+- Property-based tests check that no quote missing from a page is ever shown, whatever the
+  model returns.
+- 24 trick questions, some with instructions planted in a page. Results are in
+  [RESULTS.md](eval/RESULTS.md#trick-questions).
+- If the model is down or the daily limit is reached, the site shows search results.
+
+## Run it
+
+Needs Python 3.12. No API key is needed: without one, a fake model repeats the top result.
 
 ```
 python -m venv .venv
 .venv/Scripts/activate        # macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
-ruff check src tests
-ruff format --check src tests
-mypy
 pytest -q
+python -m policy_qa.web       # then open http://127.0.0.1:8000
 ```
 
-## Try it
+[eval/README.md](eval/README.md) explains how to run the evaluation.
 
-No API key is needed. The fake model only repeats the top search result.
+## Who did what
 
-```
-python -m policy_qa.web        # then open http://127.0.0.1:8000
-python -m policy_qa.fake_model "When is the honors thesis due?"
-python -m policy_qa.search "When is the honors thesis due?"
-```
-
-## Authorship
-
-AI tools (Claude Code) wrote the code and documents so far. The owner made the
-project decisions. See [AI-LOG.md](AI-LOG.md) and [DECISIONS.md](DECISIONS.md).
+An AI agent (Claude Code) wrote the code, the tests, the questions and these documents, and
+made most engineering decisions. The owner set the goal, the budget and the rules, got
+Emory's permission to use the pages, and runs the accounts. [AI-LOG.md](AI-LOG.md) is the
+record.
 
 ## License
 
-Code and placeholder documents: [MIT](LICENSE). Any real source pages added
-later keep their own terms and are not covered by it.
+Code and made-up documents: [MIT](LICENSE). The Emory pages in `corpus/emory/` belong to
+Emory University and are not covered by it. See [corpus/README.md](corpus/README.md).

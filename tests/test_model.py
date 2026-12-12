@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from policy_qa import web
 from policy_qa.evals import run as run_eval
 from policy_qa.evals.metrics import EvaluationError
-from policy_qa.model import ModelSettingError, cost, make_client
+from policy_qa.model import Mode, ModelSettingError, cost, make_client, mode
 
 ROOT = Path(__file__).parents[1]
 CORPUS = ROOT / "corpus/placeholder"
@@ -25,9 +25,20 @@ def test_real_needs_a_key(monkeypatch: pytest.MonkeyPatch) -> None:
         make_client()
 
 
+def test_auto_is_real_only_with_a_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("POLICY_QA_MODEL", "auto")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    assert mode() is Mode.SEARCH
+    assert make_client().api_key == "fake-key"
+    monkeypatch.setenv("ANTHROPIC_API_KEY", " ")
+    assert mode() is Mode.SEARCH
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    assert mode() is Mode.REAL
+
+
 def test_unclear_setting_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("POLICY_QA_MODEL", "Real ")
-    with pytest.raises(ModelSettingError, match="fake or real"):
+    with pytest.raises(ModelSettingError, match="fake, real or auto"):
         make_client()
 
 
@@ -51,8 +62,8 @@ def test_page_says_where_questions_go_once_the_model_is_real(
     monkeypatch.setenv("POLICY_QA_MODEL", "real")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
     page = TestClient(web.app_from_environment()).get("/").text
-    assert web.REAL_MODEL_NOTICE in page
-    assert web.FAKE_MODEL_NOTICE not in page
+    assert web.NOTICES[Mode.REAL] in page
+    assert web.NOTICES[Mode.FAKE] not in page
 
 
 def test_cost() -> None:

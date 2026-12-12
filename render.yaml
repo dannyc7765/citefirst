@@ -14,9 +14,12 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.7"
-      # "real" costs money and also needs ANTHROPIC_API_KEY. Owner's yes first.
+      # auto: the real model once ANTHROPIC_API_KEY is set in the dashboard, and
+      # search results only until then.
       - key: POLICY_QA_MODEL
-        value: fake
+        value: auto
+      - key: ANTHROPIC_API_KEY
+        sync: false
       - key: HOST
         value: 0.0.0.0
       # Render's docs don't name a header for the visitor's address. This one was

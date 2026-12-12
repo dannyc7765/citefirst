@@ -261,9 +261,14 @@ cover your own case", and it did so even when they did. Version 4 removed that. 
 is now at its ceiling, so it can't show further gains, and tuning stopped there. The
 test set is the first honest measure.
 
-**A16. Strict mode (A5, V2) is not needed.** In the last three dev runs, none of the 17
-sentences without a source was wrong. V2 asked for hand-checks; these were the AI
-grader's, because the owner's hand-grading is one session on the test answers.
+**A16. Strict mode (A5, V2) stays off, although the test passes one of its limits.** V2
+looks at dev: there, none of the 17 unsourced sentences in the last three runs was wrong.
+On the test, 5 of 30 were wrong (17%), and V2's limit is 10%. All 5 say "the passages I
+found don't cover X" when a page does. All 11 that claim something were right. Strict mode
+would have hidden those 11 answers without fixing the cause, which is search. So the page
+now says under such a sentence that the search did not find it and the pages may still
+cover it. This departs from a rule the owner had agreed to, under the authority given on
+2026-12-12. The grades are the AI grader's.
 
 ## Evaluation
 
@@ -341,6 +346,22 @@ results, and a test fails if the site's code no longer matches what was measured
 **V13. Evaluation code was rebuilt on 2026-12-12.** Hand-check spreadsheets gave way to
 one grading page. A run now continues if only evaluation code changed (V4 said any code).
 
+**V14. The grader was fixed once after the test run.** It had seen only the expected page,
+so it called true quotes from other pages made up. Our code had already matched every quote
+to its page, so this was the grader's mistake. The rubric and the answers were not changed.
+The grader now also gets the other pages an answer quotes, and only the 10 answers with
+such quotes were graded again, whatever their first grade. 7 went from wrong to right, 1
+stayed right and 2 stayed wrong. Right answers went from 74% to 82%, and made-up ones from 8% to 2%. Both are in the
+README, and the first grades are in `eval/results/test/grades_ai_first.jsonl`. Why not keep
+the first: it measures the grader's blind spot, not the app. Two new cases with known
+grades cover this.
+
+**V15. What the test showed that dev did not: search is the weak point.** Dev found 15 of 15
+passages, so S6 and S7 concluded that keyword search was enough. The test found 44 of 50,
+and all 6 misses failed. The app is not changed for launch, because any change would need
+new test questions before its numbers could be trusted. Next: add search by meaning, tune
+it on dev plus these 100 questions, and write a new test set.
+
 ## Web app
 
 **W1. Rolling limits in memory: 10 per hour per visitor, 100 per 24 hours in
@@ -364,10 +385,10 @@ another network had its own allowance. Test again if the host changes.
 off because it records addresses. Addresses are kept in memory until the first
 accepted or refused question after they are an hour old.
 
-**W4. The fake model is the default. The real one needs two settings.** They are
-`POLICY_QA_MODEL=real` and `ANTHROPIC_API_KEY`. Why: one mistake cannot start paid
-calls. The page says which model is in use, and once it is real, that questions go
-to Anthropic. Using `real` anywhere still needs the owner's yes.
+**W4. `POLICY_QA_MODEL` is `auto` on the live site (2026-12-12).** It uses the real model
+once `ANTHROPIC_API_KEY` is set in Render, and only searches until then. So adding the key
+is the launch switch, and removing it is the off switch. On any other computer the fake
+model is the default, and one mistake cannot start paid calls. The page says which is used.
 
 **W5. Hosting settings live in `render.yaml`.** Free plan, deployed from `main`
 only after CI passes. Why: the settings are reviewed and versioned like code, and
@@ -381,3 +402,20 @@ real model goes live, the owner creates `citefirst-prod` and enters it in Render
 themselves. Why: the dev key expiring cannot stop the site, and either key can be
 cancelled without the other. The live key's expiry date must fall after the launch
 month. Alternative: one shared key.
+
+**W7. Search results instead of an error.** If there is no key, the model is down, or the
+100 daily answers are used up, the site shows the best three pages with an excerpt. That
+costs nothing. The hourly limit per visitor still refuses questions. "I don't know" shows
+the closest pages too. Alternative: an error message, which helps nobody.
+
+**W8. Use is counted without identifying anyone.** `/stats` gives questions, outcomes and
+askers per day. Askers are counted with a hash whose random key never leaves memory and
+changes daily. An hourly job saves the counts to the `usage` branch, because a restart
+clears them. Counts between the last save and a restart are lost, so totals are too low,
+never too high. Someone who asks on two days counts twice, so they are "askers per day",
+not unique people. The owner's checks use `/?test` and are not counted. Alternative: an
+analytics service, which would see visitors' addresses.
+
+**W9. Browser tests run with axe on a phone and a desktop size.** They found that dark mode
+relied on the browser's own background, so it now sets one. Axe finds only part of all
+accessibility problems. Nobody has tested the page with a screen reader.

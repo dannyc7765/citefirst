@@ -50,6 +50,13 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Reported that Emory agreed in writing to all three requests, so the
   corpus is the CS undergraduate pages and College policies (DECISIONS C8). Keep the
   name CiteFirst and the disclaimer. Send today's date to the model.
+- 2026-12-12: Made the AI the engineering lead with full authority, except for money beyond
+  the $5 credit, other accounts, and legal or ethical questions. Approved paid runs under $1
+  each, making the repo public at launch, and using the real model on the live site then.
+- 2026-12-12: Reported that Emory approved all three requests by email that day, including a
+  text snapshot in the public repo.
+- 2026-12-12: Corrected a claim that I had written some dev questions. AI drafted them in a
+  separate chat.
 
 ## What the AI did
 
@@ -89,3 +96,13 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Set up the 30 real dev questions, 15 answerable and 15 not. AI drafted
   them, in two groups that are reported separately (V7). Every evidence quote matches
   its page. No real model run yet.
+- 2026-12-12: Removed the studentaid.gov fallback and reorganized the code. While moving
+  files, staged the saved pages with staff names by mistake. Noticed before committing,
+  unstaged them, and added a test that fails if such files are tracked.
+- 2026-12-12: Tuned the prompt on dev in three versions (DECISIONS A15), with Claude Sonnet
+  5.5 as grader. Then froze the answering code.
+- 2026-12-12: Wrote the 100 test questions and ran them once. Found a fault in the grader
+  afterwards, fixed it, and published both gradings (V14).
+- 2026-12-12: Built the live site's fallback, usage counts, error pages, accessibility
+  checks, launch script and the page for grading by hand. All paid calls so far cost about
+  $2 in total.

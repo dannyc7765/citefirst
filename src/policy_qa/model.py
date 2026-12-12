@@ -1,11 +1,13 @@
-"""Choose the model: fake (free, the default) or real (costs money).
+"""Choose the model with POLICY_QA_MODEL:
 
-The real one needs two settings, so it cannot be switched on by one mistake:
-POLICY_QA_MODEL=real and ANTHROPIC_API_KEY.
+- fake (the default): free, repeats the top search result. For tests and local work.
+- real: Claude, which costs money. It also needs ANTHROPIC_API_KEY.
+- auto, for the live site: real if there is a key, otherwise search results only.
 """
 
 import logging
 import os
+from enum import StrEnum
 
 import anthropic
 
@@ -22,17 +24,33 @@ class ModelSettingError(RuntimeError):
     """The model settings are missing or unclear."""
 
 
-def is_real() -> bool:
+class Mode(StrEnum):
+    FAKE = "fake"
+    REAL = "real"
+    SEARCH = "search"
+
+
+def _key() -> str:
+    return os.environ.get("ANTHROPIC_API_KEY", "").strip()
+
+
+def mode() -> Mode:
     choice = os.environ.get("POLICY_QA_MODEL") or "fake"
+    if choice == "auto":
+        return Mode.REAL if _key() else Mode.SEARCH
     if choice not in {"fake", "real"}:
-        raise ModelSettingError("POLICY_QA_MODEL must be fake or real")
-    return choice == "real"
+        raise ModelSettingError("POLICY_QA_MODEL must be fake, real or auto")
+    return Mode(choice)
+
+
+def is_real() -> bool:
+    return mode() is Mode.REAL
 
 
 def make_client() -> anthropic.Anthropic:
     if not is_real():
         return fake_client(quote_top_passage)
-    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    key = _key()
     if not key:
         raise ModelSettingError("POLICY_QA_MODEL is real, but ANTHROPIC_API_KEY is not set")
     # At debug level the SDK logs whole requests, which contain the question.

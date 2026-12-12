@@ -1,5 +1,6 @@
 """Rules that must hold for any text, checked with generated examples (Hypothesis)."""
 
+import re
 from datetime import date
 from pathlib import Path
 
@@ -52,11 +53,9 @@ def test_no_words_of_an_answer_are_hidden(parts: list[tuple[str, bool]]) -> None
     answer = Answer(
         Outcome.ANSWERED, tuple(Statement(text, (quote,) if cited else ()) for text, cited in parts)
     )
-    shown = " ".join(sentence.text for sentence in answer.sentences)
-    for text, _ in parts:
-        for word in text.split():
-            if any(character.isalnum() for character in word):
-                assert word.strip(".|#-?!") in shown
+    written = re.findall(r"\w+", "".join(text for text, _ in parts).casefold())
+    shown = " ".join(sentence.text for sentence in answer.sentences).casefold()
+    assert set(written) <= set(re.findall(r"\w+", shown))
 
 
 @given(st.text(max_size=600))

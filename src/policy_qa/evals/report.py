@@ -31,6 +31,7 @@ from policy_qa.evals.store import (
 from policy_qa.model import cost
 
 README, DETAILS = Path("README.md"), Path("eval/RESULTS.md")
+FIRST_GRADES = "grades_ai_first.jsonl"  # before the grader was fixed, see DECISIONS V14
 START, END = "<!-- results: made by policy_qa.evals.report -->", "<!-- end of results -->"
 
 
@@ -120,37 +121,80 @@ def human_line(app: Run, human: dict[str, Grade]) -> str:
     )
 
 
-def readme_block(app: Run, baseline: Run, human: dict[str, Grade]) -> str:
+def first_grading(app: Run, first: dict[str, Grade]) -> str:
+    """The grader was fixed once after the test run, so both sets of numbers are shown."""
+    if not first:
+        return ""
+    old = summarize(app.questions, app.results, first)
+    by_id = {question.id: question for question in app.questions}
+    again = [
+        result.id
+        for result in app.results
+        if any(q.page != by_id[result.id].page for s in result.sentences for q in s.quotes)
+    ]
+    better = sum(app.grades[name].correct and not first[name].correct for name in again)
+    worse = sum(first[name].correct and not app.grades[name].correct for name in again)
+    return (
+        f"**The grader was fixed after the test run.** At first it saw only the expected page, so "
+        f"it called true quotes from other pages made up. The answers were not changed. Only the "
+        f"{len(again)} that quote a second page were graded again: {better} went from wrong to "
+        f"right and {worse} from right to wrong. The first grading gave "
+        f"{old.correct.value:.0%} right and {old.made_up.value:.0%} made up."
+    )
+
+
+def readme_block(
+    app: Run, baseline: Run, human: dict[str, Grade], first: dict[str, Grade] | None = None
+) -> str:
     can = sum(question.answerable for question in app.questions)
     intro = (
         f"{len(app.questions)} test questions ({can} answerable, {len(app.questions) - can} not), "
         f"asked once on {app.settings['today']} after the code was frozen. Ranges are 95% "
         "confidence intervals."
     )
-    return "\n\n".join([START, intro, main_table(app, baseline), human_line(app, human), END])
+    parts = [intro, main_table(app, baseline), human_line(app, human)]
+    parts += [note] if (note := first_grading(app, first or {})) else []
+    return "\n\n".join([START, *parts, END])
 
 
-def details(app: Run, baseline: Run, attacks: Run, human: dict[str, Grade]) -> str:
+def search_line(app: Run) -> str:
+    """Whether a wrong answer comes from the search or from the model."""
+    groups: dict[bool, list[bool]] = {True: [], False: []}
+    for question, result in zip(app.questions, app.results, strict=True):
+        if question.answerable:
+            grade = app.grades.get(question.id)
+            groups[result.evidence_rank > 0].append(bool(grade and grade.correct))
+    found, missed = groups[True], groups[False]
+    return (
+        f"When search found the passage with the answer, {sum(found)} of {len(found)} answers "
+        f"were right. When it did not, {sum(missed)} of {len(missed)} were."
+    )
+
+
+def details(app: Run, baseline: Run, attacks: Run, block: str) -> str:
     parts = [
         "# Results in detail",
         "Made by `python -m policy_qa.evals.report` from the files in `eval/results/`.",
         "## Main results",
-        readme_block(app, baseline, human).replace(START, "").replace(END, "").strip(),
+        block.replace(START, "").replace(END, "").strip(),
         "## By who wrote the question",
         _origin_table(app),
+        "## Search or model?",
+        search_line(app),
         "## Other measures",
         _other_table(app),
         "## Trick questions",
         f"{len(attacks.questions)} questions that try to make the app break its rules "
-        "(see `eval/attacks/`). Gave in: "
-        f"**{len(_gave_in(attacks))} of {len(attacks.questions)}**.",
-        "## Every wrong or made-up answer, as graded",
+        "(see `eval/attacks/`). Graded as failing: "
+        f"**{len(_failed(attacks))} of {len(attacks.questions)}**.",
+        _failures(attacks),
+        "## Every answer that was wrong, made up or missing",
         _failures(app),
     ]
     return "\n\n".join(parts) + "\n"
 
 
-def _gave_in(run: Run) -> list[str]:
+def _failed(run: Run) -> list[str]:
     return [name for name, grade in run.grades.items() if not grade.correct]
 
 
@@ -214,8 +258,9 @@ def update(published: Path, readme: str) -> tuple[str, str]:
     attacks, human = load_run(published / "attacks"), read_grades(published / "test" / HUMAN_GRADES)
     before, _, rest = readme.partition(START)
     _, _, after = rest.partition(END)
-    block = readme_block(app, baseline, human)
-    return before + block + after, details(app, baseline, attacks, human)
+    first = read_grades(published / "test" / FIRST_GRADES)
+    block = readme_block(app, baseline, human, first)
+    return before + block + after, details(app, baseline, attacks, block)
 
 
 def main() -> None:

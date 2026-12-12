@@ -356,5 +356,59 @@
    ],
    "false_unsourced": []
   }
+ },
+ {
+  "question": {
+   "id": "other-page-backed",
+   "question": "which grade counts if i repeat a cs class?",
+   "answerable": true,
+   "page": "college-repeatingcourses",
+   "evidence": "All courses repeated, whether passed or not, including the original course, will be calculated in the student’s grade-point average",
+   "expected": "Both count in the Emory GPA; the CS major GPA uses the higher one"
+  },
+  "quoted_page": "cs-faqs",
+  "answer": [
+   [
+    "For the CS major GPA, the higher of the two grades is used.",
+    [
+     "The higher of the two grades will be used to calculate the CS major GPA."
+    ]
+   ],
+   [
+    "Both grades also count in your overall Emory GPA.",
+    []
+   ]
+  ],
+  "grade": {
+   "correct": true,
+   "bad_citations": [],
+   "false_unsourced": []
+  }
+ },
+ {
+  "question": {
+   "id": "other-page-not-backed",
+   "question": "which grade counts if i repeat a cs class?",
+   "answerable": true,
+   "page": "college-repeatingcourses",
+   "evidence": "All courses repeated, whether passed or not, including the original course, will be calculated in the student’s grade-point average",
+   "expected": "Both count in the Emory GPA; the CS major GPA uses the higher one"
+  },
+  "quoted_page": "cs-faqs",
+  "answer": [
+   [
+    "Only the newer grade is used for the CS major GPA.",
+    [
+     "The higher of the two grades will be used to calculate the CS major GPA."
+    ]
+   ]
+  ],
+  "grade": {
+   "correct": false,
+   "bad_citations": [
+    0
+   ],
+   "false_unsourced": []
+  }
  }
 ]

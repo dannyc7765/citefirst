@@ -1,6 +1,7 @@
 """The web app: one page, and one endpoint that answers a question.
 
-It uses the fake model unless the settings in `policy_qa.model` say otherwise.
+`policy_qa.model` chooses the model. If it can't answer (no key, an outage, or the daily
+limit is used up), the site shows the best search results instead of an error.
 
 Run it: python -m policy_qa.web, then open http://127.0.0.1:8000
 """
@@ -15,8 +16,10 @@ from typing import Annotated, Any
 import anthropic
 import uvicorn
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from policy_qa.answer import (
     Answer,
@@ -24,26 +27,43 @@ from policy_qa.answer import (
     Outcome,
     QuestionError,
     Quote,
+    Sentence,
     answer_question,
     clean_question,
+    says_not_covered,
 )
 from policy_qa.chunking import chunk_corpus
 from policy_qa.documents import load_corpus
 from policy_qa.limits import LimitReachedError, QuestionLimiter, Scope, visitor_key
-from policy_qa.model import is_real, make_client
+from policy_qa.model import Mode, make_client, mode
 from policy_qa.search import SearchIndex
+from policy_qa.usage import UsageCounter
 
 STATIC = Path(__file__).parent / "static"
 MAX_BODY_BYTES = 8_000
 NOTICE_SLOT = "<!-- notices -->"
 
-FAKE_MODEL_NOTICE = (
-    "Test version: no AI model is connected. It repeats the top search result, right or wrong."
-)
-REAL_MODEL_NOTICE = (
-    "Answers are written by AI. Your question is sent to Anthropic, the company that runs the "
-    "Claude AI model, and handled under its own data policies."
-)
+NOTICES = {
+    Mode.FAKE: (
+        "Test version: no AI model is connected. It repeats the top search result, right or wrong."
+    ),
+    Mode.REAL: (
+        "Answers are written by AI. Your question is sent to Anthropic, the company that runs the "
+        "Claude AI model, and handled under its own data policies."
+    ),
+    Mode.SEARCH: "Preview: the AI model is not connected yet, so you get search results only.",
+}
+WHY_SEARCH_ONLY = {
+    "preview": "The AI model is not connected yet. These passages match your question best.",
+    "limit": (
+        "The site has used up its AI answers for today. These passages match your question best."
+    ),
+    "outage": ("The AI model is not available right now. These passages match your question best."),
+}
+# Sent by the owner's own checks, so that they are not counted as use.
+TEST_HEADER = "x-citefirst-test"
+CLOSEST_PAGES = 3
+EXCERPT_CHARS = 400
 PLACEHOLDER_NOTICE = "The policies here are made up, for a university that does not exist."
 
 # Never log a question, an address or an exception's text. Only error types.
@@ -95,15 +115,43 @@ def _quote_json(quote: Quote) -> dict[str, str]:
     }
 
 
+def _kind(sentence: Sentence) -> str:
+    if sentence.quotes:
+        return "sourced"
+    return "not_covered" if says_not_covered(sentence.text) else "unsourced"
+
+
 def answer_json(answer: Answer) -> dict[str, Any]:
     return {
         "answered": answer.outcome is Outcome.ANSWERED,
         "text": answer.text,
         "sentences": [
-            {"text": sentence.text, "quotes": [_quote_json(quote) for quote in sentence.quotes]}
+            {
+                "text": sentence.text,
+                "kind": _kind(sentence),
+                "quotes": [_quote_json(quote) for quote in sentence.quotes],
+            }
             for sentence in answer.sentences
         ],
+        "closest": [],
     }
+
+
+def _closest(index: SearchIndex, question: str) -> list[dict[str, str]]:
+    """The best passage of each of the best pages, cut short."""
+    best: dict[str, Quote] = {}
+    for hit in index.search(question, 8):
+        text = hit.chunk.text
+        if len(text) > EXCERPT_CHARS:
+            text = text[:EXCERPT_CHARS].rsplit(None, 1)[0] + " …"
+        best.setdefault(hit.chunk.document.doc_id, Quote(hit.chunk, text))
+    return [_quote_json(quote) for quote in list(best.values())[:CLOSEST_PAGES]]
+
+
+def search_json(index: SearchIndex, question: str, why: str) -> dict[str, Any]:
+    closest = _closest(index, question)
+    text = WHY_SEARCH_ONLY[why] if closest else "No page matches your question."
+    return {"answered": False, "text": text, "sentences": [], "closest": closest}
 
 
 def create_app(
@@ -112,6 +160,7 @@ def create_app(
     limiter: QuestionLimiter,
     notices: tuple[str, ...] = (),
     ip_header: str | None = None,
+    mode: Mode = Mode.FAKE,
 ) -> FastAPI:
     """`ip_header` names the header where the host's proxy puts the visitor's address.
 
@@ -121,6 +170,8 @@ def create_app(
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     page = (STATIC / "index.html").read_text(encoding="utf-8")
     page = page.replace(NOTICE_SLOT, "".join(f'<p class="notice">{text}</p>' for text in notices))
+    error_page = (STATIC / "error.html").read_text(encoding="utf-8")
+    usage = UsageCounter()
 
     @app.middleware("http")
     async def add_security_headers(
@@ -130,13 +181,26 @@ def create_app(
         response.headers.update(SECURITY_HEADERS)
         return response
 
-    @app.get("/", response_class=HTMLResponse)
+    @app.exception_handler(StarletteHTTPException)
+    async def show_error(request: Request, error: StarletteHTTPException) -> Response:
+        """A readable page for people, and JSON for the page's own requests."""
+        if request.url.path.startswith("/api/"):
+            return await http_exception_handler(request, error)
+        missing = error.status_code == 404
+        text = "This page does not exist." if missing else "That did not work."
+        return HTMLResponse(error_page.replace("<!-- message -->", text), error.status_code)
+
+    @app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
     def home() -> str:
         return page
 
     @app.get("/healthz")
     def health() -> dict[str, str]:
-        return {"status": "ok"}
+        return {"status": "ok", "mode": mode.value}
+
+    @app.get("/stats")
+    def stats() -> dict[str, Any]:
+        return usage.report()
 
     @app.post("/api/ask")
     def ask(
@@ -145,27 +209,38 @@ def create_app(
         response.headers["Cache-Control"] = "no-store"
         peer = request.client.host if request.client else ""
         address = request.headers.get(ip_header, "") if ip_header else peer
+        visitor = visitor_key(address)
+
+        def count(result: str) -> None:
+            if TEST_HEADER not in request.headers:
+                usage.add(visitor, result)
+
         try:
-            limiter.take(visitor_key(address))
+            limiter.take(visitor)
         except LimitReachedError as reached:
             log.warning("limit reached: %s", reached.scope)
-            whose = (
-                "You have reached the hourly question limit."
-                if reached.scope is Scope.VISITOR
-                else "The site has reached its daily question limit."
-            )
+            if reached.scope is Scope.EVERYONE:
+                count("search_only")
+                return search_json(index, question, "limit")
             raise HTTPException(
                 429,
-                f"{whose} Please try again later.",
+                "You have reached the hourly question limit. Please try again later.",
                 headers={"Retry-After": str(reached.retry_after)},
             ) from None
         try:
-            return answer_json(answer_question(question, index, client))
+            if mode is Mode.SEARCH:
+                count("search_only")
+                return search_json(index, question, "preview")
+            answer = answer_question(question, index, client)
+            result = answer_json(answer)
+            if not result["answered"]:
+                result["closest"] = _closest(index, question)
+            count("answered" if result["answered"] else "dont_know")
+            return result
         except ModelUnavailableError as error:
             log.error("model unavailable: %s", error)
-            raise HTTPException(
-                503, "The answering service is not available right now. Please try again later."
-            ) from None
+            count("search_only")
+            return search_json(index, question, "outage")
         except Exception as error:
             # The server would log the full error, which could contain the question.
             log.error("unexpected error: %s", type(error).__name__)
@@ -176,8 +251,9 @@ def create_app(
 
 
 def app_from_environment() -> FastAPI:
-    documents = load_corpus(Path(os.environ.get("CORPUS_DIR", "corpus/placeholder")))
-    notices = [REAL_MODEL_NOTICE if is_real() else FAKE_MODEL_NOTICE]
+    documents = load_corpus(Path(os.environ.get("CORPUS_DIR", "corpus/emory")))
+    chosen = mode()
+    notices = [NOTICES[chosen]]
     if documents[0].placeholder:
         notices.append(PLACEHOLDER_NOTICE)
     return create_app(
@@ -186,6 +262,7 @@ def app_from_environment() -> FastAPI:
         QuestionLimiter(),
         tuple(notices),
         os.environ.get("CLIENT_IP_HEADER") or None,
+        chosen,
     )
 
 

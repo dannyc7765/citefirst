@@ -15,6 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+e2e = ["axe-playwright-python==0.1.10", "pytest-playwright==0.7.2"]
 dev = [
     "hypothesis==6.173.2",
     "mypy==2.4.1",
@@ -43,6 +44,9 @@ files = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.coverage.report]
+fail_under = 85
 
 [tool.coverage.run]
 source = ["policy_qa"]

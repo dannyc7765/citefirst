@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CiteFirst: policy answers with sources</title>
+<title>CiteFirst: CS degree rules, with sources</title>
+<meta name="description" content="Ask about Emory CS programs and College policies. Every answer shows the text it came from.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <main>
 <h1>CiteFirst</h1>
-<p>Ask a question about the policy pages. Each answer shows the text it came from.
-If the pages don't have the answer, it should say "I don't know".</p>
+<p>Ask about Emory's computer science programs and College policies. Each answer shows the
+text it came from. If the pages don't answer your question, it should say so.</p>
 <!-- notices -->
 <form id="form">
 <label for="question">Your question</label>
@@ -19,15 +20,24 @@ If the pages don't have the answer, it should say "I don't know".</p>
 <p id="hint" class="small">Don't enter names, ID numbers or other personal information.</p>
 <button id="button" type="submit">Ask</button>
 </form>
+<div id="samples">
+<p class="small" id="samples-label">Or try one of these:</p>
+<ul aria-labelledby="samples-label">
+<li><button type="button">Can I take a CS major class S/U?</button></li>
+<li><button type="button">If I retake a class, does the old grade still count?</button></li>
+<li><button type="button">What GPA do I need for cum laude?</button></li>
+</ul>
+</div>
 <p id="status" role="status"></p>
-<section id="answer" aria-label="Answer" hidden></section>
+<section id="answer" aria-label="Answer" tabindex="-1" hidden></section>
 <noscript><p class="notice">This page needs JavaScript.</p></noscript>
 </main>
 <footer class="small">
-<p><strong>Unofficial student project, not affiliated with or endorsed by any university.</strong>
+<p><strong>Unofficial student project, not affiliated with or endorsed by Emory University.</strong>
 Answers may be wrong or outdated. Check the linked source and your advisor before deciding anything.</p>
-<p>This app does not save or log your questions. Limits: 10 questions an hour per visitor
-and 100 a day for everyone.</p>
+<p>This app does not save or log your questions. It counts questions and visitors per day, and
+keeps no addresses. Limits: 10 questions an hour per visitor and 100 a day for everyone.</p>
+<p><a href="https://github.com/dannyc7765/citefirst">Code, test results and known mistakes</a></p>
 </footer>
 <script src="/static/app.js"></script>
 </body>

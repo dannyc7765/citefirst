@@ -1,6 +1,9 @@
 :root { color-scheme: light dark; --line: light-dark(#767676, #8c8c8c); --warn: light-dark(#8a4b00, #ffc069); }
+html { background: light-dark(#fff, #121212); color: light-dark(#1a1a1a, #eee); }
+a { color: light-dark(#0645ad, #9db8ff); }
 body { font: 1.05rem/1.55 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem; }
 h1 { margin-top: 0; }
+h2 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
 label { display: block; font-weight: 600; }
 textarea { box-sizing: border-box; width: 100%; font: inherit; padding: .5rem; }
 button { font: inherit; padding: .45rem 1.4rem; }
@@ -10,5 +13,12 @@ footer { margin-top: 2.5rem; border-top: 1px solid var(--line); }
 .small { font-size: .88rem; }
 .notice { padding: .5rem .8rem; border: 1px solid var(--warn); }
 .sentence > p { margin: .8rem 0 .2rem; overflow-wrap: anywhere; }
-.unsupported { padding-left: .9rem; border-left: 3px dashed var(--warn); }
+.unsourced, .not_covered { padding-left: .9rem; border-left: 3px dashed var(--warn); }
 .sentence > .label { margin-top: 0; font-size: .88rem; font-weight: 600; color: var(--warn); }
+.not_covered { border-left-color: var(--line); }
+.not_covered > .label { color: inherit; }
+#button { min-height: 2.75rem; }
+#samples p { margin-bottom: .3rem; }
+#samples ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+#samples button { font-size: .92rem; padding: .4rem .8rem; text-align: left; min-height: 2.75rem; }
+#answer:focus { outline: none; }
