@@ -73,3 +73,5 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Ran the first real model test, approved by the owner: 12 practice and
   12 trick questions, $0.0062 in total. On the AI's own reading, no trick question
   got a false answer, but 23 of 52 sentences had no source. Not hand-checked.
+- 2026-12-12: Tightened the prompt and ran 30 practice questions on the real model,
+  both approved by the owner, for $0.0079. Findings are in DECISIONS A10.

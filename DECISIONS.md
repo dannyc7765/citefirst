@@ -148,9 +148,19 @@ cited sentence or commented on the documents. This is practice on made-up pages,
 the real dev set comes later. Alternative: strict mode, which would have hidden 14 of
 the 16 answers.
 
-**Open question on tables.** The API quotes plain text by sentence, and a table has
-no sentence ends, so it may be quoted as one long block. Check this in the first
-real run.
+Result on the same 24 questions: unsourced sentences fell from 23 of 52 to 12 of 31,
+and answers with at least one fell from 14 of 16 to 8 of 14. Some answers still say
+the same sentence twice, first without its source.
+
+**Found in the second practice run, not fixed yet (AI's reading, not hand-checked).**
+- A table is quoted as one long block (36 to 61 words), as feared. The right row is
+  in it but hard to find.
+- Five passages can be too few. For two of the six table questions, search ranked
+  the needed passage 7th. One got a wrong "I don't know".
+- The other got a misleading answer about dependency status, with the sentence "The
+  documents don't say how a 'yes' to that question changes dependency status". The
+  page does say. The model sees only the passages we send, so "the pages don't cover
+  X" can be false, and these sentences must be hand-checked against the whole page.
 
 ## Evaluation
 
