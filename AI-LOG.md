@@ -70,3 +70,6 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   about the made-up pages. Found and fixed a bug that hid some unsourced sentences.
 - 2026-12-12: Built Day 7: trick-question tests, and the real model connection,
   switched off. No API calls were made.
+- 2026-12-12: Ran the first real model test, approved by the owner: 12 practice and
+  12 trick questions, $0.0062 in total. On the AI's own reading, no trick question
+  got a false answer, but 23 of 52 sentences had no source. Not hand-checked.

@@ -1,8 +1,8 @@
 # Evaluation
 
 **There are no results yet.** `placeholder/dev.csv` holds 12 practice questions
-the AI wrote about the made-up pages. They only show that the runner works, and
-the model is fake, so its numbers mean nothing.
+the AI wrote about the made-up pages. They show that the runner works. Their
+numbers are not results, because the AI wrote both the questions and the pages.
 
 ## Question file
 

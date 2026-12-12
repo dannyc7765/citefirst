@@ -18,15 +18,14 @@ evaluation of about 100 test questions will measure how often that works.
 - A strict document loader
 - Passages split along each page's headings, and BM25 keyword search over them
 - Six **made-up** documents about a fictional university, in `corpus/placeholder/`
-- Answering code with checked quotes and "I don't know", tested only with a fake
-  model so far
+- Answering code with checked quotes and "I don't know"
 - A web page that labels sentences without a source, with limits of 10 questions
   an hour per visitor and 100 a day in total
 - An [evaluation runner](eval/README.md) with hand-check files. No results yet
 - Tests, and CI that runs ruff, mypy, pytest and a secret scan
 
-The real model is wired in but switched off, and has never been called. The real
-questions and the results are not done yet.
+The live site does not use the real model yet. It has only answered 24 practice
+questions about made-up pages. The real questions and the results are not done yet.
 
 ## Run the checks
 
