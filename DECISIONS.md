@@ -43,7 +43,7 @@ Why: a dropped rule must be noticeable. No new dependency. Alternative: a genera
 text extraction library, whose choices are harder to check.
 
 **C7. Switch date (set 2026-12-12).** The owner sent the permission email to Emory
-on 2026-12-12. If there is no written yes by 2026-12-19, the corpus is
+on 2026-12-11. If there is no written yes by 2026-12-19, the corpus is
 studentaid.gov. Why: the evaluation questions depend on the corpus and need the
 weeks before launch. Alternative: wait longer and cut the evaluation.
 

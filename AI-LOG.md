@@ -35,8 +35,9 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Approved putting the fake-model test version online on Render's free
   plan, at a public address and with its notices. Render gets access to this repo
   only.
-- 2026-12-12: Sent the permission email to Emory. Agreed to the AI's proposed
-  switch to studentaid.gov if there is no written yes by December 19.
+- 2026-12-11: Sent the permission email to Emory.
+- 2026-12-12: Agreed to the AI's proposed switch to studentaid.gov if there is no
+  written yes by December 19.
 
 ## What the AI did
 
