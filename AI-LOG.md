@@ -47,6 +47,9 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   January 11 whether to raise the monthly limit to $10 for the launch month.
 - 2026-12-12: Use a separate `citefirst-prod` key for Render when the real model is
   deployed. The `citefirst-dev` key expires on January 11.
+- 2026-12-12: Reported that Emory agreed in writing to all three requests, so the
+  corpus is the CS undergraduate pages and College policies (DECISIONS C8). Keep the
+  name CiteFirst and the disclaimer. Send today's date to the model.
 
 ## What the AI did
 
@@ -78,3 +81,6 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Made the changes in DECISIONS A11 and reran the 30 practice questions on
   the real model, both approved by the owner, for $0.0092. Practice tuning is now
   frozen (A12, the owner's decision).
+- 2026-12-12: Saved the Emory pages, removed staff names and personal addresses, and
+  compared the converted text with the originals. Chose which pages are for dev and
+  which for test. The pages are not in git or on the live site.

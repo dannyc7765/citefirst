@@ -1,5 +1,6 @@
 import re
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 
 import httpx2
@@ -28,7 +29,7 @@ START = THESIS.index(DUE)
 
 
 def ask(reply: Callable[[Json], httpx2.Response], question: str = QUESTION) -> Answer:
-    return answer_question(question, INDEX, fake_client(reply))
+    return answer_question(question, INDEX, fake_client(reply), date(2027, 1, 9))
 
 
 def reply_with(*content: Json, stop_reason: str = "end_turn") -> Callable[[Json], httpx2.Response]:
@@ -83,7 +84,8 @@ def test_request_sends_rules_separately_from_documents_and_question() -> None:
     assert 1 <= len(documents) <= 8
     assert all(document["citations"] == {"enabled": True} for document in documents)
     assert documents[0]["source"]["data"] == THESIS
-    assert question == {"type": "text", "text": f"Student's question:\n{QUESTION}"}
+    expected = f"Today's date: January 9, 2027\n\nStudent's question:\n{QUESTION}"
+    assert question == {"type": "text", "text": expected}
 
 
 def test_no_matching_passage_skips_the_model() -> None:

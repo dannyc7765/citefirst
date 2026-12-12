@@ -51,6 +51,40 @@ decided to keep December 19 anyway: if there is no reply by December 16, the own
 sends a short follow-up asking for one by December 18, and a later yes becomes an
 update after launch.
 
+**C8. The corpus is now Emory's CS undergraduate pages and College policies
+(2026-12-12).** The owner reports that Emory agreed in writing to all three requests:
+- Save and index the text, and send passages to Anthropic's Claude to write answers.
+- Show short quotes with links to the original pages.
+- Put a text snapshot of the pages in the public GitHub repository.
+
+Approver and approval date: **not recorded yet.** The AI has not seen the approval:
+the file was not at the path given. Until both are recorded here, the real pages stay
+out of git and off the live site. The owner also decided that the approval does not
+cover Emory's name or logo as branding, so the name CiteFirst and the "not affiliated
+with or endorsed by" notice stay. This replaces C7, and the studentaid.gov fallback
+(C5, C6) is no longer needed.
+
+**C9. A fixed list of 42 pages, fetched once, 10 seconds apart.** See
+`docs/emory-pages.md`. The fetcher follows robots.txt and uses a generic browser name.
+The first few test requests named the project by mistake. Two fetched pages were
+dropped: one repeats the CS BS page, and one has no policies. Alternative: follow
+links, which could pull in pages the permission doesn't cover.
+
+**C10. Staff names and personal addresses are replaced by a marker.** "[name removed]"
+shows the reader that something was taken out, so a quote is never silently changed.
+Names come from the department's contact cards, plus a short list kept out of git.
+Addresses are kept only if they are on a list of office addresses, so an unknown one
+is removed. A word count comparison found no policy text missing from the pages.
+
+Known gaps:
+- The catalog's grading, honor code and degree requirements pages have tabs whose text
+  is loaded separately, from a host that refused the request. We did not work around
+  that. The S/U tab appears to have its own page. The other four tabs are missing.
+- Some pages disagree. The FAQ says students can declare a major from the second
+  semester of their first year and that requests are reviewed twice a month. The
+  "Declaring a Major/Minor" page says sophomore year and once a week. Both are kept as
+  published.
+
 ## Engineering
 
 **E1. Neutral package name, `policy_qa`.** Why: the public name was undecided
@@ -187,6 +221,15 @@ and tables are now quoted by the row. Left as they are because of A12:
 **A12. Practice tuning is frozen after the third practice run (the owner's decision,
 2026-12-12).** No more prompt changes until the real dev set exists. Why: more tuning
 on questions the AI wrote would fit the app to them, not to students' questions.
+
+**A13. Today's date is sent with each question (2026-12-12, the owner's request).**
+One rule was added: for a question about now, use today's date and give only what
+applies. This is an exception to the freeze in A12, made by the owner. An evaluation
+run keeps the date it started with. Not yet tried on the real model.
+
+**A14. A table cut into two passages repeats its column names.** This fixes the known
+limit in A11, which affected the Academic Standing page. The repeated lines are copied
+from the page.
 
 ## Evaluation
 

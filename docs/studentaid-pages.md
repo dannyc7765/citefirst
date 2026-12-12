@@ -1,6 +1,6 @@
 # Fallback pages from studentaid.gov
 
-Use these only if Emory does not give permission. The reasons and conditions are
+No longer needed since 2026-12-12 (DECISIONS.md, C8). The reasons and conditions are
 in DECISIONS.md, C5. The addresses came from search results on 2026-12-11. Only
 pages 1, 10 and 12 have been checked, so skip any other that has moved.
 

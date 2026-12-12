@@ -5,6 +5,7 @@ from policy_qa.chunking import chunk_corpus
 from policy_qa.documents import parse_document
 from policy_qa.fake_model import Json, cited_piece, cited_text, fake_client, message
 from policy_qa.search import SearchIndex
+from policy_qa.tables import repeat_column_names
 
 TABLE = (
     "Rates changed. See below.\n\nYear | Rate\n--- | ---\n2025 | 6%\n2026 | 7%\n\nRates are fixed."
@@ -30,6 +31,17 @@ def ask(*content: Json, seen: list[Json] | None = None) -> Answer:
         return message(list(content))
 
     return answer_question("What is the rate?", SearchIndex(CHUNKS), fake_client(reply))  # type: ignore[arg-type]
+
+
+def test_cut_table_repeats_its_column_names() -> None:
+    parts = ["Intro.\n\nA | B\n--- | ---\n1 | 2\n", "3 | 4\n\nText.", "5 | 6"]
+    parts.append("C | D\n--- | ---\n7 | 8")
+    assert repeat_column_names(parts) == [
+        parts[0],
+        "A | B\n--- | ---\n3 | 4\n\nText.",
+        "5 | 6",
+        parts[3],
+    ]
 
 
 def test_table_passage_is_sent_row_by_row() -> None:

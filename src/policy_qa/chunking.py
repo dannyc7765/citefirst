@@ -9,6 +9,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from policy_qa.documents import Document
+from policy_qa.tables import repeat_column_names
 
 MAX_WORDS = 220
 
@@ -90,7 +91,7 @@ def chunk_document(document: Document, max_words: int = MAX_WORDS) -> list[Chunk
     passages = [
         (headings, piece.strip())
         for headings, text in split_sections(document.body)
-        for piece in split_long(text, max_words)
+        for piece in repeat_column_names(split_long(text, max_words))
         if piece.strip()
     ]
     return [

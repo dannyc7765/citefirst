@@ -21,6 +21,18 @@ The runner stops if the evidence is not on the page, or if a page is used in bot
 `dev.csv` and `test.csv` in the same folder. Questions about real pages go in
 `eval/real/`, which git ignores until the corpus is decided. Back that folder up.
 
+## Dev and test pages
+
+Dev and test share no page, so the split is fixed before anyone writes a question.
+Dev uses these 10 pages. Test uses the other 32 in `docs/emory-pages.md`.
+
+`cs-honors-program`, `cs-4-1-program`, `cs-minors`, `college-ap`,
+`college-courseload`, `college-crossregistration`, `college-finalexams`,
+`college-incompletes`, `college-readmission`, `college-withdrawals`
+
+Some rules are repeated on several CS pages, such as the minimum GPA of 2.0. Leave
+them out of both sets, because they would be in dev and test at once.
+
 ## Run it
 
 ```

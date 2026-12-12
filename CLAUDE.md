@@ -10,8 +10,8 @@
 - Never claim the owner wrote, reviewed or labeled something unless they said so.
 
 ## Approved plan
-- Corpus: Emory CS + College policy pages only with written permission.
-  Fallback: studentaid.gov text (allowed; conditions in DECISIONS.md C5).
+- Corpus: Emory CS undergraduate + College policy pages (DECISIONS.md C8). They stay
+  out of git and off the live site until the approver and date are recorded there.
 - Real pages stay in `corpus/real/` (ignored by git) unless a public snapshot is
   permitted in writing. Never mix them with placeholder documents.
 - Public name: CiteFirst. The Python package is `policy_qa`.

@@ -1,5 +1,7 @@
 import csv
+import json
 import shutil
+from datetime import date
 from pathlib import Path
 
 import httpx2
@@ -68,6 +70,16 @@ def test_interrupted_run_continues_without_asking_again(tmp_path: Path) -> None:
     results = run_eval.run_questions(QUESTIONS, CHUNKS, client, tmp_path, {})
     assert [result.id for result in results] == [question.id for question in QUESTIONS]
     assert calls == 12  # 11 that reach the model, and the one that failed
+
+
+def test_run_continued_on_another_day_keeps_its_date(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for day in (date(2027, 1, 9), date(2027, 1, 10)):
+        monkeypatch.setattr(run_eval, "today_eastern", lambda day=day: day)
+        folder = run_eval.run_file(DEV, "try", CORPUS, tmp_path)
+        run = json.loads((folder / "run.json").read_text(encoding="utf-8"))
+        assert run["settings"]["today"] == "2027-01-09"
 
 
 def test_run_with_other_settings_is_refused(tmp_path: Path) -> None:

@@ -12,6 +12,7 @@ import re
 import subprocess
 from collections.abc import Iterable, Sequence
 from dataclasses import asdict
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,7 @@ from policy_qa.answer import (
     ModelUnavailableError,
     Outcome,
     answer_question,
+    today_eastern,
 )
 from policy_qa.chunking import Chunk, chunk_corpus
 from policy_qa.documents import DocumentError, load_corpus
@@ -109,6 +111,7 @@ def run_questions(
         folder.mkdir(parents=True, exist_ok=True)
         run_file.write_text(json.dumps(run, indent=1, ensure_ascii=False), encoding="utf-8")
 
+    today = date.fromisoformat(settings["today"]) if "today" in settings else None
     index = SearchIndex(chunks)
     results = _read_results(folder)
     done = {result.id for result in results}
@@ -116,7 +119,7 @@ def run_questions(
         for question in questions:
             if question.id in done:
                 continue
-            answer = answer_question(question.question, index, client)
+            answer = answer_question(question.question, index, client, today)
             retrieved = [hit.chunk for hit in index.search(question.question, PASSAGES)]
             result = make_result(question, answer, retrieved)
             file.write(json.dumps(asdict(result), ensure_ascii=False) + "\n")
@@ -237,6 +240,11 @@ def run_file(path: Path, name: str, corpus: Path, runs: Path = RUNS, max_cost: f
         "passages": _fingerprint(chunk.search_text for chunk in chunks),
     }
     folder = runs / name
+    # A run that is continued on another day keeps the date it started with.
+    settings["today"] = today_eastern().isoformat()
+    if (folder / "run.json").exists():
+        saved = json.loads((folder / "run.json").read_text(encoding="utf-8"))["settings"]
+        settings["today"] = saved.get("today", settings["today"])
     ceiling = cost_ceiling(chunks, len(questions))
     if is_real() and ceiling > max_cost:
         raise EvaluationError(

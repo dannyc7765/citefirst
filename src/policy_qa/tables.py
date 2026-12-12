@@ -37,6 +37,22 @@ def split_pieces(text: str, sentence_end: re.Pattern[str]) -> list[Piece]:
     return pieces
 
 
+def repeat_column_names(parts: Sequence[str]) -> list[str]:
+    """If a table was cut between rows, put its column names above each later part."""
+    result: list[str] = []
+    names = ""
+    for part in parts:
+        lines = part.strip("\n").split("\n")
+        continues = names and CELL in lines[0] and not any(map(_RULE.fullmatch, lines[1:2]))
+        result.append(f"{names}\n{part}" if continues else part)
+        for number, line in enumerate(lines):
+            if _RULE.fullmatch(line) and number:
+                names = f"{lines[number - 1]}\n{line}"
+            elif CELL not in line:
+                names = ""
+    return result
+
+
 def quote_pieces(pieces: Sequence[Piece]) -> str:
     """Join pieces into a quote, putting the column names above the rows they name."""
     lines: list[str] = []
