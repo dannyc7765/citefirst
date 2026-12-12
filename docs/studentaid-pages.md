@@ -2,7 +2,7 @@
 
 Use these only if Emory does not give permission. The reasons and conditions are
 in DECISIONS.md, C5. The addresses came from search results on 2026-12-11. Only
-page 1 has been checked, so skip any other that has moved.
+pages 1, 10 and 12 have been checked, so skip any other that has moved.
 
 | File name | Page |
 |---|---|
@@ -40,9 +40,12 @@ page 1 has been checked, so skip any other that has moved.
 5. Run `python -m policy_qa.studentaid`. It writes the Markdown files to
    `corpus/real/studentaid/` and lists the text it left out. Read that list.
 
-Page 1 was saved and converted correctly on 2026-12-12. It has no tables or
-collapsed sections, so check `10-interest-rates` and `12-dependency` next, before
-saving the rest.
+Pages 1, 10 and 12 were saved and checked on 2026-12-12, including their tables,
+nested lists and collapsed sections. The rest can be saved the same way.
+
+Page 10 contradicts itself on the site: the sentence above the current rates table
+says July 2025 to June 2026, but the table is headed July 2026 to June 2027. It is
+kept as published. Check it again when saving the final copies.
 
 Save all pages on the same day if possible. Git ignores everything in
 `corpus/real/`. The saved date comes from the file's modified date, so convert

@@ -42,6 +42,11 @@ keeps the main text, drops menus and link-only lines, and prints what it dropped
 Why: a dropped rule must be noticeable. No new dependency. Alternative: a general
 text extraction library, whose choices are harder to check.
 
+**C7. Switch date (set 2026-12-12).** The owner sent the permission email to Emory
+on 2026-12-12. If there is no written yes by 2026-12-19, the corpus is
+studentaid.gov. Why: the evaluation questions depend on the corpus and need the
+weeks before launch. Alternative: wait longer and cut the evaluation.
+
 ## Engineering
 
 **E1. Neutral package name, `policy_qa`.** Why: the public name was undecided

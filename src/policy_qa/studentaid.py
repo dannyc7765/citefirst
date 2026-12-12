@@ -8,6 +8,7 @@ that is left out on purpose is printed, so a missing rule can be noticed.
 import re
 from datetime import date
 from html.parser import HTMLParser
+from itertools import pairwise
 from pathlib import Path
 
 from policy_qa.documents import parse_document
@@ -45,14 +46,20 @@ class _MainText(HTMLParser):
         self._text = ""
         self._linked = ""  # the part of _text that is inside links
         self._bullet = False
+        self._in_cell = False  # inside a table cell, whose row stays on one line
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in _BLOCKS:
-            self._finish_block()
+            self._end_line(tag)
         if tag == "li":
             self._bullet = True
-        if tag in {"td", "th"} and self._text.strip():
-            self._text += " | "
+        if tag in {"td", "th"}:
+            # A cell across several columns holds notes or a title, not a value.
+            self._in_cell = dict(attrs).get("colspan") in {None, "", "1"}
+            if not self._in_cell:
+                self._finish_block()
+            elif self._text.strip():
+                self._text += " | "
         if tag in _VOID:
             return
         self._open.append(tag)
@@ -63,7 +70,9 @@ class _MainText(HTMLParser):
         if tag not in self._open:
             return
         if tag in _BLOCKS:
-            self._finish_block()
+            self._end_line(tag)
+        if tag in {"td", "th"}:
+            self._in_cell = False
         while self._open.pop() != tag:
             pass
         if self._main_depth is not None and len(self._open) < self._main_depth:
@@ -78,6 +87,12 @@ class _MainText(HTMLParser):
         if "a" in self._open:
             self._linked += data
 
+    def _end_line(self, tag: str) -> None:
+        if self._in_cell and tag != "tr":
+            self._text += " "
+        else:
+            self._finish_block()
+
     def _finish_block(self) -> None:
         text = " ".join(self._text.split())
         only_link = text == " ".join(self._linked.split())
@@ -87,12 +102,13 @@ class _MainText(HTMLParser):
         heading = next((tag for tag in reversed(self._open) if tag in _HEADINGS), None)
         # A heading or loose line that is only a link points to another page. A
         # link inside a paragraph or list item is part of the rules, so it stays.
-        if only_link and not {"p", "li"} & set(self._open):
+        if only_link and not {"p", "li", "tr"} & set(self._open):
             self.dropped.append(text)
         elif heading:
             self.blocks.append(f"{'#' * int(heading[1])} {text}")
         elif self._bullet:
-            self.blocks.append(f"- {text}")
+            depth = sum(tag in {"ul", "ol"} for tag in self._open)
+            self.blocks.append(f"{'  ' * max(depth - 1, 0)}- {text}")
             self._bullet = False
         else:
             self.blocks.append(text)
@@ -113,6 +129,15 @@ def _drop_empty_headings(blocks: list[str], dropped: list[str]) -> list[str]:
     return kept[::-1]
 
 
+def _join(blocks: list[str]) -> str:
+    """Keep the items of a list, and the rows of a table, on neighboring lines."""
+    body = blocks[0]
+    for before, block in pairwise(blocks):
+        together = block.lstrip().startswith("- ") or (" | " in before and " | " in block)
+        body += ("\n" if together else "\n\n") + block
+    return body
+
+
 def convert(html: str, listed: dict[str, str], saved: date) -> tuple[str, str, list[str]]:
     """Return the document's ID, its Markdown, and the text that was left out."""
     address = _SAVED_FROM.search(html[:2000])
@@ -128,9 +153,8 @@ def convert(html: str, listed: dict[str, str], saved: date) -> tuple[str, str, l
     titles = [block for block in blocks if block.startswith("# ")]
     if len(titles) != 1 or blocks[0] != titles[0]:
         raise ConversionError("expected the main text to start with its only top heading")
-    body = "\n\n".join(blocks).replace("\n\n- ", "\n- ")
     header = f"title: {titles[0][2:]}\nsource_url: {url}\nfetched: {saved}\nplaceholder: false"
-    text = f"---\n{header}\n---\n\n{body}\n"
+    text = f"---\n{header}\n---\n\n{_join(blocks)}\n"
     parse_document(listed[url], text)  # fails here if the app could not load it
     return listed[url], text, page.dropped
 

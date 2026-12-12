@@ -35,6 +35,8 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Approved putting the fake-model test version online on Render's free
   plan, at a public address and with its notices. Render gets access to this repo
   only.
+- 2026-12-12: Sent the permission email to Emory. Agreed to the AI's proposed
+  switch to studentaid.gov if there is no written yes by December 19.
 
 ## What the AI did
 
@@ -52,3 +54,5 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Wrote the Render settings and tested the live test version. The owner
   did the Render setup and checked from a phone that another network has its own
   question limit.
+- 2026-12-12: Checked two more pages the owner saved. Found and fixed a converter
+  bug that separated table values from their row labels.

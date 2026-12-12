@@ -35,7 +35,7 @@ def test_keeps_the_rules_and_reports_what_it_leaves_out() -> None:
     assert document.placeholder is False
     assert document.body == (
         "# Made-up: Aid\n\nRead the rules first.\n- one,\n- two\n\n"
-        "## Amounts\n\nYear | Limit\n\n1 | $5\n\nLoose text."
+        "## Amounts\n\nYear | Limit\n1 | $5\n\nLoose text."
     )
     assert dropped == ["Learn More", "Elsewhere", "### Additional Links"]
 
@@ -56,3 +56,18 @@ def test_address_details_are_ignored() -> None:
 def test_unexpected_pages_are_refused(html: str, problem: str) -> None:
     with pytest.raises(ConversionError, match=problem):
         convert(html, LISTED, DAY)
+
+
+def test_table_rows_stay_together_and_wide_cells_are_normal_text() -> None:
+    body = """<div id="fsa-main-content"><h1>Rates</h1><table>
+    <tr><th colspan="1"><div>Who</div></th><th><div>Rate</div></th></tr>
+    <tr><td><div>Under<b>grads</b></div></td><td><p><a href="/r">6%</a></p></td></tr>
+    <tr><td><a href="/x">Linked row</a></td></tr>
+    <tr><td colspan="2"><p>*Both:</p><ol><li>Served</li><ul><li>on duty</li></ul><li>Left</li></ol>
+    </td></tr></table><p>After.</p></div>"""
+    _, text, dropped = convert(page(body), LISTED, DAY)
+    assert text.split("# Rates\n\n")[1] == (
+        "Who | Rate\nUndergrads | 6%\n\nLinked row\n\n"
+        "*Both:\n- Served\n  - on duty\n- Left\n\nAfter.\n"
+    )
+    assert dropped == []
