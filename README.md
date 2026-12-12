@@ -24,8 +24,8 @@ evaluation of about 100 test questions will measure how often that works.
 - An [evaluation runner](eval/README.md) with hand-check files. No results yet
 - Tests, and CI that runs ruff, mypy, pytest and a secret scan
 
-The live site does not use the real model yet. It has only answered 24 practice
-questions about made-up pages. The real questions and the results are not done yet.
+The live site does not use the real model yet. It has only answered 30 practice
+questions, most of them about made-up pages. The real questions and the results are not done yet.
 
 ## Run the checks
 

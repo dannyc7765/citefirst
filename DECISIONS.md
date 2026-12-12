@@ -175,6 +175,15 @@ Known limit: if a very long table is cut into two passages, rows in the second h
 no column names. None of the three saved pages has this problem in a table with
 column names. Check it when more pages are saved.
 
+Result of the third practice run (AI's reading, not hand-checked): on the same 24
+questions, unsourced sentences fell from 12 of 31 to 7 of 23, and answers with at
+least one from 8 of 14 to 6 of 14. All five answerable table questions were answered,
+and tables are now quoted by the row. Left as they are because of A12:
+- One table answer copied the raw row, with its "|" marks, into the sentence. It also
+  gave two years' rates when asked for the current one.
+- The foster care answer gives the right rule but leaves the conclusion to an advisor.
+- One answer still said "the documents don't support that figure".
+
 **A12. Practice tuning is frozen after the third practice run (the owner's decision,
 2026-12-12).** No more prompt changes until the real dev set exists. Why: more tuning
 on questions the AI wrote would fit the app to them, not to students' questions.
