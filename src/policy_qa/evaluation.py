@@ -11,6 +11,7 @@ from policy_qa.answer import Answer, Outcome
 from policy_qa.chunking import Chunk
 
 COLUMNS = ["id", "question", "answerable", "page", "evidence", "expected"]
+ORIGINS = {"owner", "AI-drafted"}  # who wrote a question, in the optional last column
 STRICT_MIN_CHECKED = 20
 STRICT_MAX_WRONG_PERCENT = 10
 
@@ -30,6 +31,7 @@ class Question:
     page: str
     evidence: str
     expected: str
+    origin: str = ""  # empty if the file has no origin column
 
 
 @dataclass(frozen=True)
@@ -93,13 +95,15 @@ def make_result(question: Question, answer: Answer, retrieved: Iterable[Chunk]) 
     )
 
 
-def read_csv(path: Path, columns: Sequence[str]) -> list[dict[str, str]]:
+def read_csv(
+    path: Path, columns: Sequence[str], optional: Sequence[str] = ()
+) -> list[dict[str, str]]:
     try:
         text = path.read_text(encoding="utf-8-sig")
     except UnicodeDecodeError:
         raise EvaluationError(f'{path}: save it as "CSV UTF-8"') from None
     reader = csv.DictReader(io.StringIO(text, newline=""))
-    if reader.fieldnames != list(columns):
+    if reader.fieldnames not in ([*columns], [*columns, *optional]):
         raise EvaluationError(f"{path}: the columns must be {', '.join(columns)}")
     rows: list[dict[str, str]] = []
     for row in reader:
@@ -119,12 +123,12 @@ def load_questions(path: Path, chunks: Sequence[Chunk]) -> list[Question]:
     """Read a question file and check every row against the corpus."""
     pages = {chunk.document.doc_id for chunk in chunks}
     questions: list[Question] = []
-    for row in read_csv(path, COLUMNS):
+    for row in read_csv(path, COLUMNS, ["origin"]):
         where = f"{path}, {row['id'] or 'a row without an id'}"
         answerable = read_yes_no(row["answerable"], where)
-        question = Question(
-            row["id"], row["question"], answerable, row["page"], row["evidence"], row["expected"]
-        )
+        question = Question(**{**row, "answerable": answerable})  # type: ignore[arg-type]
+        if "origin" in row and question.origin not in ORIGINS:
+            raise EvaluationError(f"{where}: origin must be one of {', '.join(sorted(ORIGINS))}")
         if not question.id or not question.question:
             raise EvaluationError(f"{where}: id and question are required")
         if question.page and question.page not in pages:

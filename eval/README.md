@@ -16,6 +16,7 @@ One CSV per split, named `dev.csv` or `test.csv` (or `attacks.csv`, see below):
 | `page` | The page's file name without `.md`. May be empty if `answerable` is `no` and no page is close |
 | `evidence` | Words copied exactly from the page that answer the question. Empty if `no` |
 | `expected` | The right answer in a few words. Empty if `no` |
+| `origin` | Optional. `owner` or `AI-drafted`: who wrote the question |
 
 The runner stops if the evidence is not on the page, or if a page is used in both
 `dev.csv` and `test.csv` in the same folder. Questions about real pages go in
@@ -34,6 +35,11 @@ Dev uses these 10 pages. Test uses the other 32 in
 Some rules are repeated on several pages, such as the minimum GPA of 2.0, and the 6
 credit hours that a 4+1 student may count toward both degrees. Leave them out of both
 sets, because they would be in dev and test at once.
+
+For the owner's dev questions, the AI listed each dev page's topics and flagged those to
+avoid. The owner wrote the questions. The AI then filled in the page, evidence and
+expected answer, searched all 46 files to check the unanswerable ones, and the owner
+approved the rows.
 
 ## Run it
 

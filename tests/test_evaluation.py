@@ -163,6 +163,16 @@ def test_mistakes_in_a_question_file_are_reported(tmp_path: Path, row: str, prob
         load(tmp_path, row)
 
 
+def test_origin_is_optional_but_checked(tmp_path: Path) -> None:
+    path = tmp_path / "dev.csv"
+    header = ",".join([*COLUMNS, "origin"])
+    path.write_text(f"{header}\na,Which?,no,,,,owner", encoding="utf-8")
+    assert load_questions(path, [CHUNK])[0].origin == "owner"
+    path.write_text(f"{header}\na,Which?,no,,,,", encoding="utf-8")
+    with pytest.raises(EvaluationError, match="origin must be"):
+        load_questions(path, [CHUNK])
+
+
 def test_file_saved_in_an_old_encoding_is_reported(tmp_path: Path) -> None:
     with pytest.raises(EvaluationError, match="CSV UTF-8"):
         load(tmp_path, "a,What\u2019s due?,no,,,", encoding="cp1252")
