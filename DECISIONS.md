@@ -140,6 +140,14 @@ private data to reach, and a screen adds cost, delay and wrong refusals. Invisib
 characters are removed, because they can hide instructions. Revisit this if the
 attack run shows a problem.
 
+**A10. Prompt change after the first practice run (2026-12-12, approved by the
+owner).** Now: one to three sentences instead of up to four, state each fact once,
+and add an uncited sentence only when the student needs it, such as "the pages don't
+cover X". Why: 23 of 52 sentences had no source. On the AI's reading, most repeated a
+cited sentence or commented on the documents. This is practice on made-up pages, and
+the real dev set comes later. Alternative: strict mode, which would have hidden 14 of
+the 16 answers.
+
 **Open question on tables.** The API quotes plain text by sentence, and a table has
 no sentence ends, so it may be quoted as one long block. Check this in the first
 real run.
