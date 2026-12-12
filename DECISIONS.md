@@ -129,8 +129,13 @@ that an unsourced sentence is not hidden inside a sourced one.
 
 **V1. Unsupported sentence rate.** Two numbers: the share of sentences without a
 valid quote, and the share of those found wrong when checked by hand. The second
-stays empty until something is checked. What counts as "often wrong" is not
-decided yet and should be set before the dev results are seen.
+stays empty until something is checked.
+
+**V2. When to switch to strict mode (set 2026-12-12, before any results).** The AI
+proposed this rule and the owner agreed. On the dev evaluation, the app switches
+to withholding answers that contain an unsourced sentence if either is true:
+- 20 or more unsourced sentences were checked by hand, and more than 10% are wrong.
+- Fewer than 20 were checked, and any are wrong.
 
 ## Web app
 
@@ -151,3 +156,9 @@ accepted or refused question after they are an hour old.
 **W4. Only the fake model is connected, and the page says so.** Why: no setting
 can start paid calls by accident before the owner approves them. The page's
 privacy text must mention Anthropic when the real model is connected.
+
+**W5. Hosting settings live in `render.yaml`.** Free plan, deployed from `main`
+only after CI passes. Why: the settings are reviewed and versioned like code, and
+there is less to click. The free plan sleeps after 15 idle minutes, takes about a
+minute to wake, and can restart at any time, which resets the question limits.
+Alternative: set everything by hand in the dashboard.

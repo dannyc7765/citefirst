@@ -1,0 +1,22 @@
+# Render reads this file to create the site. Changing `plan` can cost money, so
+# it needs the owner's yes first.
+services:
+  - type: web
+    name: citefirst
+    runtime: python
+    plan: free
+    region: virginia
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: pip install .
+    startCommand: python -m policy_qa.web
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: HOST
+        value: 0.0.0.0
+      # Render's docs don't name a header for the visitor's address. This one is a
+      # guess, to be tested on the live site. See DECISIONS W2.
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP

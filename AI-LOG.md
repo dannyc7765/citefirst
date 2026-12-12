@@ -30,6 +30,11 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   Measure how often this happens and how often those sentences are wrong. If the
   dev evaluation shows they are often wrong, switch to strict mode before launch.
 - 2026-12-12: Created the Render and Anthropic Console accounts. No payment yet.
+- 2026-12-12: Agreed to the AI's proposed rule for strict mode, before any
+  results (DECISIONS V2).
+- 2026-12-12: Approved putting the fake-model test version online on Render's free
+  plan, at a public address and with its notices. Render gets access to this repo
+  only.
 
 ## What the AI did
 
