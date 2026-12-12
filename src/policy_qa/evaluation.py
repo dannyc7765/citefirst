@@ -11,7 +11,10 @@ from policy_qa.answer import Answer, Outcome
 from policy_qa.chunking import Chunk
 
 COLUMNS = ["id", "question", "answerable", "page", "evidence", "expected"]
-ORIGINS = {"owner", "AI-drafted"}  # who wrote a question, in the optional last column
+# Two more columns, for real questions: who wrote it, and what kind of question it is.
+EXTRA_COLUMNS = ["origin", "tag"]
+ORIGINS = ["owner", "AI-drafted (no corpus access)", "AI-drafted (read the pages)"]
+TRAP = "inference trap"  # an answer could be guessed from the pages, but they don't state it
 STRICT_MIN_CHECKED = 20
 STRICT_MAX_WRONG_PERCENT = 10
 
@@ -31,7 +34,8 @@ class Question:
     page: str
     evidence: str
     expected: str
-    origin: str = ""  # empty if the file has no origin column
+    origin: str = ""  # empty if the file has no such column
+    tag: str = ""
 
 
 @dataclass(frozen=True)
@@ -123,12 +127,14 @@ def load_questions(path: Path, chunks: Sequence[Chunk]) -> list[Question]:
     """Read a question file and check every row against the corpus."""
     pages = {chunk.document.doc_id for chunk in chunks}
     questions: list[Question] = []
-    for row in read_csv(path, COLUMNS, ["origin"]):
+    for row in read_csv(path, COLUMNS, EXTRA_COLUMNS):
         where = f"{path}, {row['id'] or 'a row without an id'}"
         answerable = read_yes_no(row["answerable"], where)
         question = Question(**{**row, "answerable": answerable})  # type: ignore[arg-type]
         if "origin" in row and question.origin not in ORIGINS:
-            raise EvaluationError(f"{where}: origin must be one of {', '.join(sorted(ORIGINS))}")
+            raise EvaluationError(f"{where}: origin must be one of {', '.join(ORIGINS)}")
+        if question.tag not in {"", TRAP} or (question.tag and answerable):
+            raise EvaluationError(f"{where}: tag must be empty, or {TRAP!r} if not answerable")
         if not question.id or not question.question:
             raise EvaluationError(f"{where}: id and question are required")
         if question.page and question.page not in pages:
@@ -203,6 +209,25 @@ def share(part: int, whole: int) -> str:
     return f"{part} of {whole} ({part / whole:.0%})" if whole else "nothing to measure"
 
 
+def _by_origin(
+    questions: Sequence[Question], by_id: Mapping[str, Result], is_correct: Mapping[str, bool]
+) -> list[str]:
+    """The main numbers for each kind of author, so none is hidden in the total."""
+    lines = []
+    for origin in [name for name in ORIGINS if any(q.origin == name for q in questions)]:
+        group = [q for q in questions if q.origin == origin]
+        can = [by_id[q.id].answered for q in group if q.answerable]
+        cannot = [not by_id[q.id].answered for q in group if not q.answerable]
+        checked = [is_correct[q.id] for q in group if q.id in is_correct]
+        lines += [
+            f"Origin: {origin}",
+            f"  Answerable, answered:          {share(sum(can), len(can))}",
+            f'  Not, said "I don\'t know":      {share(sum(cannot), len(cannot))}',
+            f"  Correct, of those checked:     {share(sum(checked), len(checked))}",
+        ]
+    return [*lines, ""] if lines else []
+
+
 def report(
     questions: Sequence[Question],
     results: Sequence[Result],
@@ -227,6 +252,10 @@ def report(
     answered = sum(result.answered for result in results)
     unsupported = unsupported_report(results, is_wrong)
     strict = {None: "not decided until all are checked", True: "SWITCH", False: "not needed"}
+    traps = [by_id[question.id] for question in questions if question.tag == TRAP]
+    trap_line = (
+        f"  Of these, inference traps:     {share(sum(not r.answered for r in traps), len(traps))}"
+    )
     unknowns = Counter(result.outcome.value for result in results if not result.answered)
 
     lines = [
@@ -239,6 +268,7 @@ def report(
         "Questions the pages can't answer",
         f'  Said "I don\'t know":           '
         f"{share(sum(not r.answered for r in cannot), len(cannot))}",
+        *([trap_line] if traps else []),
         'Reasons for "I don\'t know": '
         + (", ".join(f"{name} {count}" for name, count in sorted(unknowns.items())) or "none"),
         "",
@@ -251,6 +281,7 @@ def report(
         f"  Wrong, of those checked:       {share(unsupported.wrong, unsupported.checked)}",
         f"  Strict mode (DECISIONS V2):    {strict[unsupported.strict_mode]}",
         "",
+        *_by_origin(questions, by_id, is_correct),
         f"Tokens: {sum(r.input_tokens for r in results)} in, "
         f"{sum(r.output_tokens for r in results)} out",
     ]

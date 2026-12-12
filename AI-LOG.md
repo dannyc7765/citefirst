@@ -86,3 +86,6 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   which for test. The pages are not in git or on the live site.
 - 2026-12-12: Converted four catalog tabs that the owner saved from a browser, and
   compared every word with the saved files. Only the top headings differ.
+- 2026-12-12: Set up the 30 real dev questions, 15 answerable and 15 not. AI drafted
+  them, in two groups that are reported separately (V7). Every evidence quote matches
+  its page. No real model run yet.

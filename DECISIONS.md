@@ -273,6 +273,16 @@ labelled. `eval/attacks` then measures how often the real model obeys, and its
 made-up page has a planted instruction. Limit: code cannot catch a false sentence
 that the model attaches to a real quote. Only hand-checking finds that.
 
+**V7. Every real question says who wrote it, and results are split by that.** The
+first group was thought to be the owner's. The owner corrected this on 2026-12-12: a
+separate AI chat drafted it, from a list of topics and without the pages. Why split:
+questions written by someone who has read the pages can be easier for the app.
+Alternative: one total, which would hide that the AI drafted most of the dev set.
+
+**V8. A question whose answer could only be guessed is tagged "inference trap".** It
+counts as unanswerable and is also reported on its own. The app should not estimate.
+Alternative: drop such questions, which would hide a likely kind of mistake.
+
 ## Web app
 
 **W1. Rolling limits in memory: 10 per hour per visitor, 100 per 24 hours in

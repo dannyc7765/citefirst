@@ -1,3 +1,4 @@
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,9 @@ from policy_qa.chunking import chunk_corpus
 from policy_qa.documents import parse_document
 from policy_qa.evaluation import (
     COLUMNS,
+    EXTRA_COLUMNS,
+    ORIGINS,
+    TRAP,
     EvaluationError,
     Question,
     Result,
@@ -163,14 +167,37 @@ def test_mistakes_in_a_question_file_are_reported(tmp_path: Path, row: str, prob
         load(tmp_path, row)
 
 
-def test_origin_is_optional_but_checked(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("end", "problem"),
+    [
+        (",no,,,,,", "origin must be"),
+        (",no,,,,me,", "origin must be"),
+        (",no,,,,owner,hard", "tag must be"),
+        (",yes,t,One rule.,One,owner,inference trap", "tag must be"),
+    ],
+)
+def test_origin_and_tag_are_checked(tmp_path: Path, end: str, problem: str) -> None:
     path = tmp_path / "dev.csv"
-    header = ",".join([*COLUMNS, "origin"])
-    path.write_text(f"{header}\na,Which?,no,,,,owner", encoding="utf-8")
-    assert load_questions(path, [CHUNK])[0].origin == "owner"
-    path.write_text(f"{header}\na,Which?,no,,,,", encoding="utf-8")
-    with pytest.raises(EvaluationError, match="origin must be"):
+    header = ",".join([*COLUMNS, *EXTRA_COLUMNS])
+    path.write_text(f"{header}\na,Which?,no,,,,owner,inference trap", encoding="utf-8")
+    question = load_questions(path, [CHUNK])[0]
+    assert (question.origin, question.tag) == ("owner", "inference trap")
+    path.write_text(f"{header}\na,Which?{end}", encoding="utf-8")
+    with pytest.raises(EvaluationError, match=problem):
         load_questions(path, [CHUNK])
+
+
+def test_report_splits_by_origin_and_counts_traps() -> None:
+    answer = answered(("One rule.", (ONE,)))
+    questions = [
+        replace(question("a"), origin=ORIGINS[0]),
+        replace(question("b", answerable=False), origin=ORIGINS[2], tag=TRAP),
+    ]
+    text = report(questions, [result("a", answer), result("b", answer)], {"a": True}, {})
+    owner, ai = text.split("Origin: ")[1:]
+    assert owner.startswith("owner\n") and "Correct, of those checked:     1 of 1" in owner
+    assert 'Not, said "I don\'t know":      0 of 1' in ai
+    assert "Of these, inference traps:     0 of 1" in text
 
 
 def test_file_saved_in_an_old_encoding_is_reported(tmp_path: Path) -> None:
