@@ -16,7 +16,7 @@ services:
         value: "3.12.7"
       - key: HOST
         value: 0.0.0.0
-      # Render's docs don't name a header for the visitor's address. This one is a
-      # guess, to be tested on the live site. See DECISIONS W2.
+      # Render's docs don't name a header for the visitor's address. This one was
+      # tested on the live site. See DECISIONS W2.
       - key: CLIENT_IP_HEADER
         value: CF-Connecting-IP

@@ -146,8 +146,10 @@ Console spending limit is the real backstop. Alternative: a database.
 
 **W2. The visitor's address comes from a proxy header only if `CLIENT_IP_HEADER`
 is set.** Why: visitors can fake such headers unless the host overwrites them.
-Which header is safe on Render must be checked when deploying. Until it is set
-there, all visitors may share one hourly limit.
+Render's docs don't name a header, so `CF-Connecting-IP` was tested on the live
+site on 2026-12-12. Requests that faked it were refused before reaching the app,
+faking three other common headers did not get around the limit, and a phone on
+another network had its own allowance. Test again if the host changes.
 
 **W3. Logs hold only error types and which limit was reached.** The access log is
 off because it records addresses. Addresses are kept in memory until the first

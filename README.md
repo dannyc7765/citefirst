@@ -1,6 +1,8 @@
 # CiteFirst
 
-**Status: in progress. The app runs locally with a fake model, and is not online yet.**
+**Status: in progress.** A test version is at https://citefirst.onrender.com/. It
+uses made-up policies and a fake model that repeats the top search result, right
+or wrong. After 15 idle minutes it takes about a minute to wake.
 
 The goal is a small web app that answers questions from a fixed set of public
 policy pages. Each answer will show the passages it used. When the pages don't
@@ -23,7 +25,7 @@ evaluation of about 100 test questions will measure how often that works.
 - The unsupported sentence metric, not yet run on real answers
 - Tests, and CI that runs ruff, mypy, pytest and a secret scan
 
-Deployment, the real model and the rest of the evaluation are not done yet.
+The real model and the rest of the evaluation are not done yet.
 
 ## Run the checks
 

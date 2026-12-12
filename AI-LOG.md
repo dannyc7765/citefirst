@@ -49,3 +49,6 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   limits and the unsupported sentence metric. Tried the page in a browser.
 - 2026-12-12: Wrote a converter for saved studentaid.gov pages and compared its
   output with the first page the owner saved. The text and headings matched.
+- 2026-12-12: Wrote the Render settings and tested the live test version. The owner
+  did the Render setup and checked from a phone that another network has its own
+  question limit.
