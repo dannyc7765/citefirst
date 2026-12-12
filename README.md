@@ -40,18 +40,36 @@ Graded by Claude Sonnet 5.5. **Not yet checked by a person:** a blind check of 5
 
 <!-- end of results -->
 
+### Changes after the test run
+
+The app's answers were not changed or rerun. Two decisions were made after seeing them:
+
+1. **The AI grader was fixed.** It had called real quotes from other Emory pages made up.
+   Right answers went from 74% to 82%, and made-up answers from 8% to 2%.
+2. **Strict mode stayed off, despite a rule set in advance.** Strict mode withholds any answer
+   that has a sentence without a source. The rule was to turn it on if more than 10% of those
+   sentences were wrong on the practice questions. There, 0 of 17 were. On the test, 5 of 30
+   were (17%). All 5 wrongly said the passages don't cover something. Strict mode would turn
+   those answers into "I don't know", not into right ones, and would also withhold 21 right
+   answers.
+
 The model declines almost everything without the documents, so nearly all right answers
 come from search and quoting.
 
 ### What goes wrong
+
+**The top failure: search misses a passage, and the app says the rule isn't covered.** Of
+the 6 search misses below, 3 led to a false "the passages I found don't cover this", and the
+other 3 to "I don't know". The same false claim also appeared twice when search had found the
+passage.
 
 **Search is the weak point.** In the 50 answerable questions, search missed the needed
 passage 6 times, and all 6 answers failed. When it found the passage, 41 of 44 were right.
 
 | Question | What happened | Cause |
 |---|---|---|
-| "i got an S in cs 170, can i still take cs 171?" | Said "I don't know". The FAQ says yes | Search missed the passage |
 | "does the whole honor council panel have to agree to find me responsible?" | Said the passages don't cover how many votes are needed. The rule is a unanimous vote | Search missed the passage, and the app's wording hides that |
+| "i got an S in cs 170, can i still take cs 171?" | Said "I don't know". The FAQ says yes | Search missed the passage |
 | "do my last 30 credits have to be at emory" | Began with "No" and then gave the real rule, the last 64 credits | Right rule, misleading first word |
 | "how many days does the honor council have to schedule a hearing" | Rightly said there is no number, then called another 10-day limit "the only" one. There are others | Claimed more than its quotes show |
 
