@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Real pages stay local until permission for a public snapshot is in writing
+corpus/real/
+
+# Owner-only files, kept local
+private/

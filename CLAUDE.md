@@ -1,0 +1,30 @@
+# Project: cited policy Q&A app
+
+## Owner's rules
+- No co-author line or other AI attribution in commit messages.
+- Say so before anything that costs money, and wait for a yes.
+- Ask before deleting files.
+- Push or publish only when the owner explicitly says so.
+- Never claim the owner wrote, reviewed or labeled something unless they said so.
+
+## Approved plan
+- Corpus: Emory CS + College policy pages only with written permission.
+  Fallback: studentaid.gov if its rules allow it, otherwise USCIS.
+- Real pages stay in `corpus/real/` (ignored by git) unless a public snapshot is
+  permitted in writing. Never mix them with placeholder documents.
+- Neutral public name, not yet chosen. The Python package is `policy_qa`.
+- FastAPI, one HTML page, BM25 in memory, Claude Haiku 5.5 with citations.
+  No citation means the app shows "I don't know".
+- Spend: $5 prepaid, auto-reload off, $5 monthly Console limit, plus app limits
+  of 10 questions/hour/IP and 200/day.
+- Render Free while building; the $7 plan for the launch month.
+- No question text or IP addresses in logs.
+- Evaluation: 30 dev and 100 test questions, split by source page. Tune on dev,
+  freeze and tag, then run test once.
+- Launch January 11, 2027.
+
+## Never cut
+Spend cap, "I don't know" behavior, hand-checking, disclaimer.
+
+## Checks before each commit
+`ruff check src tests`, `ruff format --check src tests`, `mypy`, `pytest -q`
