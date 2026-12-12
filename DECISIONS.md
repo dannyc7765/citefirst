@@ -129,7 +129,7 @@ that an unsourced sentence is not hidden inside a sourced one.
 
 **V1. Unsupported sentence rate.** Two numbers: the share of sentences without a
 valid quote, and the share of those found wrong when checked by hand. The second
-stays empty until something is checked.
+stays empty until something is checked. What counts as "often wrong": see V2.
 
 **V2. When to switch to strict mode (set 2026-12-12, before any results).** The AI
 proposed this rule and the owner agreed. On the dev evaluation, the app switches
