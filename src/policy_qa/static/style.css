@@ -4,7 +4,7 @@ h1 { margin-top: 0; }
 label { display: block; font-weight: 600; }
 textarea { box-sizing: border-box; width: 100%; font: inherit; padding: .5rem; }
 button { font: inherit; padding: .45rem 1.4rem; }
-blockquote { margin: 0; }
+blockquote { margin: 0; white-space: pre-line; }
 figure { margin: .5rem 0 1rem; padding-left: .9rem; border-left: 3px solid var(--line); overflow-wrap: anywhere; }
 footer { margin-top: 2.5rem; border-top: 1px solid var(--line); }
 .small { font-size: .88rem; }

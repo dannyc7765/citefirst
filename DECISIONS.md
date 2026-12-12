@@ -120,7 +120,7 @@ evaluation must count it. Alternative: withhold the whole answer. On 2026-12-12
 the owner kept this, with a condition: if the dev evaluation shows these
 sentences are often wrong, the app switches to withholding before launch.
 
-**A6. Haiku 5.5 at low effort, 5 passages, 2,000 output tokens, 30-second timeout,
+**A6. Haiku 5.5 at low effort, 5 passages (now 8, see A11), 2,000 output tokens, 30-second timeout,
 one retry.** Starting values, to be checked on dev questions. The token limit
 includes the model's thinking.
 
@@ -152,7 +152,7 @@ Result on the same 24 questions: unsourced sentences fell from 23 of 52 to 12 of
 and answers with at least one fell from 14 of 16 to 8 of 14. Some answers still say
 the same sentence twice, first without its source.
 
-**Found in the second practice run, not fixed yet (AI's reading, not hand-checked).**
+**Found in the second practice run (AI's reading, not hand-checked).**
 - A table is quoted as one long block (36 to 61 words), as feared. The right row is
   in it but hard to find.
 - Five passages can be too few. For two of the six table questions, search ranked
@@ -161,6 +161,23 @@ the same sentence twice, first without its source.
   documents don't say how a 'yes' to that question changes dependency status". The
   page does say. The model sees only the passages we send, so "the pages don't cover
   X" can be false, and these sentences must be hand-checked against the whole page.
+
+**A11. Four changes after the second practice run (2026-12-12, approved by the
+owner).** They replace parts of A1 and A6.
+- Send 8 passages, not 5, because the needed passage was ranked 7th twice.
+- Send a passage with a table in pieces, one per row, so one row can be quoted. The
+  app adds the column names above it. Both lines are copied from the page.
+- Drop an unsourced sentence if the same words appear again with a source.
+- The model says "The passages I found don't cover X", never that the pages or the
+  policy don't, because it sees only the passages search found.
+
+Known limit: if a very long table is cut into two passages, rows in the second have
+no column names. None of the three saved pages has this problem in a table with
+column names. Check it when more pages are saved.
+
+**A12. Practice tuning is frozen after the third practice run (the owner's decision,
+2026-12-12).** No more prompt changes until the real dev set exists. Why: more tuning
+on questions the AI wrote would fit the app to them, not to students' questions.
 
 ## Evaluation
 

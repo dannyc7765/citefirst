@@ -12,6 +12,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from policy_qa.documents import parse_document
+from policy_qa.tables import CELL
 
 PAGE_LIST = Path("docs/studentaid-pages.md")
 SAVED_PAGES = Path("corpus/real/studentaid-html")
@@ -47,6 +48,7 @@ class _MainText(HTMLParser):
         self._linked = ""  # the part of _text that is inside links
         self._bullet = False
         self._in_cell = False  # inside a table cell, whose row stays on one line
+        self._cells = ""  # the kinds of cell in this row: "h" for a heading, "d" for data
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in _BLOCKS:
@@ -56,10 +58,11 @@ class _MainText(HTMLParser):
         if tag in {"td", "th"}:
             # A cell across several columns holds notes or a title, not a value.
             self._in_cell = dict(attrs).get("colspan") in {None, "", "1"}
+            self._cells += tag[1]
             if not self._in_cell:
                 self._finish_block()
             elif self._text.strip():
-                self._text += " | "
+                self._text += CELL
         if tag in _VOID:
             return
         self._open.append(tag)
@@ -73,6 +76,10 @@ class _MainText(HTMLParser):
             self._end_line(tag)
         if tag in {"td", "th"}:
             self._in_cell = False
+        if tag == "tr":
+            if set(self._cells) == {"h"} and self.blocks and CELL in self.blocks[-1]:
+                self.blocks.append(CELL.join(["---"] * len(self._cells)))
+            self._cells = ""
         while self._open.pop() != tag:
             pass
         if self._main_depth is not None and len(self._open) < self._main_depth:
@@ -133,7 +140,7 @@ def _join(blocks: list[str]) -> str:
     """Keep the items of a list, and the rows of a table, on neighboring lines."""
     body = blocks[0]
     for before, block in pairwise(blocks):
-        together = block.lstrip().startswith("- ") or (" | " in before and " | " in block)
+        together = block.lstrip().startswith("- ") or (CELL in before and CELL in block)
         body += ("\n" if together else "\n\n") + block
     return body
 

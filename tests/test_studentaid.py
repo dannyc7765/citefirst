@@ -35,7 +35,7 @@ def test_keeps_the_rules_and_reports_what_it_leaves_out() -> None:
     assert document.placeholder is False
     assert document.body == (
         "# Made-up: Aid\n\nRead the rules first.\n- one,\n- two\n\n"
-        "## Amounts\n\nYear | Limit\n1 | $5\n\nLoose text."
+        "## Amounts\n\nYear | Limit\n--- | ---\n1 | $5\n\nLoose text."
     )
     assert dropped == ["Learn More", "Elsewhere", "### Additional Links"]
 
@@ -67,7 +67,7 @@ def test_table_rows_stay_together_and_wide_cells_are_normal_text() -> None:
     </td></tr></table><p>After.</p></div>"""
     _, text, dropped = convert(page(body), LISTED, DAY)
     assert text.split("# Rates\n\n")[1] == (
-        "Who | Rate\nUndergrads | 6%\n\nLinked row\n\n"
+        "Who | Rate\n--- | ---\nUndergrads | 6%\n\nLinked row\n\n"
         "*Both:\n- Served\n  - on duty\n- Left\n\nAfter.\n"
     )
     assert dropped == []

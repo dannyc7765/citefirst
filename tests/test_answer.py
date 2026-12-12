@@ -80,7 +80,7 @@ def test_request_sends_rules_separately_from_documents_and_question() -> None:
     assert QUESTION not in request["system"]
     assert THESIS not in request["system"]
     *documents, question = request["messages"][0]["content"]
-    assert 1 <= len(documents) <= 5
+    assert 1 <= len(documents) <= 8
     assert all(document["citations"] == {"enabled": True} for document in documents)
     assert documents[0]["source"]["data"] == THESIS
     assert question == {"type": "text", "text": f"Student's question:\n{QUESTION}"}

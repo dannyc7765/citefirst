@@ -68,9 +68,26 @@ def cited_text(text: str, document: int, data: str, start: int, end: int) -> Jso
     return {"type": "text", "text": text, "citations": [citation]}
 
 
+def cited_piece(text: str, document: int, pieces: list[str], start: int) -> Json:
+    """A text block that cites pieces of a passage with a table, from `start` on."""
+    citation = {
+        "type": "content_block_location",
+        "cited_text": "".join(pieces),
+        "document_index": document,
+        "document_title": None,
+        "start_block_index": start,
+        "end_block_index": start + len(pieces),
+    }
+    return {"type": "text", "text": text, "citations": [citation]}
+
+
 def quote_top_passage(request: Json) -> httpx2.Response:
     """Always "answer" with the first sentence of the top search result."""
-    data: str = request["messages"][0]["content"][0]["source"]["data"]
+    source: Json = request["messages"][0]["content"][0]["source"]
+    if source["type"] == "content":
+        first: str = source["content"][0]["text"]
+        return message([cited_piece(first, 0, [first], 0)])
+    data: str = source["data"]
     found = _FIRST_SENTENCE.match(data)
     end = found.end() if found else len(data)
     return message([cited_text(data[:end], 0, data, 0, end)])
