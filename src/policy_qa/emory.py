@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from policy_qa.documents import parse_document
-from policy_qa.fetch import SAVED_PAGES, listed_pages
+from policy_qa.fetch import SAVED_PAGES, listed_pages, listed_tabs
 from policy_qa.html_text import (
     Attributes,
     ConversionError,
@@ -100,12 +100,17 @@ def _fix_heading(block: str) -> str:
     return f"## {text}" if marks == "#" else block
 
 
-def convert(name: str, url: str, page: str, saved: date, names: list[str]) -> tuple[str, list[str]]:
-    """Return the document's Markdown and the blocks that were left out."""
+def convert(
+    name: str, url: str, page: str, saved: date, names: list[str], tab_title: str | None = None
+) -> tuple[str, list[str]]:
+    """Return the document's Markdown and the blocks that were left out.
+
+    Every tab of a page has the same page title, so a tab brings its own.
+    """
     title = _TITLE.search(page)
     if not title:
         raise ConversionError("the page has no title")
-    shown = " ".join(html.unescape(title[1]).split("|")[0].split())
+    shown = tab_title or " ".join(html.unescape(title[1]).split("|")[0].split())
     parser = _EmoryText()
     parser.feed(page)
     parser.close()
@@ -129,10 +134,11 @@ def convert(name: str, url: str, page: str, saved: date, names: list[str]) -> tu
 
 
 def main() -> None:
-    listed = listed_pages()
+    tabs = listed_tabs()
+    listed = listed_pages() | {name: url for name, (url, _) in tabs.items()}
     pages = {}
     for name in listed:
-        path = SAVED_PAGES / f"{name}.html"
+        path = SAVED_PAGES / (f"{name}.htm" if name in tabs else f"{name}.html")
         if path.exists():
             pages[name] = path
         else:
@@ -145,7 +151,8 @@ def main() -> None:
     OUTPUT.mkdir(exist_ok=True)
     for name, source in sources.items():
         saved = date.fromtimestamp(pages[name].stat().st_mtime)
-        text, dropped = convert(name, listed[name], source, saved, names)
+        tab_title = tabs[name][1] if name in tabs else None
+        text, dropped = convert(name, listed[name], source, saved, names, tab_title)
         (OUTPUT / f"{name}.md").write_text(text, encoding="utf-8", newline="\n")
         print(f"{name}: {len(text.split())} words. Left out: {' / '.join(dropped) or 'nothing'}")
 

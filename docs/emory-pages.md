@@ -1,7 +1,7 @@
 # Emory pages in the corpus
 
 A fixed list: 13 undergraduate pages from the Computer Science department and 29
-College policy pages. Nothing else is fetched. The "Degrees and Requirements" page is
+College policy pages, plus four tabs of two of those pages. Nothing else is fetched. The "Degrees and Requirements" page is
 left out because it repeats the CS BS page, and "Student Organizations" because it
 has no policies and contains filler text. On 2026-12-12 the department site had
 no robots.txt, and the catalog's robots.txt allowed every page.
@@ -50,3 +50,16 @@ no robots.txt, and the catalog's robots.txt allowed every page.
 | `college-transcripts` | https://college.catalog.emory.edu/ecaspolicies/transcripts |
 | `college-transient-study` | https://college.catalog.emory.edu/ecaspolicies/transient-study |
 | `college-withdrawals` | https://college.catalog.emory.edu/ecaspolicies/withdrawals |
+
+## Tabs saved by hand
+
+The text of these tabs is loaded from another host, which refused the fetcher. The
+owner opened each tab in a browser and saved it on 2026-12-12 as `<file name>.htm`.
+The fetcher skips them.
+
+| File name | Page | Title shown |
+|---|---|---|
+| `honorcode-procedures` | https://college.catalog.emory.edu/ecaspolicies/honorcode | Honor Code: Procedures |
+| `honorcode-appendices` | https://college.catalog.emory.edu/ecaspolicies/honorcode | Honor Code: Appendices |
+| `degreereqs-programs` | https://college.catalog.emory.edu/ecaspolicies/degreereqs | Degree Requirements: Programs of Study |
+| `degreereqs-dual` | https://college.catalog.emory.edu/ecaspolicies/degreereqs | Degree Requirements: Dual and Extended Degree Programs |

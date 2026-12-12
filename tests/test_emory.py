@@ -37,6 +37,11 @@ def test_keeps_rules_and_offices_but_not_people() -> None:
     assert dropped == ["##### [name removed]", "[email removed]"]
 
 
+def test_a_tab_uses_its_own_title() -> None:
+    text, _ = convert("tab", URL, PAGE, DAY, staff_names([PAGE]), "Made-up Page: Second Tab")
+    assert parse_document("tab", text).title == "Made-up Page: Second Tab"
+
+
 def test_name_in_the_title_is_refused() -> None:
     page = PAGE.replace("Made-up Page |", "Ana Example |")
     with pytest.raises(ConversionError, match="still in the text"):

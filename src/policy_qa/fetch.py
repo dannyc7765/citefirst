@@ -20,6 +20,7 @@ DELAY_SECONDS = 10.0
 USER_AGENT = "python-page-saver/1.0"
 
 _LISTED = re.compile(r"^\| `([\w-]+)` \| (https://\S+) \|$", re.MULTILINE)
+_TAB = re.compile(r"^\| `([\w-]+)` \| (https://\S+) \| ([^|]+) \|$", re.MULTILINE)
 
 
 class FetchError(RuntimeError):
@@ -29,6 +30,12 @@ class FetchError(RuntimeError):
 def listed_pages() -> dict[str, str]:
     """File name to address, for every page in the list."""
     return dict(_LISTED.findall(PAGE_LIST.read_text(encoding="utf-8")))
+
+
+def listed_tabs() -> dict[str, tuple[str, str]]:
+    """File name to address and title, for the tabs saved by hand. Never fetched."""
+    rows = _TAB.findall(PAGE_LIST.read_text(encoding="utf-8"))
+    return {name: (url, title) for name, url, title in rows}
 
 
 def get(url: str) -> str:

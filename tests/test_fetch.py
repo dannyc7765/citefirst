@@ -9,7 +9,8 @@ from policy_qa import fetch
 @pytest.fixture
 def site(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
     (tmp_path / "list.md").write_text(
-        "| `one` | https://example.edu/one |\n| `two` | https://example.edu/private/two |\n",
+        "| `one` | https://example.edu/one |\n| `two` | https://example.edu/private/two |\n"
+        "| `tab` | https://example.edu/one | One: Tab |\n",
         encoding="utf-8",
     )
     pages = {"https://example.edu/one": "1", "https://example.edu/private/two": "2"}
@@ -39,6 +40,11 @@ def test_blocked_pages_are_not_fetched(site: dict[str, str]) -> None:
 def test_no_robots_file_means_no_rules(site: dict[str, str]) -> None:
     fetch.main()
     assert saved() == {"one", "two"}
+
+
+def test_tabs_are_listed_but_never_fetched(site: dict[str, str]) -> None:
+    assert fetch.listed_tabs() == {"tab": ("https://example.edu/one", "One: Tab")}
+    assert "tab" not in fetch.listed_pages()
 
 
 def test_other_robots_errors_stop_everything(monkeypatch: pytest.MonkeyPatch) -> None:

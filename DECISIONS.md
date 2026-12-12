@@ -77,13 +77,17 @@ Addresses are kept only if they are on a list of office addresses, so an unknown
 is removed. A word count comparison found no policy text missing from the pages.
 
 Known gaps:
-- The catalog's grading, honor code and degree requirements pages have tabs whose text
-  is loaded separately, from a host that refused the request. We did not work around
-  that. The S/U tab appears to have its own page. The other four tabs are missing.
+- Some catalog tabs load their text from a host that refused the request. We did not
+  work around that. The owner saved four of them by hand, from a browser: two of the
+  Honor Code page and two of Degree Requirements. They are separate documents with
+  their own titles, and their links open the page's first tab. The fifth, on S/U
+  grading, appears to have its own page.
 - Some pages disagree. The FAQ says students can declare a major from the second
   semester of their first year and that requests are reviewed twice a month. The
-  "Declaring a Major/Minor" page says sophomore year and once a week. Both are kept as
-  published.
+  "Declaring a Major/Minor" page says sophomore year and once a week. Degree
+  Requirements asks for 124 academic credit hours plus two of physical education and
+  one of health, while Graduation says 126 with only one of physical education. All
+  are kept as published.
 
 ## Engineering
 

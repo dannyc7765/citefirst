@@ -24,14 +24,16 @@ The runner stops if the evidence is not on the page, or if a page is used in bot
 ## Dev and test pages
 
 Dev and test share no page, so the split is fixed before anyone writes a question.
-Dev uses these 10 pages. Test uses the other 32 in `docs/emory-pages.md`.
+Dev uses these 10 pages. Test uses the other 32 in
+`docs/emory-pages.md`, plus the four tabs listed there.
 
 `cs-honors-program`, `cs-4-1-program`, `cs-minors`, `college-ap`,
 `college-courseload`, `college-crossregistration`, `college-finalexams`,
 `college-incompletes`, `college-readmission`, `college-withdrawals`
 
-Some rules are repeated on several CS pages, such as the minimum GPA of 2.0. Leave
-them out of both sets, because they would be in dev and test at once.
+Some rules are repeated on several pages, such as the minimum GPA of 2.0, and the 6
+credit hours that a 4+1 student may count toward both degrees. Leave them out of both
+sets, because they would be in dev and test at once.
 
 ## Run it
 

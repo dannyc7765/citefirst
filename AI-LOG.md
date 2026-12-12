@@ -84,3 +84,5 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Saved the Emory pages, removed staff names and personal addresses, and
   compared the converted text with the originals. Chose which pages are for dev and
   which for test. The pages are not in git or on the live site.
+- 2026-12-12: Converted four catalog tabs that the owner saved from a browser, and
+  compared every word with the saved files. Only the top headings differ.
