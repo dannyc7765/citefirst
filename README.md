@@ -1,6 +1,6 @@
-# Policy Q&A with cited sources
+# CiteFirst
 
-**Status: in progress. There is no working app yet.** The name is temporary.
+**Status: in progress. There is no working app yet.**
 
 The goal is a small web app that answers questions from a fixed set of public
 policy pages. Each answer will show the passages it used. When the pages don't
@@ -13,11 +13,12 @@ evaluation of about 100 test questions will measure how often that works.
 
 ## What exists now
 
-- A strict document loader with tests
+- A strict document loader
+- Passages split along each page's headings, and BM25 keyword search over them
 - Six **made-up** documents about a fictional university, in `corpus/placeholder/`
-- CI configuration: ruff, mypy, pytest and a secret scan
+- Tests, and CI that runs ruff, mypy, pytest and a secret scan
 
-Search, answers, the web page, deployment and the evaluation are not built yet.
+Answers, the web page, deployment and the evaluation are not built yet.
 
 ## Run the checks
 
@@ -31,6 +32,12 @@ ruff check src tests
 ruff format --check src tests
 mypy
 pytest -q
+```
+
+## Try the search
+
+```
+python -m policy_qa.search "When is the honors thesis due?"
 ```
 
 ## Authorship

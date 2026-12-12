@@ -18,9 +18,17 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - I will spend 6-8 hours on labeling and grading.
 - Working rules: no co-author line in commits, ask before anything that costs
   money, ask before deleting files.
+- 2026-12-11: Chose the name CiteFirst from the AI's three options. Reason: not
+  stated.
+- 2026-12-11: Create a private GitHub repo and push Day 1. It becomes public at
+  launch.
+- 2026-12-11: Pasted studentaid.gov's robots.txt and notices for the AI,
+  which could not load them.
 
 ## What the AI did
 
 - 2026-12-11: Drafted the permission email for me to send, checked
   studentaid.gov, and built the Day 1 repository: document loader, tests,
   placeholder documents, CI and license.
+- 2026-12-11: Concluded from the pasted text that studentaid.gov may be used
+  (DECISIONS C5). Built Day 2: splitting pages into passages, and BM25 search.

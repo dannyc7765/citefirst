@@ -9,10 +9,11 @@
 
 ## Approved plan
 - Corpus: Emory CS + College policy pages only with written permission.
-  Fallback: studentaid.gov if its rules allow it, otherwise USCIS.
+  Fallback: studentaid.gov text (allowed; conditions in DECISIONS.md C5).
 - Real pages stay in `corpus/real/` (ignored by git) unless a public snapshot is
   permitted in writing. Never mix them with placeholder documents.
-- Neutral public name, not yet chosen. The Python package is `policy_qa`.
+- Public name: CiteFirst. The Python package is `policy_qa`.
+- GitHub repo `dannyc7765/citefirst` is private until launch.
 - FastAPI, one HTML page, BM25 in memory, Claude Haiku 5.5 with citations.
   No citation means the app shows "I don't know".
 - Spend: $5 prepaid, auto-reload off, $5 monthly Console limit, plus app limits
