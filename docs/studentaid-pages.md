@@ -1,8 +1,8 @@
 # Fallback pages from studentaid.gov
 
 Use these only if Emory does not give permission. The reasons and conditions are
-in DECISIONS.md, C5. The addresses came from search results on 2026-12-11. The
-pages themselves have not been opened by the AI, so skip any that has moved.
+in DECISIONS.md, C5. The addresses came from search results on 2026-12-11. Only
+page 1 has been checked, so skip any other that has moved.
 
 | File name | Page |
 |---|---|
@@ -34,11 +34,16 @@ pages themselves have not been opened by the AI, so skip any that has moved.
 2. Open the page and wait for it to finish loading. Open every collapsed
    section ("Show more", plus signs, arrows).
 3. Press Ctrl+S. Set "Save as type" to **Webpage, Complete**.
-4. Save to `corpus/real/studentaid-html/` with the file name from the table, for
-   example `01-types-of-aid.html`. Leave the `_files` folder the browser makes.
-5. Save only the first page, then stop and check that its text and headings
-   convert properly. Save the rest after that.
+4. Save to `corpus/real/studentaid-html/`. Any file name works, because the
+   converter finds the page by the address the browser records in the file.
+   Leave the `_files` folder the browser makes.
+5. Run `python -m policy_qa.studentaid`. It writes the Markdown files to
+   `corpus/real/studentaid/` and lists the text it left out. Read that list.
+
+Page 1 was saved and converted correctly on 2026-12-12. It has no tables or
+collapsed sections, so check `10-interest-rates` and `12-dependency` next, before
+saving the rest.
 
 Save all pages on the same day if possible. Git ignores everything in
-`corpus/real/`. The browser normally records the page address inside the file.
-The saved pages are later turned into the Markdown format the app loads.
+`corpus/real/`. The saved date comes from the file's modified date, so convert
+the files before editing or copying them.

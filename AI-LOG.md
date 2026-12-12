@@ -42,3 +42,5 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   quotes, and "I don't know". Listed the fallback studentaid.gov pages.
 - 2026-12-12: Built Day 4, still with the fake model: the web page, the question
   limits and the unsupported sentence metric. Tried the page in a browser.
+- 2026-12-12: Wrote a converter for saved studentaid.gov pages and compared its
+  output with the first page the owner saved. The text and headings matched.

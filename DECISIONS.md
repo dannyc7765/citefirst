@@ -37,6 +37,11 @@ general information pages, and asks for 7 seconds between requests. Conditions:
 Not read: the site's separate security page. Alternative: USCIS, where a wrong
 answer is higher-risk.
 
+**C6. studentaid.gov pages are converted by a small script for that site.** It
+keeps the main text, drops menus and link-only lines, and prints what it dropped.
+Why: a dropped rule must be noticeable. No new dependency. Alternative: a general
+text extraction library, whose choices are harder to check.
+
 ## Engineering
 
 **E1. Neutral package name, `policy_qa`.** Why: the public name was undecided
