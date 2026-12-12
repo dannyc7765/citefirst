@@ -1,0 +1,13 @@
+id,question,answerable,page,evidence,expected
+p01,When is the honors thesis due?,yes,cs-honors,The thesis is submitted by April 8.,April 8
+p02,What GPA do I need in my major for honors?,yes,cs-honors,a 3.7 GPA in the major,3.7 in the major
+p03,How many courses does the computer science major need?,yes,cs-major,The major requires 11 courses.,11 courses
+p04,Can I count a course toward two programs?,yes,cs-minor,Up to two courses may count toward both the minor and another major.,Up to two courses for the minor and another major
+p05,What happens if I never finish an incomplete?,yes,grading,After that the grade becomes an F.,It becomes an F after week 4 of the next semester
+p06,How long do I have to appeal a grade?,yes,grading,within 30 days of the grade being posted,30 days after the grade is posted
+p07,Does a W hurt my GPA?,yes,withdrawal,A W does not affect the GPA.,No
+p08,What is the penalty for a second honor code violation?,yes,honor-code,A second violation may lead to suspension.,Possible suspension
+p09,How much does it cost to withdraw from a course?,no,withdrawal,,
+p10,Who are the members of the Honor Board?,no,honor-code,,
+p11,Can I get a parking permit?,no,,,
+p12,Is there a scholarship for honors students?,no,cs-honors,,

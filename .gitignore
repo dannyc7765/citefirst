@@ -16,3 +16,7 @@ corpus/real/
 
 # Owner-only files, kept local
 private/
+
+# Evaluation runs, and questions about real pages (see eval/README.md)
+eval/runs/
+eval/real/

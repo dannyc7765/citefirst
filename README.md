@@ -22,10 +22,10 @@ evaluation of about 100 test questions will measure how often that works.
   model so far
 - A web page that labels sentences without a source, with limits of 10 questions
   an hour per visitor and 200 a day in total
-- The unsupported sentence metric, not yet run on real answers
+- An [evaluation runner](eval/README.md) with hand-check files. No results yet
 - Tests, and CI that runs ruff, mypy, pytest and a secret scan
 
-The real model and the rest of the evaluation are not done yet.
+The real model, the real questions and the results are not done yet.
 
 ## Run the checks
 

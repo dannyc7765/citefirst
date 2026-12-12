@@ -1,0 +1,48 @@
+# Evaluation
+
+**There are no results yet.** `placeholder/dev.csv` holds 12 practice questions
+the AI wrote about the made-up pages. They only show that the runner works, and
+the model is fake, so its numbers mean nothing.
+
+## Question file
+
+One CSV per split, named `dev.csv` or `test.csv`:
+
+| Column | Meaning |
+|---|---|
+| `id` | Short unique name, such as `d01` |
+| `question` | As a student would type it |
+| `answerable` | `yes` if a page answers it, otherwise `no` |
+| `page` | The page's file name without `.md`. May be empty if `answerable` is `no` and no page is close |
+| `evidence` | Words copied exactly from the page that answer the question. Empty if `no` |
+| `expected` | The right answer in a few words. Empty if `no` |
+
+The runner stops if the evidence is not on the page, or if a page is used in both
+`dev.csv` and `test.csv` in the same folder. Questions about real pages go in
+`eval/real/`, which git ignores until the corpus is decided. Back that folder up.
+
+## Run it
+
+```
+python -m policy_qa.run_eval run eval/placeholder/dev.csv first-try
+python -m policy_qa.run_eval score first-try
+```
+
+A run is saved in `eval/runs/<name>/`, which git ignores. If it is interrupted,
+run the same command again and it continues where it stopped.
+
+## Hand-checking
+
+The run writes two files. Type `yes` or `no` in the last column, save, and score
+again. In Excel, save as "CSV UTF-8". Only the ID and the last column are read.
+
+- `check_answers.csv`: is the whole answer correct? Compare it with `expected` and
+  the quotes.
+- `check_sentences.csv`: each sentence without a source. Is it wrong? Compare it
+  with the policy page, not with what seems likely. Type `yes` if it is wrong.
+
+## Test set
+
+`test.csv` is run once. The runner refuses it unless all work is committed and the
+commit has a tag starting with `frozen-`. It saves to `eval/runs/test/` and never
+asks a finished question again.

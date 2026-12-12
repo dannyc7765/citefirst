@@ -142,6 +142,20 @@ to withholding answers that contain an unsourced sentence if either is true:
 - 20 or more unsourced sentences were checked by hand, and more than 10% are wrong.
 - Fewer than 20 were checked, and any are wrong.
 
+The runner shows a decision only once every unsourced sentence in the run has been
+checked, so a few early labels cannot settle it.
+
+**V3. Questions and hand-checks are CSV files.** Why: the owner can fill them in
+with Excel. The runner checks that each question's evidence is really on the page,
+that dev and test share no pages, and that labels are valid. Alternative: JSON,
+which is easier to break by hand.
+
+**V4. Each answer is saved as it arrives, and a run continues only with the same
+code, pages and questions.** Why: an outage should not cost a second full run, and
+one run should not mix two versions. `test.csv` also needs a commit tagged
+`frozen-...`, so the test set is not used for tuning. Alternative: rely on
+discipline.
+
 ## Web app
 
 **W1. Rolling limits in memory: 10 per hour per visitor, 200 per 24 hours in

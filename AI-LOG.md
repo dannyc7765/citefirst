@@ -56,3 +56,5 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   question limit.
 - 2026-12-12: Checked two more pages the owner saved. Found and fixed a converter
   bug that separated table values from their row labels.
+- 2026-12-12: Built Day 6, the evaluation runner, and wrote 12 practice questions
+  about the made-up pages. Found and fixed a bug that hid some unsourced sentences.
