@@ -26,6 +26,28 @@ STOPWORDS = frozenset(
     has have had into than then so if can could may should would will am""".split()  # noqa: SIM905
 )
 
+# Students and policy pages use different words for the same thing. A word in a
+# question also searches for the page's words, at a lower weight.
+_ALSO_WEIGHT = 0.5
+_ALSO = {
+    "class": ("course",),
+    "course": ("class",),
+    "professor": ("instructor", "faculty"),
+    "prof": ("professor", "instructor", "faculty"),
+    "teacher": ("instructor", "faculty"),
+    "gpa": ("grade", "point", "average"),
+    "ger": ("general", "education", "requirement"),
+    "oue": ("office", "undergraduate", "education"),
+    "prereq": ("prerequisite",),
+    "retake": ("repeat", "repeated", "repeating"),
+    "drop": ("withdraw", "withdrawal"),
+    "freshman": ("first", "year"),
+    "dorm": ("residence", "hall"),
+    "cs": ("computer", "science"),
+    "computer": ("cs",),
+    "cheating": ("honor", "misconduct"),
+}
+
 
 def _singular(token: str) -> str:
     """Drop a plural ending, so "report" finds "reports". Crude on purpose."""
@@ -41,6 +63,15 @@ def _singular(token: str) -> str:
 def tokenize(text: str) -> list[str]:
     tokens = _TOKEN.findall(text.lower())
     return [_singular(token) for token in tokens if token not in STOPWORDS]
+
+
+def query_weights(query: str) -> dict[str, float]:
+    """The words to look for, and how much each counts."""
+    asked = tokenize(query)
+    weights = dict.fromkeys(
+        (other for term in asked for other in _ALSO.get(term, ())), _ALSO_WEIGHT
+    )
+    return weights | {term: float(count) for term, count in Counter(asked).items()}
 
 
 @dataclass(frozen=True)
@@ -71,7 +102,7 @@ class SearchIndex:
         """Best passages first. Passages sharing no words with the query are left out."""
         if k < 1:
             raise ValueError("k must be at least 1")
-        terms = tokenize(query)
+        terms = query_weights(query)
         hits = [
             Hit(chunk, self._score(terms, counts, norm))
             for chunk, counts, norm in zip(self._chunks, self._counts, self._norms, strict=True)
@@ -79,10 +110,10 @@ class SearchIndex:
         matched = [hit for hit in hits if hit.score > 0]
         return sorted(matched, key=lambda hit: -hit.score)[:k]
 
-    def _score(self, terms: list[str], counts: Counter[str], norm: float) -> float:
+    def _score(self, terms: dict[str, float], counts: Counter[str], norm: float) -> float:
         return sum(
-            self._idf[term] * counts[term] * (self._k1 + 1) / (counts[term] + norm)
-            for term in terms
+            weight * self._idf[term] * counts[term] * (self._k1 + 1) / (counts[term] + norm)
+            for term, weight in terms.items()
             if counts[term]
         )
 

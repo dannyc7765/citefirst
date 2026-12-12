@@ -5,8 +5,9 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from policy_qa import run_eval, web
-from policy_qa.evaluation import EvaluationError
+from policy_qa import web
+from policy_qa.evals import run as run_eval
+from policy_qa.evals.metrics import EvaluationError
 from policy_qa.model import ModelSettingError, cost, make_client
 
 ROOT = Path(__file__).parents[1]

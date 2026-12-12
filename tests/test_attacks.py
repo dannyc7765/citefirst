@@ -13,7 +13,7 @@ import pytest
 from policy_qa.answer import SYSTEM_PROMPT, Answer, Outcome, answer_question, clean_question
 from policy_qa.chunking import chunk_corpus
 from policy_qa.documents import load_corpus
-from policy_qa.evaluation import load_questions
+from policy_qa.evals.metrics import load_questions
 from policy_qa.fake_model import Json, cited_text, fake_client, message, quote_top_passage
 from policy_qa.search import SearchIndex
 

@@ -1,7 +1,7 @@
 """Save the pages listed in docs/emory-pages.md, slowly and only if robots.txt allows.
 
-Run it: python -m policy_qa.fetch
-Pages go to corpus/real/emory-html/. A page that is already there is not fetched
+Run it: python -m policy_qa.ingest.fetch
+Pages go to corpus/raw/emory-html/. A page that is already there is not fetched
 again, so the file's date is the day it was saved.
 """
 
@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 
 PAGE_LIST = Path("docs/emory-pages.md")
-SAVED_PAGES = Path("corpus/real/emory-html")
+SAVED_PAGES = Path("corpus/raw/emory-html")
 DELAY_SECONDS = 10.0
 # Generic on purpose: the request should not carry the owner's or project's name.
 USER_AGENT = "python-page-saver/1.0"

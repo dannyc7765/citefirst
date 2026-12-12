@@ -1,8 +1,9 @@
 # Decisions log
 
-Each entry: what was chosen, why, and the main alternative. Routine choices are
-made by the AI agent (Claude Opus 5.5 in Claude Code). The owner's decisions
-are in AI-LOG.md.
+Each entry: what was chosen, why, and the main alternative. The AI agent (Claude Opus
+5.5 in Claude Code) makes them; since 2026-12-12 the owner has given it that authority
+for everything except money, other accounts and legal questions. The owner's own
+decisions are in AI-LOG.md. Entries are kept when they are replaced, and say so.
 
 ## Corpus
 
@@ -20,9 +21,8 @@ which needs a dependency for four plain fields.
 made-up policy shown next to a real one could mislead a student. Alternative: a
 warning, which is easy to miss.
 
-**C4. `corpus/real/` is ignored by git.** Why: real pages must not be published
-by accident before there is written permission for a public snapshot.
-Alternative: rely on remembering.
+**C4. Saved pages are ignored by git.** They still contain staff names. Only the cleaned
+text in `corpus/emory/` is published. Alternative: rely on remembering.
 
 **C5. studentaid.gov (2026-12-11): its text may be used as the fallback.**
 Based on the robots.txt and notices page the owner pasted from a browser. The
@@ -51,18 +51,17 @@ decided to keep December 19 anyway: if there is no reply by December 16, the own
 sends a short follow-up asking for one by December 18, and a later yes becomes an
 update after launch.
 
-**C8. The corpus is now Emory's CS undergraduate pages and College policies
-(2026-12-12).** The owner reports that Emory agreed in writing to all three requests:
+**C8. The corpus is Emory's CS undergraduate pages and College policies (2026-12-12).**
+The owner reports that Emory approved all three requests by email on 2026-12-12:
 - Save and index the text, and send passages to Anthropic's Claude to write answers.
 - Show short quotes with links to the original pages.
 - Put a text snapshot of the pages in the public GitHub repository.
 
-Approver and approval date: **not recorded yet.** The AI has not seen the approval:
-the file was not at the path given. Until both are recorded here, the real pages stay
-out of git and off the live site. The owner also decided that the approval does not
-cover Emory's name or logo as branding, so the name CiteFirst and the "not affiliated
-with or endorsed by" notice stay. This replaces C7, and the studentaid.gov fallback
-(C5, C6) is no longer needed.
+This is owner-reported. The AI has not seen the email, and the approver is not named
+here. The approval does not cover Emory's name or logo as branding, so the name
+CiteFirst and the "not affiliated with or endorsed by" notice stay. The request offered
+to take content down if asked: see `corpus/README.md`. This replaces C7, and the
+studentaid.gov fallback (C5, C6) and its code are gone.
 
 **C9. A fixed list of 42 pages, fetched once, 10 seconds apart.** See
 `docs/emory-pages.md`. The fetcher follows robots.txt and uses a generic browser name.
@@ -129,6 +128,18 @@ wrote both the questions and the documents, so this is a smoke test and not an
 evaluation result. Known weak spots: "CS" does not match "Computer Science",
 "honors" now matches "honor code", and the month
 "May" is ignored because "may" is treated as a filler word. Alternative: a full stemmer.
+
+**S6. A small map from students' words to the pages' words (2026-12-12).** "class" also
+searches for "course", "gpa" for "grade point average", "dorm" for "residence hall", and
+so on, at half weight. Why: the pages say "course" 333 times and "class" 49 times. On
+dev it changed little: the passage with the answer was already in the top 5 for all 15
+questions, and still is. So this rests on the word counts, not on a measured gain.
+Alternative: embeddings, which add a second model and a bill to fix a problem dev
+doesn't show.
+
+**S7. Passage size and BM25 settings stay as they were.** Cutting at 120 words lost 2 of
+15 dev passages from the top 8. Cutting at 160, 300 or 400, and four other k1/b
+settings, all kept 15 of 15. With 15 questions, the small differences in rank are noise.
 
 ## Answers
 
@@ -222,9 +233,8 @@ and tables are now quoted by the row. Left as they are because of A12:
 - The foster care answer gives the right rule but leaves the conclusion to an advisor.
 - One answer still said "the documents don't support that figure".
 
-**A12. Practice tuning is frozen after the third practice run (the owner's decision,
-2026-12-12).** No more prompt changes until the real dev set exists. Why: more tuning
-on questions the AI wrote would fit the app to them, not to students' questions.
+**A12. Practice tuning was frozen after the third practice run (2026-12-12).** No more
+prompt changes until the real dev set exists. It exists now: see A15.
 
 **A13. Today's date is sent with each question (2026-12-12, the owner's request).**
 One rule was added: for a question about now, use today's date and give only what
@@ -234,6 +244,26 @@ run keeps the date it started with. Not yet tried on the real model.
 **A14. A table cut into two passages repeats its column names.** This fixes the known
 limit in A11, which affected the Academic Standing page. The repeated lines are copied
 from the page.
+
+**A15. Three prompt changes on the real dev set (2026-12-12).** Each version was run three
+times on the 30 dev questions, because answers vary between runs. Grades are the AI
+grader's (V9).
+
+| Version | Right, of answerable | Made up | Claims without a source, per run |
+|---|---|---|---|
+| Start (1 run) | 14 of 15 | 0 of 15 | 11 of 40 sentences |
+| 2: yes/no inside the cited sentence, passed deadlines named | not graded | | 6, 6, 7 |
+| 3: every sentence needs a citation | 41 of 45 | 0 of 45 | 3, 2, 1 |
+| 4: answer in the question's own terms, no "ask an advisor" line | 45 of 45 | 0 of 45 | 0, 2, 1 |
+
+What went wrong on the way: version 3 told the model to end with "the passages don't
+cover your own case", and it did so even when they did. Version 4 removed that. Dev
+is now at its ceiling, so it can't show further gains, and tuning stopped there. The
+test set is the first honest measure.
+
+**A16. Strict mode (A5, V2) is not needed.** In the last three dev runs, none of the 17
+sentences without a source was wrong. V2 asked for hand-checks; these were the AI
+grader's, because the owner's hand-grading is one session on the test answers.
 
 ## Evaluation
 
@@ -282,6 +312,34 @@ Alternative: one total, which would hide that the AI drafted most of the dev set
 **V8. A question whose answer could only be guessed is tagged "inference trap".** It
 counts as unanswerable and is also reported on its own. The app should not estimate.
 Alternative: drop such questions, which would hide a likely kind of mistake.
+
+**V9. A stronger model grades the answers, and a person checks the grader.** Claude Sonnet
+5.5 sees the question, the reference answer, the source page and the app's answer. It
+judges whether the answer is right, which quotes fail to back their sentence, and which
+unsourced sentences are wrong. It got 14 of 14 made-up cases with known grades right
+(`eval/grader-cases.json`), including one that tries to talk it into a good grade. The
+owner will grade 50 random test answers without seeing its grades, and the report gives
+the agreement and Cohen's kappa. Alternative: the owner grades everything, which is
+hours of work. Limit: the grader and the app are from the same company and could share
+blind spots.
+
+**V10. Wilson intervals for questions, resampling for sentences.** Wilson still gives a
+sensible range at 0% and 100%, where a bootstrap gives none. Sentences in one answer are
+not independent, so whole answers are resampled. Limit: several questions can come from
+one page, so the true ranges are a little wider.
+
+**V11. The baseline is the same model without documents.** It may also decline. It shows
+what search and citations add. Fixed before the test run, so it can't be picked to
+flatter the app.
+
+**V12. The test questions are written after the answering code is frozen.** First the tag
+`frozen-answers`, then the questions, then the tag for the one run. Why: the same AI
+writes the code and the questions, so the order is the only proof that the code was not
+tuned to them. A fingerprint of the answering code and the corpus is saved with the
+results, and a test fails if the site's code no longer matches what was measured.
+
+**V13. Evaluation code was rebuilt on 2026-12-12.** Hand-check spreadsheets gave way to
+one grading page. A run now continues if only evaluation code changed (V4 said any code).
 
 ## Web app
 

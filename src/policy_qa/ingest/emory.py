@@ -1,7 +1,7 @@
 """Convert the saved Emory pages into corpus documents.
 
-Run it: python -m policy_qa.emory
-It reads corpus/real/emory-html/ and writes corpus/real/emory/. Staff names and
+Run it: python -m policy_qa.ingest.emory
+It reads corpus/raw/emory-html/ and writes corpus/emory/. Staff names and
 personal contact details are replaced by a marker, and office addresses stay. A
 page is refused if a name or a personal address would still be in it.
 """
@@ -13,8 +13,8 @@ from datetime import date
 from pathlib import Path
 
 from policy_qa.documents import parse_document
-from policy_qa.fetch import SAVED_PAGES, listed_pages, listed_tabs
-from policy_qa.html_text import (
+from policy_qa.ingest.fetch import SAVED_PAGES, listed_pages, listed_tabs
+from policy_qa.ingest.html_text import (
     Attributes,
     ConversionError,
     MainText,
@@ -22,9 +22,9 @@ from policy_qa.html_text import (
     join_blocks,
 )
 
-OUTPUT = Path("corpus/real/emory")
+OUTPUT = Path("corpus/emory")
 # Names found in the text that have no contact card, one per line. Kept out of git.
-EXTRA_NAMES = Path("corpus/real/emory-extra-names.txt")
+EXTRA_NAMES = Path("corpus/raw/emory-extra-names.txt")
 NAME_REMOVED = "[name removed]"
 EMAIL_REMOVED = "[email removed]"
 

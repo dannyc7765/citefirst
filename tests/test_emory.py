@@ -3,8 +3,8 @@ from datetime import date
 import pytest
 
 from policy_qa.documents import parse_document
-from policy_qa.emory import convert, remove_personal, staff_names
-from policy_qa.html_text import ConversionError
+from policy_qa.ingest.emory import convert, remove_personal, staff_names
+from policy_qa.ingest.html_text import ConversionError
 
 DAY = date(2026, 12, 12)
 URL = "https://example.edu/cs"

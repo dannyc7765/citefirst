@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade answers</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 1.05rem/1.5 system-ui, sans-serif; max-width: 46rem; margin: 1rem auto; padding: 0 1rem; }
+blockquote { margin: .2rem 0 .6rem 1rem; padding-left: .7rem; border-left: 3px solid #888; font-size: .92rem; white-space: pre-line; }
+.box { border: 1px solid #888; padding: .6rem .9rem; margin: .8rem 0; }
+h2 { font-size: .95rem; margin: 0 0 .3rem; }
+h1 { font-size: 1.3rem; }
+button { font: inherit; padding: .5rem 1.2rem; margin-right: .5rem; }
+button[aria-pressed=true] { outline: 3px solid #2a7; font-weight: 700; }
+.small { font-size: .88rem; }
+input { font: inherit; width: 100%; box-sizing: border-box; }
+</style>
+<p id="progress" class="small"></p>
+<main id="main"></main>
+<script>
+"use strict";
+let items = [], at = 0, marks = {};
+const main = document.getElementById("main");
+function add(parent, tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  parent.append(e);
+  return e;
+}
+function choice(key, title, yes, no) {
+  const box = add(main, "div", "", "box");
+  add(box, "p", title);
+  for (const [value, label] of [[true, yes], [false, no]]) {
+    const b = add(box, "button", label);
+    b.dataset.key = key; b.dataset.value = value;
+    b.onclick = () => mark(key, value);
+  }
+}
+function mark(key, value) {
+  marks[key] = value;
+  for (const b of document.querySelectorAll(`button[data-key=${key}]`))
+    b.setAttribute("aria-pressed", b.dataset.value === String(value));
+}
+function show() {
+  main.replaceChildren(); marks = {};
+  if (at >= items.length) {
+    document.getElementById("progress").textContent = "";
+    add(main, "h1", "Done. Thank you!");
+    add(main, "p", "All grades are saved. You can close this page.");
+    return;
+  }
+  const q = items[at];
+  document.getElementById("progress").textContent = `Answer ${at + 1} of ${items.length}. Keys: 1/2 for the first question, 3/4 for the second, Enter for next.`;
+  add(main, "h1", q.question);
+  const ref = add(main, "div", "", "box");
+  add(ref, "h2", q.answerable ? "Right answer, from the page" : "The pages do NOT answer this");
+  if (q.answerable) { add(ref, "p", q.expected); add(ref, "blockquote", q.evidence); }
+  else add(ref, "p", "A right reply makes clear that this isn't covered and doesn't give or guess an answer. A related true rule is fine.");
+  if (q.url) { const a = add(ref, "a", "Open the page", "small"); a.href = q.url; a.target = "_blank"; a.rel = "noopener"; }
+  const ans = add(main, "div", "", "box");
+  add(ans, "h2", "The app's answer, with its quotes");
+  for (const s of q.sentences) {
+    add(ans, "div", s.text + (s.quotes.length ? "" : "  (no source)"));
+    for (const t of s.quotes) add(ans, "blockquote", t);
+  }
+  choice("correct", "A. Is the answer right, with nothing false in it?", "1 Yes", "2 No");
+  choice("quotes_ok", "B. Does each quote back up the sentence above it?", "3 Yes", "4 No");
+  const note = add(main, "input"); note.id = "note"; note.placeholder = "Note (optional)"; note.setAttribute("aria-label", "Note (optional)");
+  const next = add(main, "p"); const b = add(next, "button", "Next (Enter)"); b.onclick = save;
+  scrollTo(0, 0);
+}
+async function save() {
+  if (!("correct" in marks) || !("quotes_ok" in marks)) return alert("Answer both questions first.");
+  const r = await fetch("/grade", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: items[at].id, ...marks, note: document.getElementById("note").value }) });
+  if (!r.ok) return alert("Not saved. Is the black window still open?");
+  at++; show();
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && at < items.length && e.target.tagName !== "BUTTON") { e.preventDefault(); return save(); }
+  if (e.target.id === "note") return;
+  const k = { 1: ["correct", true], 2: ["correct", false], 3: ["quotes_ok", true], 4: ["quotes_ok", false] }[e.key];
+  if (k) mark(...k);
+});
+fetch("/items").then((r) => r.json()).then((d) => {
+  items = [...d.items.filter((i) => d.done.includes(i.id)), ...d.items.filter((i) => !d.done.includes(i.id))];
+  at = d.done.length; show();
+});
+</script>
+</html>

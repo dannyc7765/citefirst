@@ -11,12 +11,12 @@ __pycache__/
 .env.*
 !.env.example
 
-# Real pages stay local until permission for a public snapshot is in writing
+# Saved pages before staff names are removed, and the list of those names
+corpus/raw/
 corpus/real/
 
 # Owner-only files, kept local
 private/
 
-# Evaluation runs, and questions about real pages (see eval/README.md)
+# Working evaluation runs. The ones reported are copied to eval/results/
 eval/runs/
-eval/real/

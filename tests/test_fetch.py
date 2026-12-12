@@ -3,7 +3,7 @@ from urllib.error import HTTPError
 
 import pytest
 
-from policy_qa import fetch
+from policy_qa.ingest import fetch
 
 
 @pytest.fixture
