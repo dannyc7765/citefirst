@@ -1,6 +1,6 @@
 # CiteFirst
 
-**Status: in progress. There is no working app yet.**
+**Status: in progress. The app runs locally with a fake model, and is not online yet.**
 
 The goal is a small web app that answers questions from a fixed set of public
 policy pages. Each answer will show the passages it used. When the pages don't
@@ -18,9 +18,12 @@ evaluation of about 100 test questions will measure how often that works.
 - Six **made-up** documents about a fictional university, in `corpus/placeholder/`
 - Answering code with checked quotes and "I don't know", tested only with a fake
   model so far
+- A web page that labels sentences without a source, with limits of 10 questions
+  an hour per visitor and 200 a day in total
+- The unsupported sentence metric, not yet run on real answers
 - Tests, and CI that runs ruff, mypy, pytest and a secret scan
 
-The web page, deployment and the evaluation are not built yet.
+Deployment, the real model and the rest of the evaluation are not done yet.
 
 ## Run the checks
 
@@ -41,6 +44,7 @@ pytest -q
 No API key is needed. The fake model only repeats the top search result.
 
 ```
+python -m policy_qa.web        # then open http://127.0.0.1:8000
 python -m policy_qa.fake_model "When is the honors thesis due?"
 python -m policy_qa.search "When is the honors thesis due?"
 ```

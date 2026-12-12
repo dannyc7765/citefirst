@@ -44,7 +44,7 @@ on Day 1, and it can change without renaming code. The public name is now
 CiteFirst. Alternative: rename the package to match.
 
 **E2. Runtime dependencies are added on the day they are used.** So far:
-`anthropic`, and `httpx2`, which it already depends on.
+`anthropic`, `httpx2` (which it already depends on), `fastapi` and `uvicorn`.
 
 **E3. CI needs no API key.** Why: no spend and no secret to leak from CI.
 Alternative: live API tests, which cost money and can fail at random.
@@ -102,7 +102,9 @@ kept, because the full error could contain the student's question.
 **A5. A sentence without a source is kept but marked, if the answer has at least
 one valid quote.** Why: "the pages don't cover X" has nothing to cite. Risk: a
 made-up sentence could sit beside a cited one, so the page must label it and the
-evaluation must count it. Alternative: withhold the whole answer.
+evaluation must count it. Alternative: withhold the whole answer. On 2026-12-12
+the owner kept this, with a condition: if the dev evaluation shows these
+sentences are often wrong, the app switches to withholding before launch.
 
 **A6. Haiku 5.5 at low effort, 5 passages, 2,000 output tokens, 30-second timeout,
 one retry.** Starting values, to be checked on dev questions. The token limit
@@ -111,3 +113,36 @@ includes the model's thinking.
 **A7. The fake model replaces the network, not the SDK.** Why: the real SDK still
 builds requests and parses replies, so format mistakes show up in tests for
 free. It says nothing about real answer quality.
+
+**A8. A sentence has a source if any words in it are cited.** The page labels and
+the evaluation use the same rule. Why: the model can switch between cited and
+uncited text mid-sentence. Risk: a half-cited sentence counts as supported, so
+the metric can miss some made-up details. Unclear sentence ends are split, so
+that an unsourced sentence is not hidden inside a sourced one.
+
+## Evaluation
+
+**V1. Unsupported sentence rate.** Two numbers: the share of sentences without a
+valid quote, and the share of those found wrong when checked by hand. The second
+stays empty until something is checked. What counts as "often wrong" is not
+decided yet and should be set before the dev results are seen.
+
+## Web app
+
+**W1. Rolling limits in memory: 10 per hour per visitor, 200 per 24 hours in
+total.** An IPv6 /64 network counts as one visitor. Every accepted question
+counts, even if no model call follows. Risk: a restart resets the counts, so the
+Console spending limit is the real backstop. Alternative: a database.
+
+**W2. The visitor's address comes from a proxy header only if `CLIENT_IP_HEADER`
+is set.** Why: visitors can fake such headers unless the host overwrites them.
+Which header is safe on Render must be checked when deploying. Until it is set
+there, all visitors may share one hourly limit.
+
+**W3. Logs hold only error types and which limit was reached.** The access log is
+off because it records addresses. Addresses are kept in memory until the first
+accepted or refused question after they are an hour old.
+
+**W4. Only the fake model is connected, and the page says so.** Why: no setting
+can start paid calls by accident before the owner approves them. The page's
+privacy text must mention Anthropic when the real model is connected.

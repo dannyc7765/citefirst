@@ -26,6 +26,10 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   which could not load them.
 - 2026-12-11: Push each day's work to the private repo once its checks pass,
   without asking each time. Ask before the first real API call.
+- 2026-12-12: Keep answers that contain a sentence without a source, with a label.
+  Measure how often this happens and how often those sentences are wrong. If the
+  dev evaluation shows they are often wrong, switch to strict mode before launch.
+- 2026-12-12: Created the Render and Anthropic Console accounts. No payment yet.
 
 ## What the AI did
 
@@ -36,3 +40,5 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   (DECISIONS C5). Built Day 2: splitting pages into passages, and BM25 search.
 - 2026-12-11: Built Day 3 with a fake model and no API calls: answers with checked
   quotes, and "I don't know". Listed the fallback studentaid.gov pages.
+- 2026-12-12: Built Day 4, still with the fake model: the web page, the question
+  limits and the unsupported sentence metric. Tried the page in a browser.
