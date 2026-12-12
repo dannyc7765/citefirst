@@ -45,6 +45,8 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   Approved the first real run: 24 questions, at most $0.07.
 - 2026-12-12: Lowered the daily total from 200 to 100 questions. Will decide before
   January 11 whether to raise the monthly limit to $10 for the launch month.
+- 2026-12-12: Use a separate `citefirst-prod` key for Render when the real model is
+  deployed. The `citefirst-dev` key expires on January 11.
 
 ## What the AI did
 

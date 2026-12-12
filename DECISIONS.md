@@ -215,3 +215,10 @@ only after CI passes. Why: the settings are reviewed and versioned like code, an
 there is less to click. The free plan sleeps after 15 idle minutes, takes about a
 minute to wake, and can restart at any time, which resets the question limits.
 Alternative: set everything by hand in the dashboard.
+
+**W6. Separate API keys for development and the live site.** `citefirst-dev` stays
+on the owner's computer and expires on January 11, 2027, the launch day. Before the
+real model goes live, the owner creates `citefirst-prod` and enters it in Render
+themselves. Why: the dev key expiring cannot stop the site, and either key can be
+cancelled without the other. The live key's expiry date must fall after the launch
+month. Alternative: one shared key.
