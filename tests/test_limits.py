@@ -21,7 +21,7 @@ def test_defaults_are_the_approved_limits() -> None:
     for _ in range(10):
         limiter.take("a")
     assert refused(limiter, "a").scope is Scope.VISITOR
-    for number in range(190):
+    for number in range(90):
         limiter.take(f"v{number}")
     assert refused(limiter, "new").scope is Scope.EVERYONE
 

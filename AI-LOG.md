@@ -41,6 +41,10 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Keep December 19 although the email asked for a reply by December 28.
   If there is no reply by December 16, I will send a follow-up asking for one by
   December 18. A later yes becomes an update after launch.
+- 2026-12-12: Bought $5 of API credit, with auto-reload off and a $5 monthly limit.
+  Approved the first real run: 24 questions, at most $0.07.
+- 2026-12-12: Lowered the daily total from 200 to 100 questions. Will decide before
+  January 11 whether to raise the monthly limit to $10 for the launch month.
 
 ## What the AI did
 

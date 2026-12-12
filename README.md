@@ -21,7 +21,7 @@ evaluation of about 100 test questions will measure how often that works.
 - Answering code with checked quotes and "I don't know", tested only with a fake
   model so far
 - A web page that labels sentences without a source, with limits of 10 questions
-  an hour per visitor and 200 a day in total
+  an hour per visitor and 100 a day in total
 - An [evaluation runner](eval/README.md) with hand-check files. No results yet
 - Tests, and CI that runs ruff, mypy, pytest and a secret scan
 

@@ -19,7 +19,7 @@
 - FastAPI, one HTML page, BM25 in memory, Claude Haiku 5.5 with citations.
   No citation means the app shows "I don't know".
 - Spend: $5 prepaid, auto-reload off, $5 monthly Console limit, plus app limits
-  of 10 questions/hour/IP and 200/day.
+  of 10 questions/hour/IP and 100/day.
 - Render Free while building; the $7 plan for the launch month.
 - No question text or IP addresses in logs.
 - Evaluation: 30 dev and 100 test questions, split by source page. Tune on dev,

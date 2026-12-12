@@ -184,10 +184,15 @@ that the model attaches to a real quote. Only hand-checking finds that.
 
 ## Web app
 
-**W1. Rolling limits in memory: 10 per hour per visitor, 200 per 24 hours in
+**W1. Rolling limits in memory: 10 per hour per visitor, 100 per 24 hours in
 total.** An IPv6 /64 network counts as one visitor. Every accepted question
 counts, even if no model call follows. Risk: a restart resets the counts, so the
-Console spending limit is the real backstop. Alternative: a database.
+Console spending limit is the real backstop. Alternative: a database. The owner
+lowered the total from 200 to 100 on 2026-12-12, so the most the site could cost
+is about $0.32 a day, or $10 in a 31-day month. That is above the $5 monthly limit,
+so the owner will decide before January 11 whether to raise it to $10 for the
+launch month. Until then, the site could stop answering after about 16 days at
+that maximum.
 
 **W2. The visitor's address comes from a proxy header only if `CLIENT_IP_HEADER`
 is set.** Why: visitors can fake such headers unless the host overwrites them.

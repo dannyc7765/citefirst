@@ -47,7 +47,7 @@ class QuestionLimiter:
     def __init__(
         self,
         per_hour: int = 10,
-        per_day: int = 200,
+        per_day: int = 100,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._per_hour = per_hour
