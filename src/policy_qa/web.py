@@ -69,6 +69,10 @@ WHY_SEARCH_ONLY = {
 # Sent by the owner's own checks, so that they are not counted as use.
 TEST_HEADER = "x-citefirst-test"
 CLOSEST_PAGES = 3
+# After "I don't know", a page is shown only if its best passage scores at least this.
+# Chosen on the dev questions only: the highest half step that keeps every on-topic page
+# (lowest 6.51). DECISIONS W13. Search-only results (no AI answers left) are not filtered.
+CLOSEST_MIN_SCORE = 6.5
 EXCERPT_CHARS = 400
 PLACEHOLDER_NOTICE = "The policies here are made up, for a university that does not exist."
 
@@ -143,10 +147,12 @@ def answer_json(answer: Answer) -> dict[str, Any]:
     }
 
 
-def _closest(index: SearchIndex, question: str) -> list[dict[str, str]]:
+def _closest(index: SearchIndex, question: str, min_score: float = 0) -> list[dict[str, str]]:
     """The best passage of each of the best pages, cut short."""
     best: dict[str, Quote] = {}
     for hit in index.search(question, 8):
+        if hit.score < min_score:
+            break  # hits come best first
         text = hit.chunk.text
         if len(text) > EXCERPT_CHARS:
             text = text[:EXCERPT_CHARS].rsplit(None, 1)[0] + " …"
@@ -258,7 +264,7 @@ def create_app(
             answer = answer_question(question, index, client)
             result = answer_json(answer)
             if not result["answered"]:
-                result["closest"] = _closest(index, question)
+                result["closest"] = _closest(index, question, CLOSEST_MIN_SCORE)
             count("answered" if result["answered"] else "dont_know")
             return result
         except ModelUnavailableError as error:

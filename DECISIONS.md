@@ -448,3 +448,18 @@ that had visited before used their cached old `style.css` with the new page, whi
 broken. The page now asks for `style.css?v=<hash>` and `app.js?v=<hash>`, worked out at
 startup. Pages are sent with `Cache-Control: no-cache`, and a file asked for with its
 current hash may be kept for a year. A test checks that the hashes match the files.
+
+**W13. Two display fixes (2026-12-13).** Only the page and `web.py` changed. The answers,
+search ranking and evaluation are unchanged, so the published results still hold.
+- A sentence that only repeats its quote, ignoring spacing and punctuation, is shown once:
+  as the quote, with its source.
+- After "I don't know", a page goes under "Closest pages" only if its best passage scores at
+  least 6.5. If none does, the list is left out. The threshold was chosen on the 30 dev
+  questions only. Each question's own page was among the closest pages 27 times, scoring
+  6.51 to 26.0, and 6.5 is the highest half step that keeps all 27. The other 61 pages
+  shown score 5.2 to 20.7, so the threshold drops only 5 of them: BM25 scores barely
+  separate pages on a related topic. Its real use is for questions the pages don't cover.
+  Made-up questions about parking, Wi-Fi and dining score 6.5 or less, and lose their
+  list. Maximizing on-topic kept minus off-topic kept would give 9.0, but would hide 5 of
+  the 27 on-topic pages. Search-only results, shown when no AI answers are left, are not
+  filtered. `tests/test_closest.py` checks the rule.

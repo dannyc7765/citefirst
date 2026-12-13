@@ -38,6 +38,11 @@ function showQuote(parent, quote) {
   add(caption, "span", `page saved ${readableDate(quote.saved)}`, "saved");
 }
 
+// Letters and digits only, so that spacing and punctuation don't count as a difference.
+function bare(text) {
+  return text.replace(/[^\p{L}\p{N}]+/gu, "");
+}
+
 const LABELS = {
   unsourced: "No source for this sentence. Check it yourself.",
   not_covered: "The app did not find this. The pages may still cover it.",
@@ -59,7 +64,9 @@ function showAnswer(result) {
   if (!result.answered) add(answer, "p", result.text, dontKnow ? "idk-text" : "");
   for (const sentence of result.sentences) {
     const block = add(answer, "div", "", `sentence ${sentence.kind}`);
-    add(block, "p", sentence.text);
+    // A sentence that only repeats its quote is shown once, as the quote with its source.
+    const repeats = sentence.quotes.some((quote) => bare(quote.text) === bare(sentence.text));
+    if (!repeats) add(block, "p", sentence.text);
     if (LABELS[sentence.kind]) add(block, "p", LABELS[sentence.kind], "label");
     for (const quote of sentence.quotes) showQuote(block, quote);
   }

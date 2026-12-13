@@ -73,16 +73,35 @@ def test_unknown_answer() -> None:
     assert result == {"answered": False, "text": I_DONT_KNOW, "sentences": [], "closest": []}
 
 
-def test_i_dont_know_points_to_the_closest_pages() -> None:
-    def unsure(_: Json) -> httpx2.Response:
-        return message([{"type": "text", "text": "NO_ANSWER"}])
+def unsure(_: Json) -> httpx2.Response:
+    return message([{"type": "text", "text": "NO_ANSWER"}])
 
+
+def test_i_dont_know_points_to_the_closest_pages(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(web, "CLOSEST_MIN_SCORE", 0)  # the made-up pages score low
     result = ask(site(unsure)).json()
     assert result["answered"] is False and result["text"] == I_DONT_KNOW
     assert 1 <= len(result["closest"]) <= web.CLOSEST_PAGES
     urls = [page["url"] for page in result["closest"]]
     assert len(set(urls)) == len(urls)
     assert all(len(page["text"]) <= web.EXCERPT_CHARS + 2 for page in result["closest"])
+
+
+def test_i_dont_know_leaves_out_pages_below_the_threshold(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    scores = [hit.score for hit in INDEX.search(QUESTION, 8)]
+    monkeypatch.setattr(web, "CLOSEST_MIN_SCORE", max(scores) + 1)
+    assert ask(site(unsure)).json()["closest"] == []
+    # Search-only results, when no AI answers are left, are not filtered.
+    client = site(unsure, limiter=QuestionLimiter(per_day=1))
+    ask(client)
+    assert ask(client).json()["closest"]
+    # Between the scores: only the pages that clear it.
+    middle = sorted(set(scores))[-2]
+    monkeypatch.setattr(web, "CLOSEST_MIN_SCORE", middle + 1e-9)
+    shown = ask(site(unsure)).json()["closest"]
+    assert len(shown) == 1
 
 
 def test_without_a_key_the_site_only_searches() -> None:

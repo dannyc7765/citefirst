@@ -122,3 +122,37 @@ def test_dark_mode_has_enough_contrast(site: Page, address: str) -> None:
     site.get_by_role("button", name="Can I take a CS major class S/U?").click()
     expect(site.get_by_role("region", name="Answer")).to_be_visible()
     check(site)
+
+
+def test_a_sentence_that_repeats_its_quote_is_shown_once(site: Page) -> None:
+    source = {"title": "Page", "section": "Part", "url": "https://x.edu/", "saved": "2026-12-12"}
+    quote = "All classes must be taken for a letter grade."
+    body = {
+        "answered": True,
+        "text": "",
+        "closest": [],
+        "sentences": [
+            # Same words, different spacing and punctuation: shown once, as the quote.
+            {"text": "All classes must be taken  for a letter grade", "kind": "sourced",
+             "quotes": [{**source, "text": quote}]},
+            # Different words: the sentence and its quote are both shown.
+            {"text": "Yes, it needs a letter grade.", "kind": "sourced",
+             "quotes": [{**source, "text": "Classes need a letter grade."}]},
+        ],
+    }  # fmt: skip
+    site.route("**/api/ask", lambda route: route.fulfill(json=body))
+    site.get_by_role("button", name="Can I take a CS major class S/U?").click()
+    answer = site.get_by_role("region", name="Answer")
+    expect(answer.get_by_text("letter grade", exact=False)).to_have_count(3)
+    expect(answer.locator("blockquote")).to_have_count(2)
+    expect(answer.get_by_text("Yes, it needs a letter grade.")).to_be_visible()
+    check(site)
+
+
+def test_i_dont_know_without_close_pages_shows_no_list(site: Page) -> None:
+    text = "I don't know. Nothing close."
+    body = {"answered": False, "text": text, "sentences": [], "closest": []}
+    site.route("**/api/ask", lambda route: route.fulfill(json=body))
+    site.get_by_role("button", name="What GPA do I need for cum laude?").click()
+    expect(site.get_by_text("Not covered by the pages")).to_be_visible()
+    expect(site.get_by_role("heading", name="Closest pages")).to_have_count(0)

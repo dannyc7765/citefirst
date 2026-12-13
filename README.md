@@ -111,7 +111,7 @@ flowchart LR
 
 ## Engineering
 
-- 231 tests and 14 browser tests, on a phone and a desktop size, with automated
+- 233 tests and 18 browser tests, on a phone and a desktop size, with automated
   accessibility checks. 90% coverage, strict mypy, and a secret scan of the full history.
 - Property-based tests check that no quote missing from a page is ever shown, whatever the
   model returns.
