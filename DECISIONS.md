@@ -434,3 +434,11 @@ accessibility problems. Nobody has tested the page with a screen reader.
 Emory's registration is happening now, when students ask these questions. Nothing about the
 app changed for it: the same frozen code and results. `citefirst-prod` expires 90 days after
 it was made, which covers the first months.
+
+**W11. A designed page, in a color that is not Emory's (2026-12-13).** A hero with the
+three steps (search, quote, "I don't know"), a card for the answer with quotes set apart,
+and a separate look for "I don't know" and for search results only. The accent is teal,
+unlike Emory's blue and gold, and there is no Emory logo, so the site does not look official.
+The full disclaimer stays in the footer, and a short one is at the top. Only the page
+changed (`static/`), not the code that answers. System fonts only: the security policy
+allows no outside fonts, and none are needed. `scripts/demo.py` rebuilds the README GIF.

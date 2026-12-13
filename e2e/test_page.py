@@ -78,8 +78,20 @@ def test_answer_with_each_kind_of_sentence(site: Page) -> None:
 def test_sample_question_without_an_answer_shows_the_closest_pages(site: Page) -> None:
     site.get_by_role("button", name="What GPA do I need for cum laude?").click()
     expect(site.get_by_text("I don't know.")).to_be_visible()
+    expect(site.get_by_text("Not covered by the pages")).to_be_visible()
     expect(site.get_by_role("heading", name="Closest pages")).to_be_visible()
     check(site)
+
+
+def test_search_results_are_not_shown_as_i_dont_know(site: Page) -> None:
+    """When the daily AI answers are used up, the passages are search results, not a refusal."""
+    text = web.WHY_SEARCH_ONLY["limit"]
+    body = {"answered": False, "text": text, "sentences": [], "closest": []}
+    site.route("**/api/ask", lambda route: route.fulfill(json=body))
+    site.get_by_role("button", name="Can I take a CS major class S/U?").click()
+    expect(site.get_by_text(text)).to_be_visible()
+    expect(site.get_by_text("Search results")).to_be_visible()
+    expect(site.get_by_text("Not covered by the pages")).to_be_hidden()
 
 
 def test_shift_enter_is_a_new_line(site: Page) -> None:

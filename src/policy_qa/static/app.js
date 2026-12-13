@@ -18,6 +18,14 @@ function add(parent, tag, text, className) {
   return element;
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2026-12-12" becomes "Dec 12, 2026", without time zones getting in the way.
+function readableDate(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return MONTHS[month - 1] ? `${MONTHS[month - 1]} ${day}, ${year}` : iso;
+}
+
 function showQuote(parent, quote) {
   const figure = add(parent, "figure");
   add(figure, "blockquote", quote.text);
@@ -26,7 +34,8 @@ function showQuote(parent, quote) {
   link.href = quote.url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  caption.append(` · ${quote.section} · page saved ${quote.saved}`);
+  caption.append(` · ${quote.section} · `);
+  add(caption, "span", `page saved ${readableDate(quote.saved)}`, "saved");
 }
 
 const LABELS = {
@@ -34,9 +43,20 @@ const LABELS = {
   not_covered: "The app did not find this. The pages may still cover it.",
 };
 
+function heading(text, badge) {
+  const head = add(answer, "p", "", "result-head");
+  add(head, "span", badge, "badge").setAttribute("aria-hidden", "true");
+  head.append(text);
+}
+
 function showAnswer(result) {
   answer.replaceChildren();
-  if (!result.answered) add(answer, "p", result.text);
+  const dontKnow = !result.answered && result.text.startsWith("I don't know");
+  answer.className = `card result ${result.answered ? "answered" : dontKnow ? "idk" : "search"}`;
+  if (result.answered) heading("Answer from the pages", "\u201C");
+  else if (dontKnow) heading("Not covered by the pages", "?");
+  else heading("Search results", "\u2315");
+  if (!result.answered) add(answer, "p", result.text, dontKnow ? "idk-text" : "");
   for (const sentence of result.sentences) {
     const block = add(answer, "div", "", `sentence ${sentence.kind}`);
     add(block, "p", sentence.text);
