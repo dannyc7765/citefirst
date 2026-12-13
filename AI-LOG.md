@@ -57,6 +57,8 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   text snapshot in the public repo.
 - 2026-12-12: Corrected a claim that I had written some dev questions. AI drafted them in a
   separate chat.
+- 2026-12-12: Graded 50 random test answers without seeing the AI grader's grades
+  (DECISIONS V9).
 
 ## What the AI did
 

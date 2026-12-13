@@ -325,10 +325,17 @@ Alternative: drop such questions, which would hide a likely kind of mistake.
 judges whether the answer is right, which quotes fail to back their sentence, and which
 unsourced sentences are wrong. It got 14 of 14 made-up cases with known grades right
 (`eval/grader-cases.json`), including one that tries to talk it into a good grade. The
-owner will grade 50 random test answers without seeing its grades, and the report gives
+owner graded 50 random test answers without seeing its grades, and the report gives
 the agreement and Cohen's kappa. Alternative: the owner grades everything, which is
 hours of work. Limit: the grader and the app are from the same company and could share
 blind spots.
+
+Result on 2026-12-12: they agreed on correctness for 46 of 50 (kappa 0.46) and on quotes for
+47 of 50 (kappa 0.37). Kappa is low next to the 92% because almost every answer was right, so
+a few disagreements weigh a lot. The grader was stricter on 3 answers: in t072 and t073 it
+counted a false "not covered" sentence as an error, and in t044 a false "only". The owner was
+stricter on t009, where the answer dropped a condition. Neither set of grades was changed
+afterwards, and the published rates still use the AI's grades.
 
 **V10. Wilson intervals for questions, resampling for sentences.** Wilson still gives a
 sensible range at 0% and 100%, where a bootstrap gives none. Sentences in one answer are
