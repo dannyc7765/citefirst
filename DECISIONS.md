@@ -426,11 +426,12 @@ never too high. Someone who asks on two days counts twice, so they are "askers p
 not unique people. The owner's checks use `/?test` and are not counted. Alternative: an
 analytics service, which would see visitors' addresses.
 
+**W9. Browser tests run with axe on a phone and a desktop size.** They found that dark mode
+relied on the browser's own background, so it now sets one. Axe finds only part of all
+accessibility problems. Nobody has tested the page with a screen reader.
+
+
 **W10. Launch moved up to 2026-12-13.** The owner moved it from January 11, 2027 because
 Emory's registration is happening now, when students ask these questions. Nothing about the
 app changed for it: the same frozen code and results. `citefirst-prod` expires 90 days after
 it was made, which covers the first months.
-
-**W9. Browser tests run with axe on a phone and a desktop size.** They found that dark mode
-relied on the browser's own background, so it now sets one. Axe finds only part of all
-accessibility problems. Nobody has tested the page with a screen reader.
