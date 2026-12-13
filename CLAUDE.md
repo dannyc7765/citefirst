@@ -27,10 +27,12 @@ Stop and ask only for:
 - Push once the checks pass.
 
 ## Plan
-- Launch January 11, 2027. Repo private until then.
-- Model: Claude Haiku 5.5, $5 prepaid, auto-reload off, $5 monthly limit. App limits:
-  10 questions an hour per visitor and 100 a day.
-- Render Free while building; the $7 plan for the launch month.
+- Launched 2026-12-13, moved up from January 11, 2027 for Emory's registration period.
+  The repo is public.
+- Model: Claude Haiku 5.5, $5 prepaid, auto-reload off, $5 monthly limit (kept at launch).
+  App limits: 10 questions an hour per visitor and 100 a day.
+- Render's $7 Starter plan from launch; the live key `citefirst-prod` expires 90 days
+  after it was made.
 
 ## Checks before each commit
 `ruff check src tests`, `ruff format --check src tests`, `mypy`, `pytest -q`

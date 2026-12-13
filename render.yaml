@@ -4,7 +4,7 @@ services:
   - type: web
     name: citefirst
     runtime: python
-    plan: free
+    plan: starter
     region: virginia
     branch: main
     autoDeployTrigger: checksPass

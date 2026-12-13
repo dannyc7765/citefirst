@@ -379,9 +379,9 @@ counts, even if no model call follows. Risk: a restart resets the counts, so the
 Console spending limit is the real backstop. Alternative: a database. The owner
 lowered the total from 200 to 100 on 2026-12-12, so the most the site could cost
 is about $0.32 a day, or $10 in a 31-day month. That is above the $5 monthly limit,
-so the owner will decide before January 11 whether to raise it to $10 for the
-launch month. Until then, the site could stop answering after about 16 days at
-that maximum.
+so the owner was to decide before launch whether to raise it to $10. At launch on
+2026-12-13 they kept $5. At that maximum the site would switch to search results only
+(W7) after about 16 days.
 
 **W2. The visitor's address comes from a proxy header only if `CLIENT_IP_HEADER`
 is set.** Why: visitors can fake such headers unless the host overwrites them.
@@ -399,14 +399,15 @@ once `ANTHROPIC_API_KEY` is set in Render, and only searches until then. So addi
 is the launch switch, and removing it is the off switch. On any other computer the fake
 model is the default, and one mistake cannot start paid calls. The page says which is used.
 
-**W5. Hosting settings live in `render.yaml`.** Free plan, deployed from `main`
-only after CI passes. Why: the settings are reviewed and versioned like code, and
+**W5. Hosting settings live in `render.yaml`.** Deployed from `main` only after CI
+passes. Free plan while building, $7 Starter from launch on 2026-12-13, which does not
+sleep. Why: the settings are reviewed and versioned like code, and
 there is less to click. The free plan sleeps after 15 idle minutes, takes about a
 minute to wake, and can restart at any time, which resets the question limits.
 Alternative: set everything by hand in the dashboard.
 
 **W6. Separate API keys for development and the live site.** `citefirst-dev` stays
-on the owner's computer and expires on January 11, 2027, the launch day. Before the
+on the owner's computer and expires on January 11, 2027, the planned launch day. Before the
 real model goes live, the owner creates `citefirst-prod` and enters it in Render
 themselves. Why: the dev key expiring cannot stop the site, and either key can be
 cancelled without the other. The live key's expiry date must fall after the launch
@@ -424,6 +425,11 @@ clears them. Counts between the last save and a restart are lost, so totals are 
 never too high. Someone who asks on two days counts twice, so they are "askers per day",
 not unique people. The owner's checks use `/?test` and are not counted. Alternative: an
 analytics service, which would see visitors' addresses.
+
+**W10. Launch moved up to 2026-12-13.** The owner moved it from January 11, 2027 because
+Emory's registration is happening now, when students ask these questions. Nothing about the
+app changed for it: the same frozen code and results. `citefirst-prod` expires 90 days after
+it was made, which covers the first months.
 
 **W9. Browser tests run with axe on a phone and a desktop size.** They found that dark mode
 relied on the browser's own background, so it now sets one. Axe finds only part of all

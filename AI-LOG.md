@@ -57,6 +57,9 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
   text snapshot in the public repo.
 - 2026-12-12: Corrected a claim that I had written some dev questions. AI drafted them in a
   separate chat.
+- 2026-12-13: Moved the launch up from January 11 to today, because Emory registration is
+  happening now. Created `citefirst-prod` with a 90-day expiry and added it in Render, added
+  a payment method there, approved the $7 plan, and kept the $5 monthly API limit.
 - 2026-12-12: Graded 50 random test answers without seeing the AI grader's grades
   (DECISIONS V9).
 
