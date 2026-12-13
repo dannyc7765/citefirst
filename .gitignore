@@ -20,3 +20,11 @@ private/
 
 # Working evaluation runs. The ones reported are copied to eval/results/
 eval/runs/
+
+# Coverage data
+.coverage
+.coverage.*
+htmlcov/
+
+# The agent's working instructions, kept local (see AI-LOG.md)
+CLAUDE.md

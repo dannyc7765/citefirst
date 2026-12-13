@@ -138,7 +138,8 @@ python -m policy_qa.web       # then open http://127.0.0.1:8000
 An AI agent (Claude Code) wrote the code, the tests, the questions and these documents, and
 made most engineering decisions. The owner set the goal, the budget and the rules, got
 Emory's permission to use the pages, and runs the accounts. [AI-LOG.md](AI-LOG.md) is the
-record.
+record. The agent's instructions file (`CLAUDE.md`) is kept out of the repo; the rules it
+gave the agent are in AI-LOG.md and DECISIONS.md.
 
 ## License
 
