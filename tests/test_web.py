@@ -1,4 +1,6 @@
+import hashlib
 import logging
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -186,6 +188,27 @@ def test_page_shows_notices_disclaimer_and_security_headers(
     assert client.get("/static/style.css").status_code == 200
     assert client.get("/healthz").json() == {"status": "ok", "mode": "fake"}
     assert client.head("/").status_code == 200
+
+
+STATIC = Path(web.__file__).parent / "static"
+
+
+def test_pages_ask_for_the_current_version_of_each_file() -> None:
+    """A browser that cached an older style.css must not use it with a newer page."""
+    client = site()
+    for response in (client.get("/"), client.get("/nothing")):
+        assert response.headers["cache-control"] == "no-cache"
+        wanted = re.findall(r'"/static/([^"?]+)(?:\?v=([0-9a-f]+))?"', response.text)
+        assert wanted, "the page asks for no files"
+        for name, version in wanted:
+            digest = hashlib.sha256((STATIC / name).read_bytes()).hexdigest()
+            assert version and digest.startswith(version), f"{name} is not versioned"
+            kept = client.get(f"/static/{name}?v={version}")
+            assert kept.headers["cache-control"] == "public, max-age=31536000, immutable"
+    assert client.get("/static/app.js").headers["cache-control"] == "no-cache"
+    assert client.get("/static/app.js?v=old").headers["cache-control"] == "no-cache"
+    assert client.get("/static/none.js?v=x").headers["cache-control"] == "no-cache"
+    assert ask(site()).headers["cache-control"] == "no-store"
 
 
 def test_error_pages_are_readable_and_never_repeat_the_address() -> None:

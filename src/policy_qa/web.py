@@ -6,6 +6,7 @@ limit is used up), the site shows the best search results instead of an error.
 Run it: python -m policy_qa.web, then open http://127.0.0.1:8000
 """
 
+import hashlib
 import json
 import logging
 import os
@@ -42,6 +43,11 @@ from policy_qa.usage import UsageCounter
 STATIC = Path(__file__).parent / "static"
 MAX_BODY_BYTES = 8_000
 NOTICE_SLOT = "<!-- notices -->"
+# The page asks for these with ?v=<hash of the file>, so a browser that cached an older
+# version fetches the new one. Pages are always checked again; versioned files never.
+ASSETS = ("style.css", "app.js")
+CHECK_AGAIN = "no-cache"
+KEEP = "public, max-age=31536000, immutable"
 
 NOTICES = {
     Mode.FAKE: (
@@ -148,6 +154,16 @@ def _closest(index: SearchIndex, question: str) -> list[dict[str, str]]:
     return [_quote_json(quote) for quote in list(best.values())[:CLOSEST_PAGES]]
 
 
+def asset_versions(folder: Path = STATIC) -> dict[str, str]:
+    return {name: hashlib.sha256((folder / name).read_bytes()).hexdigest()[:12] for name in ASSETS}
+
+
+def with_versions(html: str, versions: dict[str, str]) -> str:
+    for name, version in versions.items():
+        html = html.replace(f'"/static/{name}"', f'"/static/{name}?v={version}"')
+    return html
+
+
 def search_json(index: SearchIndex, question: str, why: str) -> dict[str, Any]:
     closest = _closest(index, question)
     text = WHY_SEARCH_ONLY[why] if closest else "No page matches your question."
@@ -168,9 +184,10 @@ def create_app(
     invent addresses to get around the hourly limit.
     """
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-    page = (STATIC / "index.html").read_text(encoding="utf-8")
+    versions = asset_versions()
+    page = with_versions((STATIC / "index.html").read_text(encoding="utf-8"), versions)
     page = page.replace(NOTICE_SLOT, "".join(f'<p class="notice">{text}</p>' for text in notices))
-    error_page = (STATIC / "error.html").read_text(encoding="utf-8")
+    error_page = with_versions((STATIC / "error.html").read_text(encoding="utf-8"), versions)
     usage = UsageCounter()
 
     @app.middleware("http")
@@ -179,6 +196,13 @@ def create_app(
     ) -> Response:
         response = await call_next(request)
         response.headers.update(SECURITY_HEADERS)
+        path = request.url.path
+        if path.startswith("/static/"):
+            current = versions.get(path.removeprefix("/static/"))
+            kept = response.status_code == 200 and request.query_params.get("v") == current
+            response.headers["Cache-Control"] = KEEP if kept and current else CHECK_AGAIN
+        elif response.headers.get("content-type", "").startswith("text/html"):
+            response.headers["Cache-Control"] = CHECK_AGAIN
         return response
 
     @app.exception_handler(StarletteHTTPException)

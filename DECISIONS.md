@@ -442,3 +442,9 @@ unlike Emory's blue and gold, and there is no Emory logo, so the site does not l
 The full disclaimer stays in the footer, and a short one is at the top. Only the page
 changed (`static/`), not the code that answers. System fonts only: the security policy
 allows no outside fonts, and none are needed. `scripts/demo.py` rebuilds the README GIF.
+
+**W12. File addresses carry a hash of the file (2026-12-13).** After the redesign, browsers
+that had visited before used their cached old `style.css` with the new page, which looked
+broken. The page now asks for `style.css?v=<hash>` and `app.js?v=<hash>`, worked out at
+startup. Pages are sent with `Cache-Control: no-cache`, and a file asked for with its
+current hash may be kept for a year. A test checks that the hashes match the files.
