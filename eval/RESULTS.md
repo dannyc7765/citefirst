@@ -21,7 +21,7 @@ Made by `python -m policy_qa.evals.report` from the files in `eval/results/`.
 | Seconds per question, median (95th percentile) | 1.5 (4.1) | 0.5 (1.6) |
 | Cost per question | $0.0006 | $0.0001 |
 
-Graded by Claude Sonnet 5.5. **Not yet checked by a person:** a blind check of 50 answers is planned.
+Graded by Claude Sonnet 5.5. The owner graded 50 random answers without seeing its grades: they agreed on correctness for 46 of 50 (kappa 0.46) and on the quotes for 47 of 50 (kappa 0.37). The owner found 47 of 50 answers right.
 
 **The grader was fixed after the test run.** At first it saw only the expected page, so it called true quotes from other pages made up. The answers were not changed. Only the 10 that quote a second page were graded again: 7 went from wrong to right and 0 from right to wrong. The first grading gave 74% right and 8% made up.
 
