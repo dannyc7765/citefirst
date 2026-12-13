@@ -80,6 +80,8 @@ version should add search by meaning, and be measured on new questions.
   page titles, not the pages. No question comes from a real user yet.
 - 100 questions is a small set, so the ranges are wide.
 - The grader and the app use models from the same company.
+- Human check: a single grader, one pass, with some answers judged under uncertainty; treat
+  the agreement figures as a rough check, not a validation.
 - The pages are a copy from 2026-12-12 and can be out of date.
 
 ## How it works
