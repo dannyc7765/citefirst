@@ -133,6 +133,16 @@ python -m policy_qa.web       # then open http://127.0.0.1:8000
 
 [eval/README.md](eval/README.md) explains how to run the evaluation.
 
+## How this was built
+
+I set the goal, the budget and the rules, chose the model and the spending cap, got Emory's
+written permission to use its pages, and ran the accounts and the launch. Claude Code, an AI
+agent, proposed the plan, which I approved, and from 2026-12-12 made the engineering
+decisions itself ([DECISIONS.md](DECISIONS.md)). It wrote the code, the tests, the questions
+and the evaluation, and ran the evaluation. I graded 50 random test answers without seeing
+the AI grader's grades; the agreement is reported above. The agent tagged the answering code
+`frozen-answers` before it wrote the test questions, and ran the test once.
+
 ## Who did what
 
 An AI agent (Claude Code) wrote the code, the tests, the questions and these documents, and
