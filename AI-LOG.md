@@ -113,3 +113,6 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Built the live site's fallback, usage counts, error pages, accessibility
   checks, launch script and the page for grading by hand. All paid calls so far cost about
   $2 in total.
+- 2026-12-16: Wrote the command to rerun the grader's self-test on all 16 cases in
+  `eval/grader-cases.json`. The owner ran it and the output was shared with the AI: 16 of 16
+  graded right, 0 mistakes, $0.0797. DECISIONS V9 had said 14 of 14 and was corrected.

@@ -323,10 +323,10 @@ Alternative: drop such questions, which would hide a likely kind of mistake.
 **V9. A stronger model grades the answers, and a person checks the grader.** Claude Sonnet
 5.5 sees the question, the reference answer, the source page and the app's answer. It
 judges whether the answer is right, which quotes fail to back their sentence, and which
-unsourced sentences are wrong. It got 14 of 14 made-up cases with known grades right
-(`eval/grader-cases.json`), including one that tries to talk it into a good grade. The
-owner graded 50 random test answers without seeing its grades, and the report gives
-the agreement and Cohen's kappa. Alternative: the owner grades everything, which is
+unsourced sentences are wrong. It got 16 of 16 made-up cases with known grades right
+(`eval/grader-cases.json`, rerun on 2026-12-16), including one that tries to talk it into a
+good grade. The owner graded 50 random test answers without seeing its grades, and the
+report gives the agreement and Cohen's kappa. Alternative: the owner grades everything, which is
 hours of work. Limit: the grader and the app are from the same company and could share
 blind spots.
 
