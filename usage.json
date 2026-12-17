@@ -1,5 +1,19 @@
 {
- "questions": 0,
- "days": {},
- "starts": {}
+ "questions": 1,
+ "days": {
+  "2026-12-17": {
+   "askers": 1,
+   "dont_know": 1,
+   "questions": 1
+  }
+ },
+ "starts": {
+  "2026-12-17": {
+   "9b1ed64d": {
+    "askers": 1,
+    "dont_know": 1,
+    "questions": 1
+   }
+  }
+ }
 }
