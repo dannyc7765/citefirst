@@ -1,4 +1,6 @@
-# Results in detail
+# Results of version 1 in detail
+
+These numbers are for version 1, which the site ran until version 2 replaced it. They say nothing about version 2.
 
 Made by `python -m policy_qa.evals.report` from the files in `eval/results/`.
 
@@ -6,7 +8,7 @@ Made by `python -m policy_qa.evals.report` from the files in `eval/results/`.
 
 100 test questions (50 answerable, 50 not), asked once on 2026-12-12 after the code was frozen. Ranges are 95% confidence intervals.
 
-| | CiteFirst | Same model, no documents |
+| | CiteFirst, version 1 | Same model, no documents |
 |---|---|---|
 | **When the pages have the answer** |  |  |
 | Right answer | **82%** (41/50), 69–90% | **2%** (1/50), 0–10% |

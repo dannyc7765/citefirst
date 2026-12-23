@@ -3,7 +3,7 @@
 python -m policy_qa.web                      (in another window, with the model you want shown)
 python scripts/demo.py [http://127.0.0.1:8000]
 
-It asks two of the page's sample questions: one with an answer, one without. On the live
+It asks two of the page's starting points. On the live
 site, add ?test to the address so that the recording is not counted as use.
 """
 
@@ -76,8 +76,9 @@ def main() -> None:
         page.goto(url)
         frames = Frames(page, folder)
         frames.take(2.5)
-        ask(frames, "If I retake a class, does the old grade still count?")
-        ask(frames, "What GPA do I need for cum laude?")
+        ask(frames, "What's the last day to drop a class?")
+        page.goto(url)
+        ask(frames, "I missed an exam. Can I make it up?")
         browser.close()
         frames.save()
     print(f"Saved {OUT} ({OUT.stat().st_size // 1024} KB)")

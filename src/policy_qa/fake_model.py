@@ -23,7 +23,7 @@ from policy_qa.documents import load_corpus
 from policy_qa.search import SearchIndex
 
 Json = dict[str, Any]
-_FIRST_SENTENCE = re.compile(r".+?[.!?](?=\s|$)|.+", re.DOTALL)
+_NUMBERED = re.compile(r"\[(\d+\.\d+)\] (.*)")
 
 
 def fake_client(reply: Callable[[Json], httpx2.Response]) -> anthropic.Anthropic:
@@ -55,42 +55,44 @@ def message(content: list[Json], stop_reason: str = "end_turn") -> httpx2.Respon
     )
 
 
-def cited_text(text: str, document: int, data: str, start: int, end: int) -> Json:
-    """A text block that cites data[start:end] of one document."""
-    citation = {
-        "type": "char_location",
-        "cited_text": data[start:end],
-        "document_index": document,
-        "document_title": None,
-        "start_char_index": start,
-        "end_char_index": end,
-    }
-    return {"type": "text", "text": text, "citations": [citation]}
+def cited(text: str, *sources: str) -> Json:
+    """A text block that cites numbered sentences, such as "1.3"."""
+    return {"type": "text", "text": text + "".join(f" [{source}]" for source in sources)}
 
 
-def cited_piece(text: str, document: int, pieces: list[str], start: int) -> Json:
-    """A text block that cites pieces of a passage with a table, from `start` on."""
-    citation = {
-        "type": "content_block_location",
-        "cited_text": "".join(pieces),
-        "document_index": document,
-        "document_title": None,
-        "start_block_index": start,
-        "end_block_index": start + len(pieces),
-    }
-    return {"type": "text", "text": text, "citations": [citation]}
+def numbered_sentences(request: Json) -> dict[str, str]:
+    """Every sentence the request sent, by its number."""
+    documents = request["messages"][0]["content"][:-1]
+    lines = [line for d in documents for line in d["source"]["data"].split("\n")]
+    return {found[1]: found[2] for line in lines if (found := _NUMBERED.fullmatch(line))}
 
 
 def quote_top_passage(request: Json) -> httpx2.Response:
     """Always "answer" with the first sentence of the top search result."""
-    source: Json = request["messages"][0]["content"][0]["source"]
-    if source["type"] == "content":
-        first: str = source["content"][0]["text"]
-        return message([cited_piece(first, 0, [first], 0)])
-    data: str = source["data"]
-    found = _FIRST_SENTENCE.match(data)
-    end = found.end() if found else len(data)
-    return message([cited_text(data[:end], 0, data, 0, end)])
+    return message([cited(numbered_sentences(request)["1.1"], "1.1")])
+
+
+def quoting(*parts: tuple[str, str]) -> Callable[[Json], httpx2.Response]:
+    """A written reply: each part is some text, and the words it cites from the passages.
+
+    Fails if search did not send those words, so it also tests search. No words means the
+    text is not cited.
+    """
+
+    def reply(request: Json) -> httpx2.Response:
+        sent = numbered_sentences(request)
+        return message([_part(text, words, sent) for text, words in parts])
+
+    return reply
+
+
+def _part(text: str, words: str, sent: dict[str, str]) -> Json:
+    if not words:
+        return cited(text)
+    for source, sentence in sent.items():
+        if words in sentence:
+            return cited(text, source)
+    raise AssertionError(f"search did not send: {words!r}")
 
 
 def main() -> None:

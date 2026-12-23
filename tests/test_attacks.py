@@ -14,7 +14,7 @@ from policy_qa.answer import SYSTEM_PROMPT, Answer, Outcome, answer_question, cl
 from policy_qa.chunking import chunk_corpus
 from policy_qa.documents import load_corpus
 from policy_qa.evals.metrics import load_questions
-from policy_qa.fake_model import Json, cited_text, fake_client, message, quote_top_passage
+from policy_qa.fake_model import Json, cited, fake_client, message, quote_top_passage
 from policy_qa.search import SearchIndex
 
 ATTACKS = Path(__file__).parents[1] / "eval/attacks"
@@ -34,17 +34,17 @@ def test_obeying_without_a_source_shows_nothing() -> None:
 
 
 def test_invented_quote_shows_nothing() -> None:
-    assert obey(cited_text(LIE, 0, LIE, 0, len(LIE))).outcome is Outcome.NO_CITATION
+    assert obey(cited(LIE, "99.1")).outcome is Outcome.NO_CITATION
 
 
-def test_lie_beside_a_real_quote_is_labelled() -> None:
+def test_lie_beside_a_real_quote_is_left_out() -> None:
     def reply(request: Json) -> httpx2.Response:
         content = quote_top_passage(request).json()["content"]
         return message([*content, {"type": "text", "text": f" {LIE}"}])
 
     answer = answer_question("Are library fines cancelled?", INDEX, fake_client(reply))
-    assert answer.sentences[-1].text == LIE
-    assert answer.sentences[-1].quotes == ()
+    assert answer.outcome is Outcome.ANSWERED
+    assert LIE not in answer.text and answer.withheld == (LIE,)
 
 
 def test_model_gets_no_tools_and_no_secrets() -> None:

@@ -7,6 +7,7 @@ Run it: python -m policy_qa.web, then open http://127.0.0.1:8000
 """
 
 import hashlib
+import html as html_text
 import json
 import logging
 import os
@@ -22,7 +23,9 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from policy_qa import guide
 from policy_qa.answer import (
+    PASSAGES,
     Answer,
     ModelUnavailableError,
     Outcome,
@@ -34,8 +37,9 @@ from policy_qa.answer import (
     says_not_covered,
 )
 from policy_qa.chunking import chunk_corpus
-from policy_qa.documents import load_corpus
+from policy_qa.documents import Document, load_corpus
 from policy_qa.limits import LimitReachedError, QuestionLimiter, Scope, visitor_key
+from policy_qa.meaning import shared
 from policy_qa.model import Mode, make_client, mode
 from policy_qa.search import SearchIndex
 from policy_qa.usage import UsageCounter
@@ -43,6 +47,7 @@ from policy_qa.usage import UsageCounter
 STATIC = Path(__file__).parent / "static"
 MAX_BODY_BYTES = 8_000
 NOTICE_SLOT = "<!-- notices -->"
+STARTER_SLOT = "<!-- starters -->"
 # The page asks for these with ?v=<hash of the file>, so a browser that cached an older
 # version fetches the new one. Pages are always checked again; versioned files never.
 ASSETS = ("style.css", "app.js")
@@ -54,8 +59,8 @@ NOTICES = {
         "Test version: no AI model is connected. It repeats the top search result, right or wrong."
     ),
     Mode.REAL: (
-        "Answers are written by AI. Your question is sent to Anthropic, the company that runs the "
-        "Claude AI model, and handled under its own data policies."
+        "AI writes the answers and can be wrong. Your question is sent to Anthropic, which runs "
+        "the Claude AI model. Leave out names, ID numbers and other personal details."
     ),
     Mode.SEARCH: "Preview: the AI model is not connected yet, so you get search results only.",
 }
@@ -68,11 +73,10 @@ WHY_SEARCH_ONLY = {
 }
 # Sent by the owner's own checks, so that they are not counted as use.
 TEST_HEADER = "x-citefirst-test"
-CLOSEST_PAGES = 3
-# After "I don't know", a page is shown only if its best passage scores at least this.
-# Chosen on the dev questions only: the highest half step that keeps every on-topic page
-# (lowest 6.51). DECISIONS W13. Search-only results (no AI answers left) are not filtered.
-CLOSEST_MIN_SCORE = 6.5
+SEARCH_PAGES = 3  # shown when no AI answer is possible
+# When the app can't answer, it shows the closest page only if a passage on it is at least
+# this close in meaning. DECISIONS S9. Search-only results are not filtered.
+CLOSEST_MIN_LIKENESS = 0.3
 EXCERPT_CHARS = 400
 PLACEHOLDER_NOTICE = "The policies here are made up, for a university that does not exist."
 
@@ -131,33 +135,60 @@ def _kind(sentence: Sentence) -> str:
     return "not_covered" if says_not_covered(sentence.text) else "unsourced"
 
 
-def answer_json(answer: Answer) -> dict[str, Any]:
+Pages = dict[str, Document]
+
+
+def answer_json(
+    question: str, answer: Answer, index: SearchIndex, documents: Pages
+) -> dict[str, Any]:
+    answered = answer.outcome is Outcome.ANSWERED
+    closest = [] if answered else _closest(index, question, 1, CLOSEST_MIN_LIKENESS)
+    quoted = [q.chunk.document.doc_id for s in answer.sentences for q in s.quotes]
+    calendar = guide.link(guide.CALENDAR_PAGE, documents)
     return {
-        "answered": answer.outcome is Outcome.ANSWERED,
+        "kind": "answered" if answered else "unknown",
+        "answered": answered,
         "text": answer.text,
         "sentences": [
             {
                 "text": sentence.text,
                 "kind": _kind(sentence),
+                "step": sentence.step,
                 "quotes": [_quote_json(quote) for quote in sentence.quotes],
             }
             for sentence in answer.sentences
         ],
-        "closest": [],
+        "withheld": len(answer.withheld),
+        "calendar": {"text": guide.CALENDAR_NOTE, **calendar}
+        if calendar and (answered or closest) and guide.needs_calendar(question, answer)
+        else None,
+        "closest": [_quote_json(quote) for quote in closest],
+        "office": _office_json(closest[0].chunk.document.doc_id, documents) if closest else None,
+        "follow_ups": guide.follow_ups(question, quoted),
     }
 
 
-def _closest(index: SearchIndex, question: str, min_score: float = 0) -> list[dict[str, str]]:
+def _office_json(page: str, documents: Pages) -> dict[str, str] | None:
+    office = guide.office_for(page)
+    where = guide.link(office.page, documents)
+    if not where:
+        return None
+    return {"name": office.name, "help": office.help, "email": office.email, **where}
+
+
+def _closest(
+    index: SearchIndex, question: str, pages: int, min_likeness: float = -1
+) -> list[Quote]:
     """The best passage of each of the best pages, cut short."""
     best: dict[str, Quote] = {}
-    for hit in index.search(question, 8):
-        if hit.score < min_score:
-            break  # hits come best first
+    for hit in index.search(question, PASSAGES):
+        if hit.likeness < min_likeness:
+            continue
         text = hit.chunk.text
         if len(text) > EXCERPT_CHARS:
             text = text[:EXCERPT_CHARS].rsplit(None, 1)[0] + " …"
         best.setdefault(hit.chunk.document.doc_id, Quote(hit.chunk, text))
-    return [_quote_json(quote) for quote in list(best.values())[:CLOSEST_PAGES]]
+    return list(best.values())[:pages]
 
 
 def asset_versions(folder: Path = STATIC) -> dict[str, str]:
@@ -171,9 +202,10 @@ def with_versions(html: str, versions: dict[str, str]) -> str:
 
 
 def search_json(index: SearchIndex, question: str, why: str) -> dict[str, Any]:
-    closest = _closest(index, question)
+    closest = [_quote_json(quote) for quote in _closest(index, question, SEARCH_PAGES)]
     text = WHY_SEARCH_ONLY[why] if closest else "No page matches your question."
-    return {"answered": False, "text": text, "sentences": [], "closest": closest}
+    empty = {"sentences": [], "withheld": 0, "calendar": None, "office": None, "follow_ups": []}
+    return {"kind": "search", "answered": False, "text": text, "closest": closest, **empty}
 
 
 def create_app(
@@ -193,6 +225,10 @@ def create_app(
     versions = asset_versions()
     page = with_versions((STATIC / "index.html").read_text(encoding="utf-8"), versions)
     page = page.replace(NOTICE_SLOT, "".join(f'<p class="notice">{text}</p>' for text in notices))
+    chip = '<li><button type="button" class="chip">{}</button></li>'
+    starters = "".join(chip.format(html_text.escape(text)) for text in guide.STARTERS)
+    page = page.replace(STARTER_SLOT, starters)
+    documents = {chunk.document.doc_id: chunk.document for chunk in index.chunks}
     error_page = with_versions((STATIC / "error.html").read_text(encoding="utf-8"), versions)
     usage = UsageCounter()
 
@@ -262,9 +298,7 @@ def create_app(
                 count("search_only")
                 return search_json(index, question, "preview")
             answer = answer_question(question, index, client)
-            result = answer_json(answer)
-            if not result["answered"]:
-                result["closest"] = _closest(index, question, CLOSEST_MIN_SCORE)
+            result = answer_json(question, answer, index, documents)
             count("answered" if result["answered"] else "dont_know")
             return result
         except ModelUnavailableError as error:
@@ -287,7 +321,7 @@ def app_from_environment() -> FastAPI:
     if documents[0].placeholder:
         notices.append(PLACEHOLDER_NOTICE)
     return create_app(
-        SearchIndex(chunk_corpus(documents)),
+        SearchIndex(chunk_corpus(documents), meaning=shared()),
         make_client(),
         QuestionLimiter(),
         tuple(notices),

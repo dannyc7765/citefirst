@@ -18,7 +18,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from policy_qa import answer, chunking, documents, search, tables
+from policy_qa import answer, chunking, documents, meaning, search, tables
 from policy_qa.answer import (
     EFFORT,
     MAX_QUESTION_CHARS,
@@ -32,20 +32,25 @@ from policy_qa.answer import (
 )
 from policy_qa.chunking import Chunk, chunk_corpus
 from policy_qa.documents import DocumentError, load_corpus
+from policy_qa.evals import spending
 from policy_qa.evals.baseline import answer_without_documents
 from policy_qa.evals.metrics import (
     EvaluationError,
     Question,
     Result,
-    check_split,
+    check_new,
     load_questions,
     make_result,
 )
 from policy_qa.evals.store import RUNS, append, read_results
+from policy_qa.meaning import model_fingerprint, shared
 from policy_qa.model import ModelSettingError, cost, is_real, make_client, most_a_question_can_cost
 from policy_qa.search import SearchIndex
 
 CORPUS = Path("corpus/emory")
+# Version 1's 130 questions, dev.csv and test.csv, are practice questions now.
+PRACTICE = ("dev", "test", "practice")
+TEST = "test-v2"
 FAKE = "fake model: numbers say nothing about real quality"
 Ask = Callable[[str, date], Answer]
 
@@ -69,8 +74,9 @@ def _fingerprint(texts: Iterable[str]) -> str:
 
 def code_fingerprint() -> str:
     """Changes when anything that can change an answer does, and only then."""
-    modules = (answer, chunking, documents, search, tables)
-    return _fingerprint(Path(str(m.__file__)).read_text(encoding="utf-8") for m in modules)
+    modules = (answer, chunking, documents, meaning, search, tables)
+    code = [Path(str(m.__file__)).read_text(encoding="utf-8") for m in modules]
+    return _fingerprint([*code, model_fingerprint()])
 
 
 def corpus_fingerprint(chunks: Sequence[Chunk]) -> str:
@@ -126,19 +132,20 @@ def run_file(
     max_cost: float = 0.0,
     baseline: bool = False,
 ) -> Path:
-    is_test = path.stem == "test"
-    if path.stem not in {"dev", "test", "attacks"}:
-        raise EvaluationError("the question file must be named dev.csv, test.csv or attacks.csv")
-    expected_name = "test-baseline" if baseline else "test"
+    is_test = path.stem == TEST
+    if path.stem not in {*PRACTICE, TEST, "attacks"}:
+        raise EvaluationError(f"the question file must be one of {PRACTICE}, {TEST} or attacks")
+    expected_name = f"{TEST}-baseline" if baseline else TEST
     if (is_test or name.startswith("test")) and (not is_test or name != expected_name):
         raise EvaluationError(f"the test set, and only the test set, is named {expected_name!r}")
     if not re.fullmatch(r"[\w-]+", name):
         raise EvaluationError("use only letters, numbers, - and _ in the run name")
     chunks = chunk_corpus(load_corpus(corpus))
     questions = load_questions(path, chunks)
-    other = path.with_name("dev.csv" if is_test else "test.csv")
-    if other.exists() and path.stem != "attacks":
-        check_split(questions, load_questions(other, chunks))
+    if is_test:
+        for old in (path.with_name(f"{stem}.csv") for stem in PRACTICE):
+            if old.exists():
+                check_new(questions, load_questions(old, chunks))
     folder = runs / name
     if is_test:
         check_frozen()
@@ -161,12 +168,19 @@ def run_file(
             f"this run costs real money, at most ${ceiling:.2f}. "
             f"To allow it, add --max-cost {ceiling + 0.005:.2f}"
         )
-    index, client = SearchIndex(chunks), make_client()
+    index, client = SearchIndex(chunks, meaning=shared()), make_client()
+    most = cost_ceiling(chunks, 1)
 
     def ask(question: str, today: date) -> Answer:
+        if is_real():
+            spending.check(most)
         if baseline:
-            return answer_without_documents(question, client, today)
-        return answer_question(question, index, client, today)
+            reply = answer_without_documents(question, client, today)
+        else:
+            reply = answer_question(question, index, client, today)
+        if is_real():
+            spending.add(cost(reply.input_tokens, reply.output_tokens))
+        return reply
 
     run_questions(questions, index, ask, folder, settings)
     return folder

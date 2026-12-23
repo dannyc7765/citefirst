@@ -48,7 +48,7 @@ def test_every_passage_line_is_on_the_page(text: str, limit: int) -> None:
 
 @given(st.lists(st.tuples(words, st.booleans()), max_size=6))
 def test_no_words_of_an_answer_are_hidden(parts: list[tuple[str, bool]]) -> None:
-    """Text without a source must be shown as such. It may only vanish as a repeat."""
+    """Before the quote check, words may vanish only as a repeat."""
     quote = Quote(EMORY[0], "q")
     answer = Answer(
         Outcome.ANSWERED, tuple(Statement(text, (quote,) if cited else ()) for text, cited in parts)
@@ -77,27 +77,24 @@ def test_search_returns_at_most_k_and_only_matches(query: str, k: int) -> None:
     assert tokenize(query) or not hits
 
 
-citations = st.fixed_dictionaries(
-    {
-        "type": st.sampled_from(["char_location", "content_block_location"]),
-        "document_index": st.integers(-2, 12),
-        "cited_text": st.one_of(st.text(max_size=20), st.just(EMORY[0].text[:30])),
-        "document_title": st.none(),
-        "start_char_index": st.integers(-5, 400),
-        "end_char_index": st.integers(-5, 400),
-        "start_block_index": st.integers(-2, 12),
-        "end_block_index": st.integers(-2, 12),
-    }
-)
+sources = st.lists(
+    st.one_of(
+        st.text(alphabet="[]0123456789.,- \n", max_size=12),
+        st.builds("[{}.{}]".format, st.integers(-1, 12), st.integers(-1, 30)),
+        st.builds("[{0}.{1}-{0}.{2}]".format, st.integers(0, 12), st.integers(0, 9),
+                  st.integers(0, 40)),
+    ),
+    max_size=5,
+)  # fmt: skip
 
 
 @settings(max_examples=200, deadline=None)
-@given(st.lists(citations, max_size=4))
-def test_a_quote_the_page_does_not_hold_is_never_shown(cited: list[Json]) -> None:
-    """Whatever positions and words the model claims, only real page text gets through."""
+@given(sources)
+def test_a_quote_the_page_does_not_hold_is_never_shown(cited: list[str]) -> None:
+    """Whatever numbers the model writes, only real page text gets through."""
 
     def reply(_: Json) -> httpx2.Response:
-        return message([{"type": "text", "text": "Rule.", "citations": cited}])
+        return message([{"type": "text", "text": "Rule." + " More.".join(cited)}])
 
     answer = answer_question("honors program gpa", INDEX, fake_client(reply))
     for sentence in answer.sentences:

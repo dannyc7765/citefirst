@@ -19,6 +19,7 @@ from anthropic.types import TextBlock
 
 from policy_qa.answer import Outcome
 from policy_qa.documents import load_corpus
+from policy_qa.evals import spending
 from policy_qa.evals.metrics import (
     EvaluationError,
     Grade,
@@ -136,9 +137,13 @@ class Budget:
                 f"spent ${self.spent:.2f}, and the next call could pass ${self.limit:.2f}. "
                 "Run it again with a new limit to go on"
             )
+        spending.check(most)
 
     def add(self, input_tokens: int, output_tokens: int) -> None:
-        self.spent += (input_tokens * INPUT_PRICE + output_tokens * OUTPUT_PRICE) / 1_000_000
+        dollars = (input_tokens * INPUT_PRICE + output_tokens * OUTPUT_PRICE) / 1_000_000
+        self.spent += dollars
+        if is_real():
+            spending.add(dollars)
 
 
 def grade(
