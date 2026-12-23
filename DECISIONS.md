@@ -5,6 +5,8 @@ Each entry: what was chosen, why, and the main alternative. The AI agent (Claude
 for everything except money, other accounts and legal questions. The owner's own
 decisions are in AI-LOG.md. Entries are kept when they are replaced, and say so.
 
+On 2026-12-23, after launch, the owner reviewed and approved C8, C10, A2, A3, A16, V9, V12, V14, V15 and W1.
+
 ## Corpus
 
 **C1. Build on made-up documents first.** They describe a fictional
