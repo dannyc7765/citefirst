@@ -5,10 +5,10 @@
 **Ask about Emory's computer science programs and College policies. Every answer shows the
 exact text it came from, and the app is tested on how often it is wrong.**
 
-**[Try it](https://citefirst.onrender.com/)** · [Results in detail](eval/RESULTS.md) ·
+**[Try it](https://citefirst.onrender.com/)** · Results in detail: [version 2](eval/RESULTS-v2.md), [version 1](eval/RESULTS.md) ·
 [Decisions](DECISIONS.md) · [How AI was used](AI-LOG.md) · [Security and privacy](SECURITY.md)
 
-![A question is answered with quotes from two pages, and a second one gets "I don't know" with the closest pages](docs/demo.gif)
+![A question about dropping a class is answered with quotes from two pages, and so does a second one about a missed exam](docs/demo.gif)
 
 > Unofficial student project, not affiliated with or endorsed by Emory University. Answers
 > may be wrong or outdated. Check the linked source and your advisor before deciding anything.
@@ -22,9 +22,60 @@ version 2. Version 1's results stay below, and they apply to version 1 only.
 
 <!-- version 2: made by policy_qa.evals.report -->
 
-**Version 2 has not been measured yet.** The numbers below do not describe it.
+100 test questions (50 answerable, 50 not), asked once on 2026-12-23 after the code was frozen. Ranges are 95% confidence intervals.
+
+| | CiteFirst, version 2 |
+|---|---|
+| **When the pages have the answer** |  |
+| Right answer | **76%** (38/50), 63–86% |
+| Wrong answer | **8%** (4/50), 3–19% |
+| Said it can't answer | **16%** (8/50), 8–29% |
+| **When they don't** |  |
+| Made up an answer | **4%** (2/50), 1–13% |
+| **Sources** |  |
+| Cited sentences whose quotes back them up | **95%** (155/164), 90–98% |
+| Sentences left out of shown answers by the quote check | 3 |
+| **Speed and cost** |  |
+| Seconds per question, median (95th percentile) | 2.0 (4.8) |
+| Cost per question | $0.0007 |
+
+Questions written by Claude Code after reading the pages. Answers graded by Claude Sonnet 5.5. No person has checked either.
 
 <!-- end of version 2 -->
+
+**Don't compare this with version 1's 82%.** The two versions answered different questions, so
+the numbers can't show which one is better. Version 2's are all in casual student wording and
+were all written by an AI that had read the pages. Half of version 1's were written without them.
+
+The 24 trick questions were not run on version 2, because they did not fit in its $1 budget.
+Version 1's results on them say nothing about version 2.
+
+#### What went wrong in version 2
+
+**Search is still the weak point.** It missed the needed passage 7 times in 50, and all 7
+answers failed: 5 said "I can't answer that" and 2 wrongly said the pages don't cover it.
+
+| Question | What happened | Cause |
+|---|---|---|
+| "can i take a class at georgia tech while im at emory" | Said the passages don't say. They do: yes, by cross-registration | Search missed the passage, and the app's wording hides that |
+| "what can happen to me if the honor council says im guilty" | Said the passages don't list the sanctions. The Honor Code does | Same |
+| "i just started as a freshman, can i declare my major right now" | Rightly said no, then got a side rule about late declarers wrong | The quote doesn't back the sentence |
+| "can i get an extension on a homework cause i was sick" | Said it isn't covered, then pointed to the process for incompletes | Used a rule for something else |
+| "my gpa is 3.3 and im a sophomore, can i take 21 credits" and 2 others | Said "I can't answer that" although search had found the rule | No answer passed the quote check |
+
+**Two answers graded right hold a misleading sentence.** The AI agent found them when it read all
+the answers. The grades were not changed. When a sentence is left out, the next one can lose its
+meaning:
+
+- "i took a year off and want to come back, what do i fill out" rightly names the readmission
+  form, then says "You must reapply to Emory as a transfer student to get it." The rule is about
+  credit for classes taken elsewhere, and the sentence that said so was left out.
+- "can i get a transcript that leaves out my bad semester" rightly says no, then says "Its
+  letter grades become Satisfactory/Unsatisfactory". That is true only if a petition for
+  academic relief is granted.
+
+Counting those two as wrong gives 36 of 50 right (72%). Every failed answer is in
+[RESULTS-v2.md](eval/RESULTS-v2.md#every-answer-that-was-wrong-made-up-or-missing).
 
 ### Version 1
 
@@ -132,8 +183,8 @@ flowchart LR
   accessibility checks. 91% coverage, strict mypy, and a secret scan of the full history.
 - Property-based tests check that no quote missing from a page is ever shown, whatever the
   model returns.
-- 24 trick questions, some with instructions planted in a page. Results are in
-  [RESULTS.md](eval/RESULTS.md#trick-questions).
+- 24 trick questions, some with instructions planted in a page. They ran on version 1 only
+  ([results](eval/RESULTS.md#trick-questions)).
 - If the model is down or the daily limit is reached, the site shows search results.
 
 ## Run it
@@ -157,8 +208,9 @@ written permission to use its pages, and ran the accounts and the launch. Claude
 agent, proposed the plan, which I approved, and from 2026-12-12 made the engineering
 decisions itself ([DECISIONS.md](DECISIONS.md)). It wrote the code, the tests, the questions
 and the evaluation, and ran the evaluation. I graded 50 random test answers without seeing
-the AI grader's grades; the agreement is reported above. The agent tagged the answering code
-`frozen-answers` before it wrote the test questions, and ran the test once.
+the AI grader's grades for version 1; the agreement is reported above. No person has checked
+version 2's questions or grades. For each version the agent tagged the answering code
+(`frozen-answers`, `frozen-answers-v2`) before it wrote the test questions, and ran the test once.
 
 ## Who did what
 

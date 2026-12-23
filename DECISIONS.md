@@ -456,6 +456,16 @@ questions. And there is no baseline run, to stay under the budget.
 version 2. Each paid call is checked first against the most it could cost, and what was spent is
 kept in a file across runs (`evals/spending.py`).
 
+**V18. Version 2's test result (2026-12-23).** 38 of 50 right, 4 wrong, 8 refused, and 2 of 50 made
+up. It is published as it came out. Not a comparison with version 1: the questions differ. Search
+missed 7 passages, and all 7 answers failed, so search by meaning did not remove the weak point
+that V15 found. Two answers graded right hold a sentence that lost its meaning because the one
+before it was left out: the check in A21 (2) only knows "After that". The app was not changed after
+the test, because the numbers would then describe other code. Next: also leave out a sentence that
+starts with "It", "Its" or "They", or ends in "to get it", when the one before is gone, then test on
+new questions. The trick questions were skipped: $0.20 of the $1 was left and they needed about
+$0.24.
+
 ## Web app
 
 **W1. Rolling limits in memory: 10 per hour per visitor, 100 per 24 hours in

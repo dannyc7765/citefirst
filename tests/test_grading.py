@@ -148,6 +148,8 @@ def test_report_is_made_from_the_files(folder: Path, tmp_path: Path) -> None:
     assert "CiteFirst, version 2 |" in readme and "CiteFirst, version 1 |" in readme
     second = report.version_2(tmp_path / "published")[1]
     assert second and "Why not." in second and "version 1" not in second
+    shutil.rmtree(tmp_path / "published/attacks-v2")
+    assert "Not run on this version" in (report.version_2(tmp_path / "published")[1] or "")
     shutil.rmtree(tmp_path / "published/test-v2")
     assert report.NOT_MEASURED in report.version_2(tmp_path / "published")[0]
     assert "Why not." in details and "Why not." not in readme

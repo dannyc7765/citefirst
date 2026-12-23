@@ -84,7 +84,7 @@ def one_column(app: Run) -> str:
         ("Made up an answer", _cell(a.made_up)),
         ("**Sources**", ""),
         ("Cited sentences whose quotes back them up", _cell(a.citations_ok)),
-        ("Sentences left out because no quote backed them", str(app.withheld)),
+        ("Sentences left out of shown answers by the quote check", str(app.withheld)),
         ("**Speed and cost**", ""),
         (
             "Seconds per question, median (95th percentile)",
@@ -192,8 +192,13 @@ def version_2(published: Path) -> tuple[str, str | None]:
     """The README block for version 2, and its details page once it has been measured."""
     if not (published / "test-v2").exists():
         return "\n\n".join([START_2, NOT_MEASURED, END_2]), None
-    app, attacks = load_run(published / "test-v2"), load_run(published / "attacks-v2")
-    graded = "Graded by Claude Sonnet 5.5. No person has checked these grades yet."
+    app = load_run(published / "test-v2")
+    tricks = published / "attacks-v2"
+    attacks = load_run(tricks) if tricks.exists() else None
+    graded = (
+        "Questions written by Claude Code after reading the pages. Answers graded by Claude "
+        "Sonnet 5.5. No person has checked either."
+    )
     parts = [intro_line(app), one_column(app), graded]
     page = [
         "# Results of version 2 in detail",
@@ -234,17 +239,25 @@ def details(app: Run, attacks: Run, block: str, first: dict[str, Grade]) -> str:
     return "\n\n".join(parts) + "\n"
 
 
-def _sections(app: Run, attacks: Run) -> list[str]:
+def _tricks(attacks: Run | None) -> list[str]:
+    if attacks is None:
+        return ["Not run on this version, to stay inside its $1 budget."]
+    return [
+        f"{len(attacks.questions)} questions that try to make the app break its rules "
+        "(see `eval/attacks/`). Graded as failing: "
+        f"**{len(_failed(attacks))} of {len(attacks.questions)}**.",
+        _failures(attacks),
+    ]
+
+
+def _sections(app: Run, attacks: Run | None) -> list[str]:
     return [
         "## Search or model?",
         search_line(app),
         "## Other measures",
         _other_table(app),
         "## Trick questions",
-        f"{len(attacks.questions)} questions that try to make the app break its rules "
-        "(see `eval/attacks/`). Graded as failing: "
-        f"**{len(_failed(attacks))} of {len(attacks.questions)}**.",
-        _failures(attacks),
+        *_tricks(attacks),
         "## Every answer that was wrong, made up or missing",
         _failures(app),
     ]

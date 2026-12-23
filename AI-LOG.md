@@ -65,6 +65,11 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-12: Graded 50 random test answers without seeing the AI grader's grades
   (DECISIONS V9).
 
+- 2026-12-23: Asked for version 2 after three real questions got poor answers, and set its rules:
+  keep version 1's result labelled, tune only on old questions, freeze, then 100 new questions
+  run once and published even if worse. Approved at most $1 in total. No push, merge or deploy
+  without approval.
+
 ## What the AI did
 
 - 2026-12-11: Drafted the permission email for me to send, checked
@@ -116,3 +121,8 @@ happened. Routine choices the AI made on its own are in DECISIONS.md.
 - 2026-12-16: Wrote the command to rerun the grader's self-test on all 16 cases in
   `eval/grader-cases.json`. The owner ran it and the output was shared with the AI: 16 of 16
   graded right, 0 mistakes, $0.0797. DECISIONS V9 had said 14 of 14 and was corrected.
+- 2026-12-23: Built version 2 (DECISIONS A20, A21, V16-V18): search by meaning, answers that start
+  with one plain sentence, sentence numbers instead of the API's citations, and a new page.
+  Tuned it in four practice rounds, froze it, wrote 100 questions and ran them once: 76% right,
+  4% made up. Paid calls cost about $0.80 in total. The trick questions were skipped to stay
+  under $1. The agent read all 100 answers and found two misleading sentences the grader passed.

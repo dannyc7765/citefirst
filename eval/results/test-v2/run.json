@@ -1,0 +1,1012 @@
+{
+ "settings": {
+  "model": "claude-haiku-5-5, effort low",
+  "documents": "search results",
+  "commit": "da3fbf780276",
+  "code": "bbb86fbdd5b47b5d",
+  "corpus": "95418c27de42ab78",
+  "today": "2026-12-23"
+ },
+ "questions": [
+  {
+   "id": "v001",
+   "question": "if i got a 4 on ap bio does that take care of my science ger",
+   "answerable": true,
+   "page": "college-ap",
+   "evidence": "Students may not fulfill general education requirements (GERs) with recognized test scores",
+   "expected": "No. Test scores can't fulfill GERs, except First-Year Writing and one Intercultural Communication course",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v002",
+   "question": "where can freshmen park on campus",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v003",
+   "question": "whats the max ap credits i can bring in",
+   "answerable": true,
+   "page": "college-ap",
+   "evidence": "Students will receive 3 credit hours for each accepted test scores, up to 12 total credit hours.",
+   "expected": "12 credit hours",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v004",
+   "question": "what time does the library close during finals",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v005",
+   "question": "forgot to send my ap scores freshman year, can i still send them now that im a sophomore",
+   "answerable": true,
+   "page": "college-ap",
+   "evidence": "after the student’s first semester will not be reviewed or accepted.",
+   "expected": "No. Scores must arrive by the end of your first semester at Emory; later ones aren't reviewed or accepted",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v006",
+   "question": "how much is tuition next year",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v007",
+   "question": "i got a 4 on ib higher level chem will emory take it",
+   "answerable": true,
+   "page": "college-ap",
+   "evidence": "IB Higher Level scores below 5 will not be accepted",
+   "expected": "No. IB Higher Level scores below 5 aren't accepted",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v008",
+   "question": "how do i book a meeting with my oue advisor",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v009",
+   "question": "can i just sit in on a class and audit it",
+   "answerable": true,
+   "page": "college-auditcourses",
+   "evidence": "students may not register to audit any College courses",
+   "expected": "No. Emory College doesn't allow audits",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v010",
+   "question": "whos the easiest prof for cs 171",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v011",
+   "question": "im a senior and only need 2 more classes, can i go part time my last semester",
+   "answerable": true,
+   "page": "college-courseload",
+   "evidence": "may enroll in fewer than 12 hours or more than 19 hours",
+   "expected": "Yes, in your final semester if those hours complete your degree requirements, with permission from the academic affairs office",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v012",
+   "question": "how much do cs tas get paid",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v013",
+   "question": "my gpa is 3.3 and im a sophomore, can i take 21 credits",
+   "answerable": true,
+   "page": "college-courseload",
+   "evidence": "students with a cumulative GPA of 3.5 or higher may overload up to 22 credit hours",
+   "expected": "No. Overloading above 19 needs a 3.5 cumulative GPA",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v014",
+   "question": "i got a c- in cs 171, is that good enough for cs 253",
+   "answerable": false,
+   "page": "cs-faqs",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v015",
+   "question": "does my pe class count toward the 19 credit cap",
+   "answerable": true,
+   "page": "college-courseload",
+   "evidence": "Applied music and PE courses do not count toward the 19-hour limit",
+   "expected": "No, but it counts toward the 22-hour maximum",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v016",
+   "question": "whats the average grade in cs 224",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v017",
+   "question": "how many credits can i cram into summer session 1",
+   "answerable": true,
+   "page": "college-courseload",
+   "evidence": "All students are limited to eight credits in Summer Session I",
+   "expected": "Eight",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v018",
+   "question": "is cs 326 offered in the fall",
+   "answerable": false,
+   "page": "cs-overview",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v019",
+   "question": "can i double major and also have a minor",
+   "answerable": true,
+   "page": "college-degreereqs",
+   "evidence": "An Emory College student may graduate with a single major, two majors, or a major and a minor.",
+   "expected": "No. The most is two majors, or a major and a minor",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v020",
+   "question": "can i bring a cheat sheet to the cs 170 final",
+   "answerable": false,
+   "page": "college-honorcode",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v021",
+   "question": "when do i have to pick a major by",
+   "answerable": true,
+   "page": "college-degreereqs",
+   "evidence": "must declare a major by the end of their fourth regular (fall or spring) semester",
+   "expected": "By the end of your fourth regular semester if you started as a first-year (Oxford graduates: first semester in the College; transfers: second)",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v022",
+   "question": "what day does spring break start",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v023",
+   "question": "i just started as a freshman, can i declare my major right now",
+   "answerable": true,
+   "page": "college-degreereqs",
+   "evidence": "may not declare a major or minor until after their first semester",
+   "expected": "No, not until after your first semester",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v024",
+   "question": "when does registration open for sophomores",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v025",
+   "question": "i have 100 credits and want to add a second major, am i too late",
+   "answerable": true,
+   "page": "college-degreereqs",
+   "evidence": "they may not add or change a major or minor without approval from the Office for Undergraduate Education",
+   "expected": "Not necessarily, but after 90 credits you need approval from OUE and the department, normally given only if you can graduate within eight semesters or in extraordinary circumstances",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v026",
+   "question": "what date is the 43rd day of class this spring",
+   "answerable": false,
+   "page": "college-changingcourses",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v027",
+   "question": "what happens if i only finish 26 credits my first year",
+   "answerable": true,
+   "page": "college-academicstanding",
+   "evidence": "Students who need a third regular term to achieve the credit milestones will be placed on academic watch.",
+   "expected": "You need 30 after two full-time semesters, so you'd be on Academic Watch: still in good standing, but you must meet your advisor and catch up in the third term",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v028",
+   "question": "when do final grades get posted",
+   "answerable": false,
+   "page": "college-grading",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v029",
+   "question": "im on academic warning and my gpa is still under 2 this semester, what happens",
+   "answerable": true,
+   "page": "college-academicstanding",
+   "evidence": "fails to meet the standards at the end of that term will be placed on Academic Suspension",
+   "expected": "You'd be placed on Academic Suspension and can't enroll; you can appeal to OUE or take time away (a dean can use discretion if your term GPA is 2.0)",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v030",
+   "question": "what day is graduation this year",
+   "answerable": false,
+   "page": "college-graduation",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v031",
+   "question": "got suspended for bad grades, how long do i have to stay away before i can come back",
+   "answerable": true,
+   "page": "college-academicstanding",
+   "evidence": "After at least one regular term away from the University, students who are ready to return may apply for readmission",
+   "expected": "At least one regular term, then you can apply for readmission (or appeal the suspension)",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v032",
+   "question": "what gpa gets you on the deans list",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v033",
+   "question": "do the grades from my old college count in my emory gpa",
+   "answerable": true,
+   "page": "college-academicstanding",
+   "evidence": "Transfer hours do not affect grade point average.",
+   "expected": "No",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v034",
+   "question": "how do i get a letter proving im enrolled for my insurance",
+   "answerable": false,
+   "page": "college-transcripts",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v035",
+   "question": "i have 3 incompletes rn, am i in trouble",
+   "answerable": true,
+   "page": "college-academicstanding",
+   "evidence": "have three or more incomplete grades",
+   "expected": "You get an Academic Advisory: still in good standing but must resolve them; two in a row leads to Academic Warning",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v036",
+   "question": "can my parents see my grades",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v037",
+   "question": "can my professor move our final earlier so i can fly home",
+   "answerable": true,
+   "page": "college-finalexams",
+   "evidence": "Faculty may not reschedule their exams.",
+   "expected": "No. In-person finals must be given at the time scheduled by the Registrar",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v038",
+   "question": "what percent of tuition do i get back if i leave in week 4",
+   "answerable": false,
+   "page": "college-withdrawals",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v039",
+   "question": "is my prof allowed to make a paper due on a reading day",
+   "answerable": true,
+   "page": "college-finalexams",
+   "evidence": "Faculty may not assign deadlines for papers or other assignments during the reading days.",
+   "expected": "No",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v040",
+   "question": "what happens if i have three finals in one day",
+   "answerable": false,
+   "page": "college-finalexams",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v041",
+   "question": "how much of the class do i need to have finished to ask for an incomplete",
+   "answerable": true,
+   "page": "college-incompletes",
+   "evidence": "The student must have completed at least 50 percent of the course work",
+   "expected": "At least 50 percent, and you must be able to pass and finish the rest independently",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v042",
+   "question": "how do i get extra time on tests for my adhd",
+   "answerable": false,
+   "page": "college-absences",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v043",
+   "question": "what happens to my grade if i never finish my incomplete",
+   "answerable": true,
+   "page": "college-incompletes",
+   "evidence": "Failure to complete the course by the appropriate deadline will result in a grade of IF or IU",
+   "expected": "It becomes IF or IU, or the grade you'd earn with the missing work counted as zero, unless documented extenuating circumstances allow a W",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v044",
+   "question": "how long does it take ap scores to show up in opus",
+   "answerable": false,
+   "page": "college-ap",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v045",
+   "question": "can i still go abroad if i have an incomplete",
+   "answerable": true,
+   "page": "college-incompletes",
+   "evidence": "a significant amount of incomplete work may prevent a student from studying abroad",
+   "expected": "Possibly. You're strongly encouraged to finish incompletes first, and a significant amount can stop you from going",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v046",
+   "question": "when is the financial aid application due for next year",
+   "answerable": false,
+   "page": "college-financialaid",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v047",
+   "question": "do i have to apply to graduate or does it just happen",
+   "answerable": true,
+   "page": "college-graduation",
+   "evidence": "students will no longer need to submit a graduation application",
+   "expected": "No application since Fall 2025; it's based on the Expected Graduation Date in OPUS",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v048",
+   "question": "how many people get into the 4+1 every year",
+   "answerable": false,
+   "page": "cs-4-1-program",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v049",
+   "question": "im finishing in december, do i get to walk in may",
+   "answerable": true,
+   "page": "college-graduation",
+   "evidence": "Commencement exercises are held annually in May for all students who completed all graduation requirements in the previous summer term, the previous fall term",
+   "expected": "Yes, the May ceremony includes students who finished the previous fall",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v050",
+   "question": "do i need to take the gre for the 4+1",
+   "answerable": false,
+   "page": "cs-4-1-program",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v051",
+   "question": "i still owe emory money, can i graduate",
+   "answerable": true,
+   "page": "college-graduation",
+   "evidence": "Satisfaction of all financial obligations to the College and Emory University.",
+   "expected": "No, all financial obligations must be satisfied (loans not yet due are fine if papers and payments are in order)",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v052",
+   "question": "how much does the 4+1 masters year cost",
+   "answerable": false,
+   "page": "cs-4-1-program",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v053",
+   "question": "can i use chatgpt to write part of my essay",
+   "answerable": true,
+   "page": "honorcode-appendices",
+   "evidence": "unless students acknowledge in the assignment the extent to which an artificial intelligence program contributed to their work and outside resources are permitted for the assignment",
+   "expected": "Only if outside resources (AI) are permitted for the assignment and you acknowledge it; otherwise it's an Honor Code violation",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v054",
+   "question": "what day do i have to defend my cs honors thesis by",
+   "answerable": false,
+   "page": "cs-honors-program",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v055",
+   "question": "can i turn in a paper i already wrote for another class",
+   "answerable": true,
+   "page": "honorcode-appendices",
+   "evidence": "Submitting the same or similar work for more than one class without the approval of both professors",
+   "expected": "Not without permission from both instructors",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v056",
+   "question": "how many people get invited to cs honors",
+   "answerable": false,
+   "page": "cs-honors-program",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v057",
+   "question": "am i allowed to wear my apple watch during a test",
+   "answerable": true,
+   "page": "college-honorcode",
+   "evidence": "In the absence of explicit permission to use such a device, it is assumed that such devices are not permitted.",
+   "expected": "No, using a smartwatch is prohibited unless the instructor allows it",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v058",
+   "question": "can i switch my honors thesis advisor halfway through",
+   "answerable": false,
+   "page": "cs-honors-program",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v059",
+   "question": "can i send my friend the lecture recording",
+   "answerable": true,
+   "page": "honorcode-appendices",
+   "evidence": "Doing so without the permission of the instructor will be considered an Honor Code violation",
+   "expected": "Not without the instructor's permission",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v060",
+   "question": "whats the easiest cs elective",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v061",
+   "question": "what can happen to me if the honor council says im guilty",
+   "answerable": true,
+   "page": "college-honorcode",
+   "evidence": "Partial or no credit on the examination, evaluation, or assignment",
+   "expected": "Sanctions range from a program or warning, through probation, lost credit or failing the course, to suspension, dismissal or expulsion",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v062",
+   "question": "whats the cs 485 topic this spring",
+   "answerable": false,
+   "page": "cs-bs",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v063",
+   "question": "i took a year off and want to come back, what do i fill out",
+   "answerable": true,
+   "page": "college-readmission",
+   "evidence": "To initiate readmission a student must submit a readmission form",
+   "expected": "A readmission form, from the OUE website",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v064",
+   "question": "is there free tutoring for cs 170",
+   "answerable": false,
+   "page": "cs-academic-integrity",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v065",
+   "question": "i took classes at another school during my time off, will emory count them when i come back",
+   "answerable": true,
+   "page": "college-readmission",
+   "evidence": "To receive credit for such work, the student must reapply to Emory as a transfer student.",
+   "expected": "No, not through readmission. You'd have to reapply as a transfer student",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v066",
+   "question": "what laptop should i get for cs classes",
+   "answerable": false,
+   "page": "",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v067",
+   "question": "what grade do i need in a summer class at my state school for it to transfer",
+   "answerable": true,
+   "page": "college-transient-study",
+   "evidence": "students must earn a grade of C or above",
+   "expected": "C or above",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v068",
+   "question": "how do i find a cs internship for the summer",
+   "answerable": false,
+   "page": "cs-overview",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v069",
+   "question": "im on an f1 visa, can i take summer classes back home and get credit",
+   "answerable": true,
+   "page": "college-transient-study",
+   "evidence": "must meet the requirements for International Transient Study and complete the International Transient Study application",
+   "expected": "Yes, after your first year, if you meet the International Transient Study requirements and complete that application",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v070",
+   "question": "does the honor council tell your parents",
+   "answerable": false,
+   "page": "honorcode-procedures",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v071",
+   "question": "i did a gap year program, how many credits can i get for it",
+   "answerable": true,
+   "page": "college-transient-study",
+   "evidence": "may be granted a maximum of six credit hours for no more than two courses",
+   "expected": "At most six credit hours for no more than two courses, if the program is accredited and you deferred admission",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v072",
+   "question": "will an honor code violation keep me out of med school",
+   "answerable": false,
+   "page": "college-honorcode",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v073",
+   "question": "i have a complaint thats not about a grade, where do i send it",
+   "answerable": true,
+   "page": "college-student-complaints",
+   "evidence": "should submit those to the Office for Undergraduate Education, White Hall 300",
+   "expected": "To the Office for Undergraduate Education, White Hall 300, or oue.advising@emory.edu",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v074",
+   "question": "how do i join the honor council",
+   "answerable": false,
+   "page": "honorcode-procedures",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v075",
+   "question": "how long does emory have to get back to me about a formal complaint",
+   "answerable": true,
+   "page": "college-student-complaints",
+   "evidence": "will be provided in writing within 90 business days of receipt of the complaint",
+   "expected": "90 business days",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v076",
+   "question": "how do i change my expected graduation date in opus",
+   "answerable": false,
+   "page": "college-graduation",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v077",
+   "question": "can i get a transcript that leaves out my bad semester",
+   "answerable": true,
+   "page": "college-transcripts",
+   "evidence": "no partial or incomplete statements of a student",
+   "expected": "No. Every transcript shows the entire academic record",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v078",
+   "question": "how much does one extra semester cost",
+   "answerable": false,
+   "page": "college-financialaid",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v079",
+   "question": "can i take a class at georgia tech while im at emory",
+   "answerable": true,
+   "page": "college-crossregistration",
+   "evidence": "full-time students in good standing may enroll in courses offered by any of the member institutions",
+   "expected": "Yes, through cross registration, with permission from OUE and your advisor, if you're full-time, in good standing and Emory doesn't offer the course",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v080",
+   "question": "do i get kicked out of my dorm if i drop under 12 credits",
+   "answerable": false,
+   "page": "college-courseload",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v081",
+   "question": "i need a 9th semester to finish my first degree, can i still get need based aid",
+   "answerable": true,
+   "page": "college-financialaid",
+   "evidence": "You may apply for an additional semester(s) of need-based aid if you require extra time",
+   "expected": "You can apply, if the extra time is for academic need or personal difficulty, with an Appeal for an Additional Semester form",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v082",
+   "question": "which classes count for the race and ethnicity requirement",
+   "answerable": false,
+   "page": "college-ap",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v083",
+   "question": "ive never coded before, can i still major in cs",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "No, no prior CS experience is required to take a CS major.",
+   "expected": "Yes, no prior experience is required",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v084",
+   "question": "how do i sign up for the spanish placement test",
+   "answerable": false,
+   "page": "college-ap",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v085",
+   "question": "what languages do they teach in cs here, like python or java",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "Our programs use a mixture of Java, Python, and C.",
+   "expected": "Java, Python and C",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v086",
+   "question": "is there a limit on how many ws i can have",
+   "answerable": false,
+   "page": "college-withdrawals",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v087",
+   "question": "can i do a cs major with a math minor",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "Yes, a CS major or minor can be combined with a Math major or minor.",
+   "expected": "Yes, except with the combined Math/CS major",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v088",
+   "question": "does a w look bad for grad school",
+   "answerable": false,
+   "page": "college-withdrawals",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v089",
+   "question": "can i major in cs and also do the ai minor",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "No, you may declare at most one major or minor from those listed here on the CS website.",
+   "expected": "No",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v090",
+   "question": "if i retake a class do i have to pay for it again",
+   "answerable": false,
+   "page": "college-repeatingcourses",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v091",
+   "question": "my gpa is 3.1, can i apply to the cs 4+1",
+   "answerable": true,
+   "page": "cs-4-1-program",
+   "evidence": "Have a GPA of 3.25 or higher.",
+   "expected": "No, you need 3.25 or higher",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v092",
+   "question": "are emory summer classes cheaper than regular ones",
+   "answerable": false,
+   "page": "college-courseload",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v093",
+   "question": "what do i need to send in for the 4+1 application",
+   "answerable": true,
+   "page": "cs-4-1-program",
+   "evidence": "Statement of Purpose",
+   "expected": "Two faculty references (no letters), a resume or CV, and a statement of purpose",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v094",
+   "question": "how many people can be on a cs waitlist",
+   "answerable": false,
+   "page": "cs-faqs",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v095",
+   "question": "how do i switch to a different section of a cs class",
+   "answerable": true,
+   "page": "cs-faqs",
+   "evidence": "The waitlists include a swap/if feature",
+   "expected": "Use the waitlist's swap/if feature; the department can't swap you manually",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v096",
+   "question": "whats the email for the cs undergrad coordinator",
+   "answerable": false,
+   "page": "cs-advisors-contacts",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v097",
+   "question": "what classes do i need for the cs minor",
+   "answerable": true,
+   "page": "cs-minors",
+   "evidence": "Any 300-level or 400-level CS classroom course",
+   "expected": "Math 111, CS 170, 171, 224, 253, 255 and three 300- or 400-level CS courses",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v098",
+   "question": "how do i ask for a voluntary leave of absence",
+   "answerable": false,
+   "page": "college-leaveofabsence",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v099",
+   "question": "how long does the georgia tech engineering dual degree take",
+   "answerable": true,
+   "page": "degreereqs-dual",
+   "evidence": "The minimum amount of time to complete both degrees is 5 years",
+   "expected": "At least 5 years",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  },
+  {
+   "id": "v100",
+   "question": "can i get an extension on a homework cause i was sick",
+   "answerable": false,
+   "page": "college-absences",
+   "evidence": "",
+   "expected": "",
+   "origin": "AI-drafted (read the pages)",
+   "tag": ""
+  }
+ ]
+}
