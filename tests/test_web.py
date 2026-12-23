@@ -13,8 +13,9 @@ from policy_qa import web
 from policy_qa.answer import I_DONT_KNOW
 from policy_qa.chunking import chunk_corpus
 from policy_qa.documents import load_corpus
-from policy_qa.fake_model import Json, fake_client, message, quote_top_passage
+from policy_qa.fake_model import Json, fake_client, message, quote_top_passage, quoting
 from policy_qa.limits import QuestionLimiter
+from policy_qa.meaning import shared
 from policy_qa.model import Mode
 from policy_qa.search import SearchIndex
 
@@ -49,13 +50,14 @@ def test_answer_has_quotes_with_their_source() -> None:
     assert quote["title"] and quote["section"] and quote["saved"] == "2026-12-11"
 
 
-def test_sentence_without_a_source_has_no_quotes() -> None:
+def test_sentence_without_a_source_is_left_out_and_counted() -> None:
     def add_unsourced(request: Json) -> httpx2.Response:
         content = quote_top_passage(request).json()["content"]
         return message([*content, {"type": "text", "text": " Extensions are easy."}])
 
-    last = ask(site(add_unsourced)).json()["sentences"][-1]
-    assert last == {"text": "Extensions are easy.", "kind": "unsourced", "quotes": []}
+    response = ask(site(add_unsourced))
+    assert response.json()["withheld"] == 1
+    assert "Extensions are easy" not in response.text
 
 
 def test_a_gap_is_not_labelled_as_a_claim() -> None:
@@ -70,38 +72,46 @@ def test_a_gap_is_not_labelled_as_a_claim() -> None:
 
 def test_unknown_answer() -> None:
     result = ask(site(), "zebra parking").json()
-    assert result == {"answered": False, "text": I_DONT_KNOW, "sentences": [], "closest": []}
+    assert result["kind"] == "unknown" and result["text"] == I_DONT_KNOW
+    assert not result["closest"] and not result["office"] and not result["sentences"]
 
 
 def unsure(_: Json) -> httpx2.Response:
     return message([{"type": "text", "text": "NO_ANSWER"}])
 
 
-def test_i_dont_know_points_to_the_closest_pages(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(web, "CLOSEST_MIN_SCORE", 0)  # the made-up pages score low
-    result = ask(site(unsure)).json()
-    assert result["answered"] is False and result["text"] == I_DONT_KNOW
-    assert 1 <= len(result["closest"]) <= web.CLOSEST_PAGES
-    urls = [page["url"] for page in result["closest"]]
-    assert len(set(urls)) == len(urls)
-    assert all(len(page["text"]) <= web.EXCERPT_CHARS + 2 for page in result["closest"])
+EMORY = SearchIndex(
+    chunk_corpus(load_corpus(Path(__file__).parents[1] / "corpus/emory")), meaning=shared()
+)
 
 
-def test_i_dont_know_leaves_out_pages_below_the_threshold(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    scores = [hit.score for hit in INDEX.search(QUESTION, 8)]
-    monkeypatch.setattr(web, "CLOSEST_MIN_SCORE", max(scores) + 1)
-    assert ask(site(unsure)).json()["closest"] == []
-    # Search-only results, when no AI answers are left, are not filtered.
-    client = site(unsure, limiter=QuestionLimiter(per_day=1))
-    ask(client)
-    assert ask(client).json()["closest"]
-    # Between the scores: only the pages that clear it.
-    middle = sorted(set(scores))[-2]
-    monkeypatch.setattr(web, "CLOSEST_MIN_SCORE", middle + 1e-9)
-    shown = ask(site(unsure)).json()["closest"]
-    assert len(shown) == 1
+def emory(reply: Callable[[Json], httpx2.Response]) -> TestClient:
+    return TestClient(web.create_app(EMORY, fake_client(reply), QuestionLimiter()))
+
+
+def test_when_it_cant_answer_it_shows_one_page_and_who_to_ask() -> None:
+    result = ask(emory(unsure), "what is the attendance policy").json()
+    assert result["kind"] == "unknown" and "\n" not in result["text"]
+    (page,) = result["closest"]
+    assert page["title"] == "Absences" and len(page["text"]) <= web.EXCERPT_CHARS + 2
+    assert result["office"]["email"] == "oue.advising@emory.edu"
+    result = ask(emory(unsure), "when do cs permission codes go out").json()
+    assert "CS" in result["office"]["name"] and result["office"]["url"].startswith("https://")
+    assert "Academic Calendar" in result["calendar"]["text"]
+
+
+def test_off_topic_questions_get_no_page() -> None:
+    result = ask(emory(unsure), "where can i park on campus").json()
+    assert not result["closest"] and not result["office"] and not result["calendar"]
+
+
+def test_a_rule_that_counts_days_points_to_the_academic_calendar() -> None:
+    words = "A student may change courses within the first eight days of the semester"
+    result = ask(emory(quoting(("In the first eight days.", words))), "when can i drop").json()
+    assert result["calendar"]["title"] == "Changing Courses" and result["follow_ups"]
+    words = "Students are expected to attend classes regularly."
+    result = ask(emory(quoting(("Go to class.", words))), "can i miss class").json()
+    assert result["calendar"] is None
 
 
 def test_without_a_key_the_site_only_searches() -> None:

@@ -54,10 +54,25 @@ def test_abbreviations() -> None:
     assert [count for _, count in sentences(answer)] == [1, 0]
 
 
-@pytest.mark.parametrize("extra", ["$50 is charged.", "“Fees” apply.", "- Fees apply.", "École."])
+@pytest.mark.parametrize("extra", ["$50 is charged.", "“Fees” apply.", "École."])
 def test_unsupported_sentence_starting_with_a_symbol_is_not_hidden(extra: str) -> None:
     answer = answered(("It is due May 1.", (ONE,)), (f" {extra}", ()))
     assert sentences(answer) == [("It is due May 1.", 1), (extra, 0)]
+
+
+@pytest.mark.parametrize("marker", ["NEXT", "Next steps:", "**What to do next**"])
+def test_steps_lose_their_bullets_and_the_marker_is_not_shown(marker: str) -> None:
+    answer = answered(("Yes.", (ONE,)), (f"\n{marker}\n- Ask first.\n2) Then go.", (TWO,)))
+    assert [(s.text, s.step) for s in answer.sentences] == [
+        ("Yes.", False),
+        ("Ask first.", True),
+        ("Then go.", True),
+    ]
+
+
+def test_a_sentence_is_never_shown_twice() -> None:
+    answer = answered(("Ask first.", (ONE,)), ("\nNEXT\n- Ask first.", (TWO,)))
+    assert sentences(answer) == [("Ask first.", 1)]
 
 
 @pytest.mark.parametrize(

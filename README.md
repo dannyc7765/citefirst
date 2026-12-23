@@ -15,11 +15,24 @@ exact text it came from, and the app is tested on how often it is wrong.**
 
 ## Results
 
+The site changed on 2026-12-23: new search, a new answer format and a new page. That is
+version 2. Version 1's results stay below, and they apply to version 1 only.
+
+### Version 2
+
+<!-- version 2: made by policy_qa.evals.report -->
+
+**Version 2 has not been measured yet.** The numbers below do not describe it.
+
+<!-- end of version 2 -->
+
+### Version 1
+
 <!-- results: made by policy_qa.evals.report -->
 
 100 test questions (50 answerable, 50 not), asked once on 2026-12-12 after the code was frozen. Ranges are 95% confidence intervals.
 
-| | CiteFirst | Same model, no documents |
+| | CiteFirst, version 1 | Same model, no documents |
 |---|---|---|
 | **When the pages have the answer** |  |  |
 | Right answer | **82%** (41/50), 69–90% | **2%** (1/50), 0–10% |
@@ -38,7 +51,7 @@ Graded by Claude Sonnet 5.5. The owner graded 50 random answers without seeing i
 
 <!-- end of results -->
 
-### Changes after the test run
+#### Changes after the version 1 test run
 
 The app's answers were not changed or rerun. Two decisions were made after seeing them:
 
@@ -54,7 +67,7 @@ The app's answers were not changed or rerun. Two decisions were made after seein
 The model declines almost everything without the documents, so nearly all right answers
 come from search and quoting.
 
-### What goes wrong
+#### What went wrong in version 1
 
 **The top failure: search misses a passage, and the app says the rule isn't covered.** Of
 the 6 search misses below, 3 led to a false "the passages I found don't cover this", and the
@@ -71,10 +84,10 @@ passage 6 times, and all 6 answers failed. When it found the passage, 41 of 44 w
 | "do my last 30 credits have to be at emory" | Began with "No" and then gave the real rule, the last 64 credits | Right rule, misleading first word |
 | "how many days does the honor council have to schedule a hearing" | Rightly said there is no number, then called another 10-day limit "the only" one. There are others | Claimed more than its quotes show |
 
-The practice questions did not show this: on them, search found every passage. The next
-version should add search by meaning, and be measured on new questions.
+The practice questions did not show this: on them, search found every passage. Version 2
+adds search by meaning, and is measured on new questions.
 
-### Limits of these numbers
+#### Limits of these numbers
 
 - AI wrote all the questions and the reference answers. Half came from a model that saw only
   page titles, not the pages. No question comes from a real user yet.
@@ -90,29 +103,33 @@ version should add search by meaning, and be measured on new questions.
 flowchart LR
     Q[Question] --> L{Limits}
     L -->|daily limit used up| S2[Search results only]
-    L --> S[Keyword search<br/>46 documents]
-    S -->|no match| I[I don't know<br/>+ closest pages]
-    S -->|top 8 passages| M[Claude Haiku 5.5<br/>answers with citations]
+    L --> S[Search by keyword and by meaning<br/>46 documents]
+    S -->|no match| I[I can't answer that<br/>+ closest page and who to ask]
+    S -->|top 10 passages| M[Claude Haiku 5.5<br/>answers and gives sentence numbers]
     M -->|not in the passages| I
     M -->|outage| S2
     M --> C{Is each quote<br/>on the page?}
     C -->|no quote passes| I
-    C -->|yes| A[Answer, sentence by sentence<br/>with quotes and links]
+    C -->|yes| A[One plain sentence, then details and steps<br/>only the parts a quote backs]
 ```
 
-- **Quotes are checked by code, not trusted.** Each one must match our copy of the page, or
-  it isn't shown. Sentences without a source are labelled.
-- **Search is plain BM25** with a small map from students' words to the pages' words.
+- **Quotes are copied by code, not written by the AI.** The AI gives sentence numbers, and the
+  app copies those sentences from its saved page. Numbers in an answer must be in its quotes. A sentence without a checked quote is left out, and the page
+  says so.
+- **Search works by keyword and by meaning.** BM25, plus a 23 MB language model that runs
+  inside the app. If students often mix up two rules, both are sent to the model.
+- **No guessed dates.** A calendar date that is not in a quote is never shown. The page points
+  to the Academic Calendar instead.
 - **Costs are capped** by 10 questions an hour per visitor, 100 a day in total, and prepaid
   credit that can't refill itself.
-- **The test was run once.** The answering code was frozen and tagged before the test
-  questions were written. Dev and test questions share no page. CI fails if the code or the
-  pages no longer match what was measured, or if a number above differs from the result files.
+- **Each version's test runs once.** The answering code was frozen and tagged before the test
+  questions were written. CI fails if version 2's numbers come from other code or pages, or
+  if a number above differs from the result files.
 
 ## Engineering
 
-- 233 tests and 18 browser tests, on a phone and a desktop size, with automated
-  accessibility checks. 90% coverage, strict mypy, and a secret scan of the full history.
+- 297 tests and 32 browser tests, on a phone and a desktop size, with automated
+  accessibility checks. 91% coverage, strict mypy, and a secret scan of the full history.
 - Property-based tests check that no quote missing from a page is ever shown, whatever the
   model returns.
 - 24 trick questions, some with instructions planted in a page. Results are in

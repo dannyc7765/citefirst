@@ -45,6 +45,7 @@ class SavedQuote:
 class SavedSentence:
     text: str
     quotes: tuple[SavedQuote, ...]
+    step: bool = False  # version 2: under "What to do next"
 
 
 @dataclass(frozen=True)
@@ -58,6 +59,7 @@ class Result:
     input_tokens: int
     output_tokens: int
     seconds: float
+    withheld: int = 0  # version 2: sentences left out because no quote backed them
 
     @property
     def answered(self) -> bool:
@@ -160,6 +162,17 @@ def check_split(dev: Iterable[Question], test: Iterable[Question]) -> None:
         raise EvaluationError(f"pages used in both dev and test: {', '.join(sorted(shared))}")
 
 
+def check_new(new: Iterable[Question], old: Iterable[Question]) -> None:
+    """Version 2 was tuned on every old question, so its test may not repeat one."""
+
+    def bare(question: Question) -> str:
+        return "".join(c for c in question.question.casefold() if c.isalnum())
+
+    seen = {bare(question) for question in old}
+    if repeated := [question.id for question in new if bare(question) in seen]:
+        raise EvaluationError(f"questions already used for tuning: {', '.join(repeated)}")
+
+
 # --- Results ----------------------------------------------------------------
 
 
@@ -173,6 +186,7 @@ def make_result(
                 SavedQuote(q.chunk.document.doc_id, " > ".join(q.chunk.headings), q.text)
                 for q in sentence.quotes
             ),
+            sentence.step,
         )
         for sentence in answer.sentences
     )
@@ -184,6 +198,7 @@ def make_result(
         answer.input_tokens,
         answer.output_tokens,
         round(seconds, 2),
+        len(answer.withheld),
     )
 
 

@@ -143,6 +143,43 @@ doesn't show.
 15 dev passages from the top 8. Cutting at 160, 300 or 400, and four other k1/b
 settings, all kept 15 of 15. With 15 questions, the small differences in rank are noise.
 
+**S8. Search by keyword and by meaning (2026-12-23, asked for by the owner).** This replaces S3
+and S6. A small model, all-MiniLM-L6-v2, runs inside the app and compares the question with each
+passage. The two rankings are merged by place (reciprocal rank fusion), with meaning at half
+weight. Compared on the 65 answerable questions of version 1, by where the needed passage was:
+
+| Search | In the first 8 | First |
+|---|---|---|
+| Version 1: keywords and a small word map | 59 of 65 | 38 |
+| Meaning only | 53 | 34 |
+| Version 1 plus meaning | 62 | 43 |
+| Keywords and a wider word map | 62 | 40 |
+| Wider word map plus meaning | 63 | 42 |
+| As built: course codes also count less | 63 | 41 |
+
+The wider map was written after seeing which questions failed, so its gain is partly hindsight.
+The fairer sign is that meaning alone lifted version 1 from 59 to 62. "I failed CS 171" used to
+find the pages that list CS 171, which is why a course code now counts less. One of the two
+misses left is a rule that is found on another page with the same text.
+
+10 passages are sent instead of 8. On the 65 questions that changes nothing, but 3 of the 32
+practice questions had their rule at place 9 or 10.
+
+Memory: Render's Starter plan has 512 MB. The app used about 103 MB before and about 176 MB with
+the model, measured on Windows. That needed two steps. The weights are stored in 8 bits, per
+channel: 23 MB instead of 90, and it found as many passages. One scale per matrix lost 2 or 3.
+And the passages' vectors are saved in the repo, because working them out at startup, 64 at a
+time, peaked above 900 MB. Alternatives: an embedding API, which adds a bill and a second company
+that sees the questions, or a table of word vectors, which found only 37 of 65.
+
+**S9. Two more search rules (2026-12-23).** If one of two rules that students mix up is among the
+first three results, the other is sent too. The pairs are listed in `search.py`, such as
+Add/Drop/Swap and withdrawing. And when the app can't answer, it shows the closest page only if
+its likeness is at least 0.3. On the 130 old questions that keeps a page for all but one at most,
+and questions about parking, Wi-Fi and a poem get none. This replaces the 6.5 in W13, which was a
+keyword score. The page shown is the expected one for about two in three of the old questions
+that have no answer.
+
 ## Answers
 
 **A1. Documents are sent as plain text, so quotes are single sentences.** Why:
@@ -150,7 +187,7 @@ the Claude citations feature splits plain text into sentences, and the
 permission request to Emory promises short quotes. This changes the Day 1 idea
 of custom content blocks, which would quote a whole section.
 
-**A2. Every quote is checked against our own passage.** The app copies the quote
+**A2. Every quote is checked against our own passage** (how it is checked changed in A20)**.** The app copies the quote
 from the passage it sent and drops any citation whose text or position doesn't
 match. Why: a student should never see a quote that isn't on the page.
 Alternative: trust the API's pointers, which its documentation says are valid.
@@ -274,6 +311,40 @@ that the app did not find it and the pages may still cover it. This departs from
 owner had agreed to, under the authority given on 2026-12-12. The grades are the AI
 grader's.
 
+**A17. Answer first, then what to do (2026-12-23, the owner's request).** One plain sentence that
+answers the question, up to three more for a limit or a second rule, then up to three steps under
+"What to do next". Every sentence and step needs a checked quote.
+
+**A18. A sentence without a quote is left out (2026-12-23).** This replaces A5 and A16, which kept
+it with a label. The page says how many were left out. Only "The passages I found don't cover X"
+may stand without a quote, because it states no rule. Why now: the new format puts the answer in
+the first sentence, and a wrong first sentence with a small label would mislead a student in a
+hurry. Risk: the sentence left out could be a useful warning.
+
+**A19. Code checks calendar dates, not only the prompt (2026-12-23).** The pages count days ("the
+43rd instructional day"), and the model could try to work out the date. A sentence with a date
+that is neither in its quotes nor today's is left out. If a date still gets through, because the
+sentence was cut in two, the whole answer is withheld. When a rule counts days, the page adds a
+fixed note to check the Academic Calendar. The saved pages hold no address for the calendar, so
+the note links to the page that refers to it.
+
+**A20. The model cites sentence numbers, not the API's citations (2026-12-23).** This replaces how
+A1 and A2 work. In the first real practice run, nearly every answer lost its plain first sentence.
+With the citations feature, the model wrote that sentence without a source and then pasted the
+policy text with one, and the quote check rightly dropped the first. Clearer instructions did not
+change it. Now every sentence of the passages has a number, the model puts numbers behind its own
+words, and code copies those sentences from our page. So a quote can't be invented or altered, and
+a number we never sent gives no quote. What it can't show, as before: that the quote really backs
+the sentence. The grader measures that.
+
+**A21. Three more checks in code (2026-12-23).** (1) A number in a sentence, in digits or words,
+must be in its quotes, the page's titles, the question, or a quote from the same page already
+shown. "One" and "two" are not checked. (2) A sentence that leans on one left out ("After that,
+...") is left out too. (3) If the first sentence is left out, the app says it can't answer,
+because details without the answer can mislead. Cost: now and then a good answer is refused.
+Writing the tests also showed a hole: steps past the third could be shown unchecked when earlier
+ones were left out. It is fixed and tested.
+
 ## Evaluation
 
 **V1. Unsupported sentence rate.** Two numbers: the share of sentences without a
@@ -373,6 +444,18 @@ and all 6 misses failed. The app is not changed for launch, because any change w
 new test questions before its numbers could be trusted. Next: add search by meaning, tune
 it on dev plus these 100 questions, and write a new test set.
 
+**V16. Version 2 gets its own test (2026-12-23, the owner's rules).** Version 1's numbers stay
+published, labelled version 1. Version 2 is tuned on version 1's 130 questions and on
+`practice.csv`: the owner's three failures, the starting points and the follow-up questions. The
+code is then frozen, 100 new questions are written (50 answerable, 50 not), and they are asked
+once. Limits: the new questions are about pages that were also used for tuning, because all pages
+were, so the rule in V3 that dev and test share no page is gone. The runner only refuses repeated
+questions. And there is no baseline run, to stay under the budget.
+
+**V17. One spending limit for all paid runs together (2026-12-23).** The owner set $1 in total for
+version 2. Each paid call is checked first against the most it could cost, and what was spent is
+kept in a file across runs (`evals/spending.py`).
+
 ## Web app
 
 **W1. Rolling limits in memory: 10 per hour per visitor, 100 per 24 hours in
@@ -465,3 +548,18 @@ search ranking and evaluation are unchanged, so the published results still hold
   list. Maximizing on-topic kept minus off-topic kept would give 9.0, but would hide 5 of
   the 27 on-topic pages. Search-only results, shown when no AI answers are left, are not
   filtered. `tests/test_closest.py` checks the rule.
+
+**W14. The page is built around the first five seconds (2026-12-23, the owner's request).** This
+replaces parts of W7, W11 and W13.
+- The question box is at the top of the first screen, with one short AI notice under the button.
+  The three "how it works" steps are below the tool.
+- After a question the intro shrinks and the page scrolls to the answer. The first sentence is a
+  heading. Source links are always visible, and the quotes open under "Show the official text".
+- A quote used by two sentences is shown once, and a quote that the answer repeats word for word
+  is not shown again.
+- When it can't answer: one line, the closest page, and who to ask. Offices are a fixed list, and
+  a test checks that each one is named on a saved page.
+- Six starting points replace the examples. Follow-up questions are a fixed list by page, not
+  written by the model, because it might suggest something the pages don't answer.
+- "Copy answer with source" copies the answer, the links and the notice that it is unofficial
+  and written by AI.

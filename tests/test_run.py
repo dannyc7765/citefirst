@@ -9,7 +9,7 @@ import pytest
 from policy_qa.answer import Answer, ModelUnavailableError, Outcome, answer_question
 from policy_qa.chunking import chunk_corpus
 from policy_qa.documents import load_corpus
-from policy_qa.evals import run
+from policy_qa.evals import run, spending
 from policy_qa.evals.baseline import answer_without_documents
 from policy_qa.evals.metrics import EvaluationError, load_questions
 from policy_qa.evals.store import read_results
@@ -80,22 +80,23 @@ def test_test_set_needs_frozen_code(
 ) -> None:
     answers = {"status": status, "tag": tags, "rev-parse": "abc"}
     monkeypatch.setattr(run, "_git", lambda *arguments: answers[arguments[0]])
-    path = tmp_path / "test.csv"
+    path = tmp_path / "test-v2.csv"
     shutil.copy(DEV, path)
     if problem is None:
-        assert run.run_file(path, "test", CORPUS, tmp_path / "runs").name == "test"
+        assert run.run_file(path, "test-v2", CORPUS, tmp_path / "runs").name == "test-v2"
         return
     with pytest.raises(EvaluationError, match=problem):
-        run.run_file(path, "test", CORPUS, tmp_path / "runs")
+        run.run_file(path, "test-v2", CORPUS, tmp_path / "runs")
     assert not (tmp_path / "runs").exists()
 
 
 @pytest.mark.parametrize(
     ("file", "name", "baseline"),
     [
-        ("test.csv", "try", False),
-        ("test.csv", "test", True),
-        ("test.csv", "test-baseline", False),
+        ("test-v2.csv", "try", False),
+        ("test-v2.csv", "test-v2", True),
+        ("test-v2.csv", "test-v2-baseline", False),
+        ("test.csv", "test-v2", False),
         ("dev.csv", "test", False),
         ("dev.csv", "test-2", False),
         ("x.csv", "x", False),
@@ -108,11 +109,33 @@ def test_file_and_run_names(tmp_path: Path, file: str, name: str, baseline: bool
         run.run_file(tmp_path / file, name, CORPUS, tmp_path / "runs", baseline=baseline)
 
 
-def test_shared_pages_stop_the_run(tmp_path: Path) -> None:
-    shutil.copy(DEV, tmp_path / "dev.csv")
-    shutil.copy(DEV, tmp_path / "test.csv")
-    with pytest.raises(EvaluationError, match="both dev and test"):
-        run.run_file(tmp_path / "dev.csv", "try", CORPUS, tmp_path / "runs")
+@pytest.mark.parametrize("old", run.PRACTICE)
+def test_a_question_used_for_tuning_cannot_be_in_the_new_test(tmp_path: Path, old: str) -> None:
+    shutil.copy(DEV, tmp_path / f"{old}.csv")
+    shutil.copy(DEV, tmp_path / "test-v2.csv")
+    with pytest.raises(EvaluationError, match="already used for tuning"):
+        run.run_file(tmp_path / "test-v2.csv", "test-v2", CORPUS, tmp_path / "runs")
+
+
+def test_paid_calls_stop_at_the_total_limit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The limit counts every earlier run, and is checked before each call."""
+    calls = 0
+
+    def count(request: Json) -> httpx2.Response:
+        nonlocal calls
+        calls += 1
+        return quote_top_passage(request)
+
+    monkeypatch.setattr(spending, "LEDGER", tmp_path / "spent.json")
+    monkeypatch.setattr(run, "is_real", lambda: True)
+    monkeypatch.setattr(run, "make_client", lambda: fake_client(count))
+    most = run.cost_ceiling(CHUNKS, 1)
+    spending.add(spending.TOTAL_LIMIT - most * 1.01)  # room for one call
+    with pytest.raises(EvaluationError, match="is spent"):
+        run.run_file(DEV, "try", CORPUS, tmp_path, max_cost=5)
+    assert calls == 1 and spending.spent() <= spending.TOTAL_LIMIT
 
 
 @pytest.mark.parametrize(

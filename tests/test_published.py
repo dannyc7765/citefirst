@@ -19,17 +19,31 @@ RESULTS = ROOT / "eval/results"
 CHUNKS = chunk_corpus(load_corpus(ROOT / "corpus/emory"))
 
 
-def test_the_site_runs_the_code_and_pages_that_were_measured() -> None:
-    """If this fails, the published results no longer describe the app."""
-    settings = json.loads((RESULTS / "test/run.json").read_text(encoding="utf-8"))["settings"]
+def test_the_readme_never_claims_results_for_code_that_was_not_measured() -> None:
+    """Version 2's numbers must come from this code and these pages, or the README says so."""
+    readme = " ".join(report.README.read_text(encoding="utf-8").split())
+    measured = RESULTS / "test-v2/run.json"
+    if not measured.exists():
+        assert report.NOT_MEASURED in readme
+        return
+    settings = json.loads(measured.read_text(encoding="utf-8"))["settings"]
     assert settings["code"] == code_fingerprint()
     assert settings["corpus"] == corpus_fingerprint(CHUNKS)
+
+
+def test_version_1_results_are_kept_and_labelled() -> None:
+    readme = report.README.read_text(encoding="utf-8")
+    assert "**82%** (41/50)" in readme and "CiteFirst, version 1" in readme
+    settings = json.loads((RESULTS / "test/run.json").read_text(encoding="utf-8"))["settings"]
+    assert settings["code"] == "83af76be412b1ba1"  # the code that was measured, not today's
 
 
 def test_readme_and_details_match_the_result_files(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(ROOT)
     readme = report.README.read_text(encoding="utf-8")
     page = report.DETAILS.read_text(encoding="utf-8")
+    if second := report.version_2(RESULTS)[1]:
+        assert report.DETAILS_2.read_text(encoding="utf-8") == second
     assert report.update(RESULTS, readme) == (readme, page), "run: python -m policy_qa.evals.report"
 
 

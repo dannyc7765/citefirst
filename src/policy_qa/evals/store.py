@@ -35,7 +35,11 @@ def read_results(folder: Path) -> list[Result]:
     results = []
     for row in _rows(folder / "results.jsonl"):
         sentences = tuple(
-            SavedSentence(s["text"], tuple(SavedQuote(**quote) for quote in s["quotes"]))
+            SavedSentence(
+                s["text"],
+                tuple(SavedQuote(**quote) for quote in s["quotes"]),
+                s.get("step", False),
+            )
             for s in row["sentences"]
         )
         results.append(

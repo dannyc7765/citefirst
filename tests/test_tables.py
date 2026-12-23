@@ -3,7 +3,7 @@ import pytest
 from policy_qa.answer import Answer, Outcome, Quote, Sentence, Statement, answer_question
 from policy_qa.chunking import chunk_corpus
 from policy_qa.documents import parse_document
-from policy_qa.fake_model import Json, cited_piece, cited_text, fake_client, message
+from policy_qa.fake_model import Json, cited, fake_client, message
 from policy_qa.search import SearchIndex
 from policy_qa.tables import repeat_column_names
 
@@ -47,40 +47,30 @@ def test_cut_table_repeats_its_column_names() -> None:
 def test_table_passage_is_sent_row_by_row() -> None:
     seen: list[Json] = []
     ask(seen=seen)
-    source = seen[0]["messages"][0]["content"][0]["source"]
-    assert source["type"] == "content"
-    assert [block["text"] for block in source["content"]] == PIECES
+    lines = seen[0]["messages"][0]["content"][0]["source"]["data"].split("\n")
+    assert lines == [f"[1.{number}] {piece}" for number, piece in enumerate(PIECES, start=1)]
 
 
 @pytest.mark.parametrize(
-    ("start", "end", "quote"),
+    ("source", "quotes"),
     [
-        (4, 5, "Year | Rate\n2026 | 7%"),
-        (3, 5, "Year | Rate\n2025 | 6%\n2026 | 7%"),
-        (2, 4, "Year | Rate\n2025 | 6%"),
-        (4, 6, "Year | Rate\n2026 | 7%\nRates are fixed."),
-        (5, 6, "Rates are fixed."),
+        ("1.5", ["Year | Rate\n2026 | 7%"]),
+        ("1.4-1.5", ["Year | Rate\n2025 | 6%\n2026 | 7%"]),
+        ("1.4-5", ["Year | Rate\n2025 | 6%\n2026 | 7%"]),
+        ("1.3, 1.4", ["Year | Rate\n2025 | 6%"]),
+        ("1.5-1.99", ["Rates are fixed.", "Year | Rate\n2026 | 7%"]),
+        ("1.6", ["Rates are fixed."]),
+        ("1.9", []),
+        ("1.5-1.4", []),
     ],
 )
-def test_quoted_row_shows_its_column_names(start: int, end: int, quote: str) -> None:
-    answer = ask(cited_piece("It is 7%.", 0, PIECES[start:end], start))
-    assert [q.text for q in answer.sentences[0].quotes] == [quote]
+def test_quoted_row_shows_its_column_names(source: str, quotes: list[str]) -> None:
+    answer = ask(cited("Rates are set.", source))
+    assert [q.text for s in answer.sentences for q in s.quotes] == quotes
 
 
-@pytest.mark.parametrize(
-    "block",
-    [
-        cited_piece("x", 0, ["2026 | 9%"], 4),
-        cited_piece("x", 0, ["2026 | 7%"], 3),
-        cited_piece("x", 0, ["2026 | 7%"], 99),
-        cited_piece("x", 0, ["2026 | 7%"], -2),
-        cited_piece("x", 0, [], 4),
-        cited_text("x", 0, TABLE, 0, 14),
-    ],
-    ids=["changed value", "other row", "past the end", "negative", "empty", "wrong kind"],
-)
-def test_row_quotes_that_do_not_match_are_rejected(block: Json) -> None:
-    assert ask(block).outcome is Outcome.NO_CITATION
+def test_a_value_from_another_row_is_left_out() -> None:
+    assert ask(cited("It is 7%.", "1.4")).outcome is Outcome.NO_CITATION
 
 
 def test_unsourced_copy_of_a_sourced_sentence_is_dropped() -> None:

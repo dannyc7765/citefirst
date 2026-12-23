@@ -31,6 +31,9 @@ from policy_qa.evals.store import (
 from policy_qa.model import cost
 
 README, DETAILS = Path("README.md"), Path("eval/RESULTS.md")
+DETAILS_2 = Path("eval/RESULTS-v2.md")
+NOT_MEASURED = "**Version 2 has not been measured yet.** The numbers below do not describe it."
+START_2, END_2 = "<!-- version 2: made by policy_qa.evals.report -->", "<!-- end of version 2 -->"
 FIRST_GRADES = "grades_ai_first.jsonl"  # before the grader was fixed, see DECISIONS V14
 START, END = "<!-- results: made by policy_qa.evals.report -->", "<!-- end of results -->"
 
@@ -42,6 +45,10 @@ class Run:
     results: list[Result]
     grades: dict[str, Grade]
     summary: Summary
+
+    @property
+    def withheld(self) -> int:
+        return sum(result.withheld for result in self.results)
 
     @property
     def cost_per_question(self) -> float:
@@ -63,6 +70,30 @@ def _cell(share: Share) -> str:
         f"**{share.value:.0%}** ({share.part}/{share.whole}), "
         f"{share.low * 100:.0f}–{share.high:.0%}"
     )
+
+
+def one_column(app: Run) -> str:
+    """Version 2 has no baseline run: the budget went to its own questions."""
+    a = app.summary
+    rows = [
+        ("**When the pages have the answer**", ""),
+        ("Right answer", _cell(a.correct)),
+        ("Wrong answer", _cell(a.wrong)),
+        ("Said it can't answer", _cell(a.missed)),
+        ("**When they don't**", ""),
+        ("Made up an answer", _cell(a.made_up)),
+        ("**Sources**", ""),
+        ("Cited sentences whose quotes back them up", _cell(a.citations_ok)),
+        ("Sentences left out because no quote backed them", str(app.withheld)),
+        ("**Speed and cost**", ""),
+        (
+            "Seconds per question, median (95th percentile)",
+            f"{a.seconds_median:.1f} ({a.seconds_p95:.1f})",
+        ),
+        ("Cost per question", f"${app.cost_per_question:.4f}"),
+    ]
+    lines = ["| | CiteFirst, version 2 |", "|---|---|"]
+    return "\n".join([*lines, *(f"| {name} | {x} |" for name, x in rows)])
 
 
 def main_table(app: Run, baseline: Run) -> str:
@@ -89,7 +120,7 @@ def main_table(app: Run, baseline: Run) -> str:
             f"${baseline.cost_per_question:.4f}",
         ),
     ]
-    lines = ["| | CiteFirst | Same model, no documents |", "|---|---|---|"]
+    lines = ["| | CiteFirst, version 1 | Same model, no documents |", "|---|---|---|"]
     return "\n".join([*lines, *(f"| {name} | {x} | {y} |" for name, x, y in rows)])
 
 
@@ -143,15 +174,34 @@ def first_grading(app: Run, first: dict[str, Grade]) -> str:
     )
 
 
-def readme_block(app: Run, baseline: Run, human: dict[str, Grade]) -> str:
+def intro_line(app: Run) -> str:
     can = sum(question.answerable for question in app.questions)
-    intro = (
+    return (
         f"{len(app.questions)} test questions ({can} answerable, {len(app.questions) - can} not), "
         f"asked once on {app.settings['today']} after the code was frozen. Ranges are 95% "
         "confidence intervals."
     )
-    parts = [intro, main_table(app, baseline), human_line(app, human)]
+
+
+def readme_block(app: Run, baseline: Run, human: dict[str, Grade]) -> str:
+    parts = [intro_line(app), main_table(app, baseline), human_line(app, human)]
     return "\n\n".join([START, *parts, END])
+
+
+def version_2(published: Path) -> tuple[str, str | None]:
+    """The README block for version 2, and its details page once it has been measured."""
+    if not (published / "test-v2").exists():
+        return "\n\n".join([START_2, NOT_MEASURED, END_2]), None
+    app, attacks = load_run(published / "test-v2"), load_run(published / "attacks-v2")
+    graded = "Graded by Claude Sonnet 5.5. No person has checked these grades yet."
+    parts = [intro_line(app), one_column(app), graded]
+    page = [
+        "# Results of version 2 in detail",
+        "Made by `python -m policy_qa.evals.report` from the files in `eval/results/`.",
+        *parts,
+        *_sections(app, attacks),
+    ]
+    return "\n\n".join([START_2, *parts, END_2]), "\n\n".join(page) + "\n"
 
 
 def search_line(app: Run) -> str:
@@ -170,13 +220,22 @@ def search_line(app: Run) -> str:
 
 def details(app: Run, attacks: Run, block: str, first: dict[str, Grade]) -> str:
     parts = [
-        "# Results in detail",
+        "# Results of version 1 in detail",
+        "These numbers are for version 1, which the site ran until version 2 replaced it. "
+        "They say nothing about version 2.",
         "Made by `python -m policy_qa.evals.report` from the files in `eval/results/`.",
         "## Main results",
         block.replace(START, "").replace(END, "").strip(),
         *([note] if (note := first_grading(app, first)) else []),
         "## By who wrote the question",
         _origin_table(app),
+        *_sections(app, attacks),
+    ]
+    return "\n\n".join(parts) + "\n"
+
+
+def _sections(app: Run, attacks: Run) -> list[str]:
+    return [
         "## Search or model?",
         search_line(app),
         "## Other measures",
@@ -189,7 +248,6 @@ def details(app: Run, attacks: Run, block: str, first: dict[str, Grade]) -> str:
         "## Every answer that was wrong, made up or missing",
         _failures(app),
     ]
-    return "\n\n".join(parts) + "\n"
 
 
 def _failed(run: Run) -> list[str]:
@@ -258,6 +316,9 @@ def update(published: Path, readme: str) -> tuple[str, str]:
     _, _, after = rest.partition(END)
     first = read_grades(published / "test" / FIRST_GRADES)
     block = readme_block(app, baseline, human)
+    if START_2 in before:
+        above, _, rest = before.partition(START_2)
+        before = above + version_2(published)[0] + rest.partition(END_2)[2]
     return before + block + after, details(app, attacks, block, first)
 
 
@@ -266,6 +327,8 @@ def main() -> None:
     readme, page = update(PUBLISHED, README.read_text(encoding="utf-8"))
     README.write_text(readme, encoding="utf-8", newline="\n")
     DETAILS.write_text(page, encoding="utf-8", newline="\n")
+    if second := version_2(PUBLISHED)[1]:
+        DETAILS_2.write_text(second, encoding="utf-8", newline="\n")
     print(f"Updated {README} and {DETAILS}")
 
 
